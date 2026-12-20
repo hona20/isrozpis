@@ -10,10 +10,8 @@
         EXTENSION_ZIP_URL: '/downloads/isrozpis-rozsireni.zip',
         EXTENSION_VERSION: '2.0.0',
 
-        // Samostatný Fio účet jen na tampony (doplní se zde nebo přes Cloudflare env TAMPON_ACCOUNT).
-        // Dokud není účet vložen, stránka zobrazí přátelský stav "Čeká na vložení účtu".
-        // Pro lokální náhled QR flow lze otevřít stránku s ?demo=1.
-        TAMPON_ACCOUNT_FALLBACK: '',
+        // Samostatný Fio účet jen na tampony (0 Kč, dedikovaný účet pro isrozpis.cz).
+        TAMPON_ACCOUNT_FALLBACK: '2803688362/2010',
 
         CHARITA_OSTRAVA: {
             name: 'Charita Ostrava',
