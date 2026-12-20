@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=6">
+    <link rel="stylesheet" href="/assets/css/site.css?v=7">
 </head>
 <body class="split-home-body">
     <main class="split-home">
@@ -44,17 +44,30 @@
                         <a href="/planovac/" class="btn-rz btn-green split-btn-primary">Otevřít plánovač</a>
                         <a href="/rozsireni/" class="btn-rz split-btn-secondary">Rozšíření pro Chrome</a>
                     </div>
-
-                    <div class="split-card-divider" role="presentation"></div>
-
-                    <button type="button" class="split-support-row" id="home-support-open">
-                        <span class="split-support-label">
-                            <span class="sc-dot is-pink" aria-hidden="true"></span>
-                            <span>Podpora — tampony na fakultu / Charita Ostrava</span>
-                        </span>
-                        <span class="split-support-status" id="home-support-mini">0 / 1 000 Kč</span>
-                    </button>
                 </div>
+
+                <button type="button" class="split-support-card" id="home-support-open">
+                    <div class="split-support-top">
+                        <span class="split-support-label">
+                            <span class="split-dots" aria-hidden="true">
+                                <span class="sc-dot is-pink"></span>
+                                <span class="sc-dot is-blue"></span>
+                            </span>
+                            <span class="split-support-title">Tampony na fakultu · Charita Ostrava</span>
+                        </span>
+                        <span class="split-support-right">
+                            <span class="split-support-status" id="home-support-mini">0 / 1 000 Kč</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="13 6 19 12 13 18"></polyline>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="split-support-sub">Dobrovolná podpora přes QR kód</div>
+                    <div class="split-support-bar" aria-hidden="true">
+                        <div class="split-support-bar-fill" id="home-support-bar" style="width:0%"></div>
+                    </div>
+                </button>
 
                 <nav class="split-subpill" aria-label="Další odkazy">
                     <a href="/navod/">Návod</a>
@@ -127,6 +140,7 @@
             const c = window.ISROZPIS_CONFIG || {};
             const goalStep = Number(c.GOAL_STEP_CZK) || 1000;
             const miniEl = document.getElementById('home-support-mini');
+            const miniBarEl = document.getElementById('home-support-bar');
             const supportModal = document.getElementById('home-support-modal');
             const videoModal = document.getElementById('home-video-modal');
             const supportOpenBtn = document.getElementById('home-support-open');
@@ -144,6 +158,10 @@
                 const totalSpent = list.reduce((sum, p) => sum + (Number(p?.amountCzk) || 0), 0);
                 const currentCycle = Math.max(0, totalRaised - totalSpent);
                 miniEl.textContent = `${Math.round(currentCycle).toLocaleString('cs-CZ')} / ${formatCzk(goalStep)}`;
+                if (miniBarEl) {
+                    const pct = Math.min(100, Math.max(0, Math.round((currentCycle / goalStep) * 100)));
+                    miniBarEl.style.width = `${pct}%`;
+                }
             }
 
             function openModal(el) {

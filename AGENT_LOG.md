@@ -2,9 +2,9 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:48:12+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:54:24+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se split-screen úvodní stránkou ve stylu MedRozpis, opraveným širokým glass modalem podpory (jemně růžová a jemně modrá karta), texty všude v 1. osobě jednotného čísla (Jan Zubík) bez zbytečných technikálií a novou opt-in funkcí **Oblíbenost seminářů** napojenou na **Cloudflare D1** (`isrozpis-popularity`, v defaultu vypnutou).
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** split-screen úvod se samostatnou kartou podpory (`Tampony na fakultu · Charita Ostrava`), opraveným širokým glass modalem podpory, texty v 1. osobě j. č. (Jan Zubík) a opt-in funkcí **Oblíbenost seminářů** na **Cloudflare D1** (`isrozpis-popularity`).
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
@@ -12,7 +12,7 @@ _Aktualizováno: 2026-12-21T00:48:12+01:00 (Gemini Neon)_
 - D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`).
 - D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) jako čistý přímý dar bez odemykání tématu ani evidence.
 - D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
-- D-008: Úvodní stránka je split-screen ve stylu MedRozpis (100vh blueprint + skleněná karta + video odkaz); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
+- D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
 - Vyčkat na propagaci DNS zóny `isrozpis.cz` u CZ.NIC (a ověřit odebrání starého `KEYSET ID: WEDOS`).
 - Chrome Web Store: v2.0.0 (`hljliphpknimjimdmikoepccppehohee`) **odesláno ke kontrole** (automatické publikování po schválení). Po schválení doplnit `CWS_URL = "https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee"` do `public/assets/js/config.js` a pushnout `main` (včetně lokálního commitu `d3da323`).
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T00:48:12+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:54:24+01:00] Gemini Neon | Světlý glassmorphism úvod a samostatná karta podpory
+**Changed:** `public/index.html`, `public/assets/css/site.css` (`site.css?v=7`), `AGENT_LOG.md`.
+**Decisions:** D-008 aktualizováno — úvodní stránka předělána z tmavě zeleného blueprint pozadí na světlý glassmorphism (`#f4f6f5` + jemné ambientní gradienty + lehká mřížka), kompaktnější vycentrovaný 2-sloupcový layout (`max-width: 1020px`) a podpora vyjmuta z `.split-card` do samostatné frosted karty `.split-support-card` na 1 řádek (`Tampony na fakultu · Charita Ostrava`, pilulka `0 / 1 000 Kč`, 3px progress proužek). Souběžně vygenerovány návrhy roztomilých ikonek pro Růžové a Ostrava téma (mimo repo, v artefaktech).
+**Verified:** `npm.cmd test` 18/18 pass (188 ms); vizuálně ověřen lokální `1280×800` screenshot přes headless Edge (`home-light-glass-1280x800.png` — čisté zarovnání, bez lámání textu).
+**Next:** Po schválení uživatele pushnout `main` (`d3da323`, `a7ffd21` + tento commit) na Cloudflare Pages a případně zapracovat vybrané ikonky do témat.
+**Status:** Done
 
 ### [2026-12-21T00:48:12+01:00] Gemini Neon | Odeslání rozšíření RozpIS v2.0.0 do Chrome Web Store ke kontrole
 **Changed:** `AGENT_LOG.md` (akce provedena v Chrome Web Store Developer Console).
