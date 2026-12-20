@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T00:15:38+01:00 (Gemini Neon)_
 
 ## Historie
 
+### [2026-12-21T00:16:56+01:00] Gemini Neon | Text tlačítka podpory v hlavičce plánovače
+**Changed:** `public/planovac/index.html`, `public/planovac/styles.css`, `AGENT_LOG.md`.
+**Decisions:** Text tlačítka `#open-support-btn` změněn na „Pomohl Vám RozpIS? Přispěj na charitu.“, breakpoint pro `.header-quick-links` posunut z `1120px` na `1280px` kvůli jednomu řádku v hlavičce (`styles.css?v=45`).
+**Verified:** `npm.cmd test` + live deploy níže.
+**Next:** Sledovat propagaci `isrozpis.cz`.
+**Status:** Done
+
 ### [2026-12-21T00:12:43+01:00] Gemini Neon | Glassmorphism redesign, Růžové téma přes SHA-256 klíč z UČO, čistá Charita
 **Changed:** `public/assets/css/site.css`, `public/assets/js/tampon-counter.js`, `public/assets/js/support.js`, `public/index.html`, `public/rozsireni/index.html`, `public/navod/index.html`, `public/soukromi/index.html`, `public/planovac/{index.html,styles.css,app.js,themes-addon.js}`, `extension/{content.js,popup.js,popup.html}`, `functions/api/{_fio.js,verify-donation.js}`, `chrome-web-store/LISTING.md`, `tests/fio.test.mjs`, `public/downloads/isrozpis-rozsireni.zip`.
 **Decisions:** D-003 až D-006 aktualizovány. Odstraněno modré téma Charita i 15s náhled banner. Téma přejmenováno na **Růžové** (`data-theme="pink"`). Kliknutí na zamčené Růžové téma otevře glass modal `#pink-lock-modal` s vlastním SVG zámečkem a štítem soukromí. Zero-plaintext UČO: `content.js` lokálně hashuje přes `SHA-256("isrozpis-pink-key:" + normUco)`, API `/api/verify-donation` přijímá jen `{ keyHash }` (64 hex).
