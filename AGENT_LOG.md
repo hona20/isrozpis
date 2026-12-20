@@ -29,25 +29,11 @@ _Aktualizováno: 2026-12-21T00:15:38+01:00 (Gemini Neon)_
 **Next:** Push na `origin/main` → auto-deploy na Cloudflare Pages, ověření live endpointů a propagace `isrozpis.cz`.
 **Status:** Done
 
-### [2026-12-21T00:15:38+01:00] Gemini Neon | Zjemnění Růžového tématu, úhledné téma Charita Ostrava a SVG vzory v pozadí
-**Changed:** `public/planovac/patterns/{pink-pattern.svg,ostrava-pattern.svg}`, `public/planovac/{styles.css,app.js,index.html}`, `public/assets/css/site.css`, `public/{index.html,navod/index.html}`, `tests/fio.test.mjs`, `AGENT_LOG.md`.
-**Decisions:** D-006 aktualizováno. Růžové téma zklidněno na dusty-rose (`#b56b84`) se světlými pudrovými hlavičkami a jemným `pink-pattern.svg`. Přidáno volně dostupné téma `ostrava` (bez zámku, bez falešného ověřování darů) v přesné paletě `OSTRAVA!!!` (`#009ec2` + `#00385e`) se světlými ledovými hlavičkami a `ostrava-pattern.svg` (`!!!`, sanitka, srdce s křížkem, těžní věž). Přidán neperzistentní `?preview=pink` parametr pro rychlý náhled.
-**Verified:** `npm.cmd test` 15/15 pass (176 ms, opraveno `Date.now()` v `fio.test.mjs`).
-**Next:** Push na `origin/main` → ověřit Cloudflare Pages auto-deploy a dostupnost obou SVG vzorů.
-**Status:** Done
-
 ### [2026-12-21T00:00:15+01:00] Gemini Neon | Nasazení na GitHub + Cloudflare Pages + KV + Fio API + DNS zóna
 **Changed:** `public/assets/js/config.js`, `wrangler.jsonc`, `AGENTS.md`, `AGENT_LOG.md`; lokální ignorovaný `.dev.vars` + Windows User env `FIO_API_TOKEN` (hodnota nikdy necommitována ani nevypisována).
 **Decisions:** Doplněn dedikovaný Fio účet `2803688362/2010` (`FIO_START_DATE=2026-12-01`) a Cloudflare KV `isrozpis-tampon-kv` (`71c545d7250d4ed38f12144d140d8e29`). Vytvořeno repo `hona20/isrozpis` (`repo_id: 1504909806`), Pages projekt `isrozpis` s GitHub auto-deployem, custom domény `isrozpis.cz` + `www.isrozpis.cz` a zóna `isrozpis.cz` (`d9baa23295452684ffd34815190a42ad`) s proxied CNAME záznamy na `isrozpis.pages.dev`.
 **Verified:** Fio API `200 OK` (účet `2803688362/2010`, zůstatek 0 Kč); `npm.cmd test` 14/14 pass; Cloudflare Pages deployment `60100bf6-6c27-4462-a6fc-76d2a4809ff4` status `success`; live HTTP 200 na `/`, `/planovac/`, `/rozsireni/`, `/navod/`, `/soukromi/`, `/downloads/isrozpis-rozsireni.zip` a `/api/tampon-stats` (`configured: true`, `mode: "fresh"`, `refreshIntervalMinutes: 30`, bez `unlockedVsHashes`).
 **Next:** Přepnutí DNS serverů u WEDOSu (odpojit `KEYSET ID: WEDOS` + nastavit `brett.ns.cloudflare.com`, `chan.ns.cloudflare.com`) a publikace do Chrome Web Store.
-**Status:** Done
-
-### [2026-12-21T00:15:38+01:00] Gemini Neon | Zjemnění Růžového tématu, úhledné téma Charita Ostrava a SVG vzory v pozadí
-**Changed:** `public/planovac/patterns/{pink-pattern.svg,ostrava-pattern.svg}`, `public/planovac/{styles.css,app.js,index.html}`, `public/assets/css/site.css`, `public/{index.html,navod/index.html}`, `tests/fio.test.mjs`, `AGENT_LOG.md`.
-**Decisions:** D-006 aktualizováno. Růžové téma zklidněno na dusty-rose (`#b56b84`) se světlými pudrovými hlavičkami a jemným `pink-pattern.svg`. Přidáno volně dostupné téma `ostrava` (bez zámku, bez falešného ověřování darů) v přesné paletě `OSTRAVA!!!` (`#009ec2` + `#00385e`) se světlými ledovými hlavičkami a `ostrava-pattern.svg` (`!!!`, sanitka, srdce s křížkem, těžní věž). Přidán neperzistentní `?preview=pink` parametr pro rychlý náhled.
-**Verified:** `npm.cmd test` 15/15 pass (176 ms, opraveno `Date.now()` v `fio.test.mjs`).
-**Next:** Push na `origin/main` → ověřit Cloudflare Pages auto-deploy a dostupnost obou SVG vzorů.
 **Status:** Done
 
 ### [2026-12-20T23:55:44+01:00] Gemini Neon | Výchozí stav projektu isrozpis.cz
