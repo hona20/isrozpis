@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:22:25+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:48:12+01:00 (Gemini Neon)_
 
 **Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se split-screen úvodní stránkou ve stylu MedRozpis, opraveným širokým glass modalem podpory (jemně růžová a jemně modrá karta), texty všude v 1. osobě jednotného čísla (Jan Zubík) bez zbytečných technikálií a novou opt-in funkcí **Oblíbenost seminářů** napojenou na **Cloudflare D1** (`isrozpis-popularity`, v defaultu vypnutou).
 **Platná rozhodnutí:**
@@ -15,13 +15,20 @@ _Aktualizováno: 2026-12-21T00:22:25+01:00 (Gemini Neon)_
 - D-008: Úvodní stránka je split-screen ve stylu MedRozpis (100vh blueprint + skleněná karta + video odkaz); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
 - Vyčkat na propagaci DNS zóny `isrozpis.cz` u CZ.NIC (a ověřit odebrání starého `KEYSET ID: WEDOS`).
-- Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip` do Chrome Web Store Developer Console a po schválení vyplnit `CWS_URL` v `public/assets/js/config.js`.
+- Chrome Web Store: v2.0.0 (`hljliphpknimjimdmikoepccppehohee`) **odesláno ke kontrole** (automatické publikování po schválení). Po schválení doplnit `CWS_URL = "https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee"` do `public/assets/js/config.js` a pushnout `main` (včetně lokálního commitu `d3da323`).
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
 - `FIO_API_TOKEN` je pouze ve Windows User env, ignorovaném `.dev.vars` a Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat.
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:48:12+01:00] Gemini Neon | Odeslání rozšíření RozpIS v2.0.0 do Chrome Web Store ke kontrole
+**Changed:** `AGENT_LOG.md` (akce provedena v Chrome Web Store Developer Console).
+**Decisions:** Položka `hljliphpknimjimdmikoepccppehohee` odeslána s automatickým publikováním po schválení; `CWS_URL` v `public/assets/js/config.js` zůstává zatím prázdné, aby na webu nevedlo na 404 během kontroly (záložní ZIP funguje dál).
+**Verified:** Chrome Web Store Developer Console potvrdila stav „Čeká na kontrolu“ (`Položka byla odeslána.`), kontaktní e-mail `honza.zubik@gmail.com` ověřen (`evr=SUCCESS`), bez blokátorů.
+**Next:** Po schválení od Googlu vyplnit `CWS_URL` v `public/assets/js/config.js` a pushnout `main` (včetně `d3da323`).
+**Status:** Done
 
 ### [2026-12-21T00:36:08+01:00] Gemini Neon | Zkrácení popisu v manifest.json pro Chrome Web Store (<= 132 znaků)
 **Changed:** `extension/manifest.json`, `public/downloads/isrozpis-rozsireni.zip`, `chrome-web-store/isrozpis-chrome-web-store.zip`, `AGENT_LOG.md`.
