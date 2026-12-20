@@ -1,7 +1,10 @@
-// POST /api/verify-donation — ověří variabilní symbol (platba >= 100 Kč) přes Fio API
-// pro automatické odemčení růžového tamponového tématu.
+// POST /api/verify-donation — ověří jednosměrný SHA-256 klíč (odvozený lokálně z UČO)
+// proti SHA-256 otiskům variabilních symbolů příchozích plateb >= 100 Kč na Fio účtu.
+// Nikdy nepřijímá ani neukládá surové UČO.
 
-import { getTamponSnapshot, hashVs, normalizeVs } from './_fio.js';
+import { getTamponSnapshot } from './_fio.js';
+
+const HEX64_RX = /^[a-f0-9]{64}$/i;
 
 export async function onRequestPost(context) {
     let body = {};
@@ -11,9 +14,9 @@ export async function onRequestPost(context) {
         return jsonResponse({ unlocked: false, message: 'Neplatný požadavek.' }, 400);
     }
 
-    const vs = normalizeVs(body?.vs);
-    if (!vs || vs.length < 4 || vs.length > 10) {
-        return jsonResponse({ unlocked: false, message: 'Zadej platný variabilní symbol (4–10 číslic).' }, 400);
+    const rawHash = typeof body?.keyHash === 'string' ? body.keyHash.trim().toLowerCase() : '';
+    if (!HEX64_RX.test(rawHash)) {
+        return jsonResponse({ unlocked: false, message: 'Chybí platný kryptografický klíč pro ověření.' }, 400);
     }
 
     const snap = await getTamponSnapshot(context.env, { allowOnDemandRefresh: true });
@@ -22,18 +25,17 @@ export async function onRequestPost(context) {
         return jsonResponse({
             unlocked: false,
             configured: false,
-            message: 'Fio účet na tampony ještě není napojený — jakmile se doplní, ověření poběží automaticky.'
+            message: 'Bankovní účet zatím není napojený — zkus to prosím později.'
         });
     }
 
-    const targetHash = await hashVs(vs);
-    const unlocked = snap.unlockedVsHashes.includes(targetHash);
+    const unlocked = Array.isArray(snap.unlockedVsHashes) && snap.unlockedVsHashes.includes(rawHash);
 
-    let message = 'Platbu s tímto variabilním symbolem (100+ Kč) jsme zatím na účtu neviděli. Pokud jsi ji poslal/a právě teď, zkus to prosím za minutku.';
+    let message = 'Odpovídající příspěvek (100+ Kč se stejným UČO jako variabilním symbolem) jsme zatím na účtu neviděli.';
     if (unlocked) {
-        message = 'Platba ověřena! Děkujeme za podporu tamponů na fakultu.';
+        message = 'Klíč ověřen. Děkujeme za podporu — Růžové téma je odemčené.';
     } else if (snap.retryAfterSeconds > 0) {
-        message = `Zatím nenalezeno. Bankovní API chráníme limitem — zkus to prosím znovu za ${snap.retryAfterSeconds} s.`;
+        message = `Zatím nenalezeno. Bankovní API chráníme limitem — zkus to znovu za ${snap.retryAfterSeconds} s.`;
     }
 
     return jsonResponse({

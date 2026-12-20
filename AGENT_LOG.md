@@ -2,17 +2,18 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:00:15+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:12:43+01:00 (Gemini Neon)_
 
-**Kde to stojí:** Web **`isrozpis.cz`** je **živě nasazený** na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) s funkčním **Fio API Tampon Counterem** (účet `2803688362/2010`, obnova 1× za 30 min, KV `isrozpis-tampon-kv`). GitHub repo `hona20/isrozpis` je napojené na auto-deploy. Zóna `isrozpis.cz` v Cloudflare je připravena — zbývá u WEDOSu odpojit starý KEYSET a přepnout DNS servery.
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) s novým minimalistickým **glassmorphism** designem (font `Inter`, bez emoji, vlastní SVG ikonky), čistým QR pro Charitu Ostrava bez odemykání tématu a **Růžovým tématem** odemykaným výhradně lokálním **jednosměrným SHA-256 klíčem z UČO** po přidání prvního předmětu a daru 100+ Kč se svým UČO jako VS.
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
-- D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá rovnou `/planovac/#import=...`).
-- D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Distribuce: CWS + záložní ZIP `/downloads/isrozpis-rozsireni.zip`.
-- D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; on-demand ověření VS má min. 45s odstup od Fio API.
-- D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava); modré téma se odemyká čestným potvrzením.
+- D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
+- D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Z UČO lokálně v `content.js` počítá jen jednosměrný SHA-256 klíč (`isrozpis-pink-key:`); surové UČO nikdy neopouští `content.js`.
+- D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`).
+- D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) jako čistý přímý dar bez odemykání tématu ani evidence.
+- D-006: Minimalistický glassmorphism design bez emoji spamu (Inter, matné sklo, hairline děliče, vlastní SVG ikonky, 3 swatch tečky témat: Světlé, Tmavé, Růžové).
 **Otevřené / další kroky:**
-- U WEDOSu odpojit `KEYSET ID: WEDOS` a změnit DNS servery na `brett.ns.cloudflare.com` a `chan.ns.cloudflare.com`.
+- Vyčkat na propagaci DNS zóny `isrozpis.cz` u CZ.NIC (a ověřit odebrání starého `KEYSET ID: WEDOS`).
 - Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip` do Chrome Web Store Developer Console a po schválení vyplnit `CWS_URL` v `public/assets/js/config.js`.
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
@@ -20,6 +21,13 @@ _Aktualizováno: 2026-12-21T00:00:15+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:12:43+01:00] Gemini Neon | Glassmorphism redesign, Růžové téma přes SHA-256 klíč z UČO, čistá Charita
+**Changed:** `public/assets/css/site.css`, `public/assets/js/tampon-counter.js`, `public/assets/js/support.js`, `public/index.html`, `public/rozsireni/index.html`, `public/navod/index.html`, `public/soukromi/index.html`, `public/planovac/{index.html,styles.css,app.js,themes-addon.js}`, `extension/{content.js,popup.js,popup.html}`, `functions/api/{_fio.js,verify-donation.js}`, `chrome-web-store/LISTING.md`, `tests/fio.test.mjs`, `public/downloads/isrozpis-rozsireni.zip`.
+**Decisions:** D-003 až D-006 aktualizovány. Odstraněno modré téma Charita i 15s náhled banner. Téma přejmenováno na **Růžové** (`data-theme="pink"`). Kliknutí na zamčené Růžové téma otevře glass modal `#pink-lock-modal` s vlastním SVG zámečkem a štítem soukromí. Zero-plaintext UČO: `content.js` lokálně hashuje přes `SHA-256("isrozpis-pink-key:" + normUco)`, API `/api/verify-donation` přijímá jen `{ keyHash }` (64 hex).
+**Verified:** `npm.cmd run build:ext` (19 991 B, 8 souborů, POSIX `/`); `npm.cmd test` 15/15 pass (včetně odmítnutí plain VS na `/api/verify-donation` a 0 zakázaných řetězců); emoji check 0 na všech nových/upravených souborech.
+**Next:** Push na `origin/main` → auto-deploy na Cloudflare Pages, ověření live endpointů a propagace `isrozpis.cz`.
+**Status:** Done
 
 ### [2026-12-21T00:00:15+01:00] Gemini Neon | Nasazení na GitHub + Cloudflare Pages + KV + Fio API + DNS zóna
 **Changed:** `public/assets/js/config.js`, `wrangler.jsonc`, `AGENTS.md`, `AGENT_LOG.md`; lokální ignorovaný `.dev.vars` + Windows User env `FIO_API_TOKEN` (hodnota nikdy necommitována ani nevypisována).

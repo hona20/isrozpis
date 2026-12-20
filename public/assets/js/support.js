@@ -1,10 +1,12 @@
-// Interaktivní QR karty podpory: 🩸 Tampony na fakultu (Fio API) & 💙 Charita Ostrava
+// Minimalistické QR karty podpory:
+// 1) Tampony na fakultu (Fio API) — volitelné UČO jako VS (nikam se neukládá, hashuje se lokálně v prohlížeči)
+// 2) Charita Ostrava — čistý přímý dar na účet KB Ostrava (bez odemykání tématu)
 (function (global) {
     'use strict';
 
-    const VS_STORAGE_KEY = 'isrozpis_tampon_vs';
-    const UNLOCK_PREFIX = 'isrozpis_unlocked_';
-    const DEMO_TAMPON_ACCOUNT = '2000000000/2010'; // jen pro ?demo=1 náhled
+    const UNLOCK_KEY = 'isrozpis_unlocked_pink';
+    const KEY_HASH_STORAGE_KEY = 'isrozpis_key_hash';
+    const DEMO_TAMPON_ACCOUNT = '2000000000/2010';
 
     function cfg() {
         return global.ISROZPIS_CONFIG || {};
@@ -18,35 +20,35 @@
         }
     }
 
-    function getOrCreateUserVs() {
+    function isPinkUnlocked() {
         try {
-            const saved = localStorage.getItem(VS_STORAGE_KEY);
-            if (saved && /^\d{6,10}$/.test(saved)) return saved;
-            const rand = String(Math.floor(100000 + Math.random() * 899999));
-            const vs = '77' + rand; // prefix 77 = RozpIS tampony
-            localStorage.setItem(VS_STORAGE_KEY, vs);
-            return vs;
-        } catch {
-            return '77123456';
-        }
-    }
-
-    function isUnlocked(theme) {
-        try {
-            return localStorage.getItem(UNLOCK_PREFIX + theme) === '1';
+            return localStorage.getItem(UNLOCK_KEY) === '1'
+                || localStorage.getItem('isrozpis_unlocked_tampon') === '1';
         } catch {
             return false;
         }
     }
 
-    function markUnlocked(theme, onThemeUnlocked) {
+    function normalizeDigits(raw) {
+        return String(raw || '').replace(/\D/g, '').replace(/^0+/, '');
+    }
+
+    async function hashUcoLocal(rawUco) {
+        const norm = normalizeDigits(rawUco);
+        if (!norm || norm.length < 4 || !global.crypto?.subtle) return null;
+        const bytes = new TextEncoder().encode('isrozpis-pink-key:' + norm);
+        const digest = await global.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    function getSavedKeyHash() {
         try {
-            localStorage.setItem(UNLOCK_PREFIX + theme, '1');
-        } catch {}
-        if (typeof onThemeUnlocked === 'function') {
-            onThemeUnlocked(theme);
-        } else if (global.RozpisThemes && typeof global.RozpisThemes.unlockTheme === 'function') {
-            global.RozpisThemes.unlockTheme(theme);
+            const v = localStorage.getItem(KEY_HASH_STORAGE_KEY);
+            return v && /^[a-f0-9]{64}$/i.test(v) ? v.toLowerCase() : null;
+        } catch {
+            return null;
         }
     }
 
@@ -63,11 +65,13 @@
             await navigator.clipboard.writeText(text);
             if (btn) {
                 const prev = btn.textContent;
-                btn.textContent = 'Zkopírováno ✓';
-                setTimeout(() => { btn.textContent = prev; }, 1600);
+                btn.textContent = 'Hotovo';
+                setTimeout(() => { btn.textContent = prev; }, 1400);
             }
         } catch {}
     }
+
+    const SHIELD_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
 
     function mount(containerEl, options = {}) {
         if (!containerEl) return;
@@ -80,7 +84,6 @@
             url: 'https://ostrava.charita.cz',
             defaultMessage: 'Dar - isrozpis.cz'
         };
-        const userVs = getOrCreateUserVs();
 
         let tamponAccount = c.TAMPON_ACCOUNT_FALLBACK || '';
         const cached = global.RozpisTamponCounter?.getCachedStats?.();
@@ -90,34 +93,39 @@
         const state = {
             tamponAmount: 100,
             charitaAmount: 100,
-            tamponAccount
+            tamponAccount,
+            ucoVs: ''
         };
 
-        const hasTamponUnlock = isUnlocked('tampon');
-        const hasCharitaUnlock = isUnlocked('charita');
+        const pinkUnlocked = isPinkUnlocked();
+        const inPlanner = Boolean(options.inPlanner);
 
         containerEl.innerHTML = `
             <div class="support-grid">
-                <!-- Karta 1: Tampony na fakultu -->
-                <article class="support-card support-tampon" data-support-card="tampon">
+                <article class="support-card" data-support-card="tampon">
                     <div class="sc-head">
-                        <span class="sc-badge sc-badge-pink">🩸 Tampony na fakultu</span>
-                        ${hasTamponUnlock ? '<span class="sc-unlocked-pill">🩷 Téma odemčeno</span>' : '<span class="sc-bonus-pill">100+ Kč → 🩷 růžové téma</span>'}
+                        <span class="sc-label"><span class="sc-dot is-pink" aria-hidden="true"></span>Tampony na fakultu</span>
+                        <span class="sc-perk ${pinkUnlocked ? 'is-unlocked' : ''}">${pinkUnlocked ? 'Růžové téma odemčeno' : `${minUnlock}+ Kč · Růžové téma`}</span>
                     </div>
-                    <h3>Doplníme tampony na fakultu</h3>
+                    <h3>Doplníme hygienické potřeby</h3>
                     <p class="sc-desc">
-                        Peníze jdou na samostatný Fio účet. Jakmile se nastřádá <strong>1 000 Kč</strong>, nakoupím hygienické potřeby, doplním je na fakultě a přidám sem fotku.
+                        Peníze jdou na samostatný Fio účet. Při každé tisícovce nakoupím tampony na fakultu a přidám sem fotku.
                     </p>
 
                     <div class="amount-pills" data-for="tampon">
                         <button type="button" class="amount-pill" data-amount="50">50 Kč</button>
-                        <button type="button" class="amount-pill is-active" data-amount="100">100 Kč ★</button>
+                        <button type="button" class="amount-pill is-active" data-amount="100">100 Kč</button>
                         <button type="button" class="amount-pill" data-amount="200">200 Kč</button>
-                        <button type="button" class="amount-pill" data-amount="custom">Vlastní</button>
+                        <button type="button" class="amount-pill" data-amount="custom">Jiná</button>
                     </div>
                     <div class="custom-amount-row hidden" data-custom-row="tampon">
-                        <input type="number" min="1" step="10" placeholder="Částka v Kč" data-custom-input="tampon">
+                        <input type="number" min="1" step="10" placeholder="Částka" data-custom-input="tampon">
                         <span>Kč</span>
+                    </div>
+
+                    <div class="uco-vs-field">
+                        <label for="support-uco-vs-${inPlanner ? 'modal' : 'home'}">Variabilní symbol — tvoje UČO (volitelné)</label>
+                        <input id="support-uco-vs-${inPlanner ? 'modal' : 'home'}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Např. 512345 — jen pro odemčení Růžového tématu" data-uco-vs-input>
                     </div>
 
                     <div class="qr-box" data-qr-box="tampon">
@@ -127,45 +135,38 @@
                     <div class="bank-meta" data-meta="tampon"></div>
 
                     <div class="unlock-box">
-                        <div class="unlock-note" data-unlock-note="tampon">
-                            🎁 Příspěvek <strong>${minUnlock} Kč a víc</strong> automaticky odemkne <strong>růžové tamponové téma</strong> v plánovači (ověřeno přes Fio API).
-                        </div>
                         <div class="unlock-actions">
-                            <button type="button" class="btn-rz btn-pink" data-verify-tampon>
-                                ${hasTamponUnlock ? 'Zapnout růžové téma 🩷' : 'Ověřit platbu a odemknout 🩷'}
-                            </button>
-                            ${options.onThemeUnlocked ? '' : '<a href="/planovac/" class="btn-rz btn-soft" data-preview-link="tampon">Vyzkoušet v plánovači</a>'}
+                            ${inPlanner
+                                ? `<button type="button" class="btn-rz btn-pink" data-verify-pink>${pinkUnlocked ? 'Zapnout Růžové téma' : 'Ověřit a odemknout Růžové'}</button>`
+                                : `<a href="/planovac/" class="btn-rz btn-pink">Otevřít plánovač</a>`
+                            }
                         </div>
                         <div class="verify-status" data-verify-status="tampon"></div>
-                        <details class="restore-vs">
-                            <summary>Už jsi přispěl/a na jiném zařízení? Obnovit podle VS</summary>
-                            <div class="restore-vs-row">
-                                <input type="text" inputmode="numeric" maxlength="10" placeholder="Tvůj VS (např. ${escapeHtml(userVs)})" data-restore-vs-input>
-                                <button type="button" class="btn-rz btn-soft" data-restore-vs-btn>Ověřit</button>
-                            </div>
-                        </details>
+                        <div class="support-privacy-row">
+                            ${SHIELD_SVG}
+                            <span>UČO nikam neukládáme. Zůstává jen jako klíč pro Růžové téma (v prohlížeči se převádí na jednosměrný SHA-256 otisk). Bez zadání UČO je dar 100 % anonymní.</span>
+                        </div>
                     </div>
                 </article>
 
-                <!-- Karta 2: Charita Ostrava -->
-                <article class="support-card support-charita" data-support-card="charita">
+                <article class="support-card" data-support-card="charita">
                     <div class="sc-head">
-                        <span class="sc-badge sc-badge-blue">💙 Charita Ostrava</span>
-                        ${hasCharitaUnlock ? '<span class="sc-unlocked-pill is-blue">💙 Téma odemčeno</span>' : '<span class="sc-bonus-pill is-blue">100+ Kč → 💙 modré téma</span>'}
+                        <span class="sc-label"><span class="sc-dot is-blue" aria-hidden="true"></span>Charita Ostrava</span>
+                        <span class="sc-perk">Přímý účet KB</span>
                     </div>
-                    <h3>Přímo na pomoc lidem v Ostravě</h3>
+                    <h3>Přímo na pomoc v Ostravě</h3>
                     <p class="sc-desc">
-                        Tento QR kód pošle dar <strong>přímo na oficiální účet Charity Ostrava</strong> bez jakéhokoli prostředníka. Účet si můžeš ověřit na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
+                        QR kód pošle dar přímo na oficiální účet Charity Ostrava bez prostředníka. Účet si můžeš ověřit na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
                     </p>
 
-                    <div class="amount-pills is-blue" data-for="charita">
+                    <div class="amount-pills" data-for="charita">
                         <button type="button" class="amount-pill" data-amount="50">50 Kč</button>
-                        <button type="button" class="amount-pill is-active" data-amount="100">100 Kč ★</button>
+                        <button type="button" class="amount-pill is-active" data-amount="100">100 Kč</button>
                         <button type="button" class="amount-pill" data-amount="200">200 Kč</button>
-                        <button type="button" class="amount-pill" data-amount="custom">Vlastní</button>
+                        <button type="button" class="amount-pill" data-amount="custom">Jiná</button>
                     </div>
                     <div class="custom-amount-row hidden" data-custom-row="charita">
-                        <input type="number" min="1" step="10" placeholder="Částka v Kč" data-custom-input="charita">
+                        <input type="number" min="1" step="10" placeholder="Částka" data-custom-input="charita">
                         <span>Kč</span>
                     </div>
 
@@ -176,18 +177,7 @@
                     <div class="bank-meta" data-meta="charita"></div>
 
                     <div class="unlock-box">
-                        <div class="unlock-note is-blue">
-                            💙 Dar Charitě jde mimo náš účet, takže ho nekontrolujeme bankovním API — stačí čestně potvrdit, že jsi přispěl/a, a odemkne se <strong>modré téma Charita Ostrava</strong>.
-                        </div>
-                        <div class="unlock-actions">
-                            <button type="button" class="btn-rz btn-blue" data-unlock-charita>
-                                ${hasCharitaUnlock ? 'Zapnout modré téma 💙' : 'Poslal/a jsem dar — odemknout 💙 téma'}
-                            </button>
-                        </div>
-                        <div class="verify-status" data-verify-status="charita"></div>
-                        <p class="charita-tax-note">
-                            Potřebuješ potvrzení o daru pro daně? Použij formulář přímo na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
-                        </p>
+                        <p class="unlock-footnote">Dar jde mimo náš účet a nijak ho neevidujeme ani neověřujeme. Potvrzení o daru pro daně vystaví <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.</p>
                     </div>
                 </article>
             </div>
@@ -198,23 +188,22 @@
         const tamponMeta = containerEl.querySelector('[data-meta="tampon"]');
         const charitaMeta = containerEl.querySelector('[data-meta="charita"]');
         const tamponStatus = containerEl.querySelector('[data-verify-status="tampon"]');
-        const charitaStatus = containerEl.querySelector('[data-verify-status="charita"]');
+        const ucoInput = containerEl.querySelector('[data-uco-vs-input]');
 
         async function updateTamponQr() {
             const acc = state.tamponAccount;
+            const vsDigits = normalizeDigits(state.ucoVs);
+
             if (!acc) {
                 tamponQrBox.innerHTML = `
                     <div class="qr-unconfigured">
-                        <div class="qr-unconfigured-icon">🏦</div>
-                        <strong>Samostatný Fio účet právě zakládáme</strong>
-                        <p>Číslo účtu i QR kód se tu objeví hned po jeho doplnění do nastavení webu.</p>
+                        <strong>Účet zatím není nastavený</strong>
+                        <p>QR kód se zobrazí po doplnění čísla účtu.</p>
                     </div>
                 `;
-                tamponMeta.innerHTML = `
-                    <div class="meta-row"><span>Tvůj variabilní symbol</span><strong>${escapeHtml(userVs)}</strong> <button type="button" class="copy-mini" data-copy="${escapeHtml(userVs)}">Kopírovat</button></div>
-                    <div class="meta-row"><span>Poznámka</span><span>Ulož si VS — odemkne růžové téma i na jiném PC</span></div>
-                `;
-                bindCopyButtons(tamponMeta);
+                tamponMeta.innerHTML = vsDigits
+                    ? `<div class="meta-row"><span>Variabilní symbol</span><strong>${escapeHtml(vsDigits)}</strong></div>`
+                    : '';
                 return;
             }
 
@@ -222,20 +211,20 @@
                 const { dataUrl } = await global.RozpisSpayd.renderSpaydQrToDataUrl({
                     accountNumber: acc,
                     amount: state.tamponAmount,
-                    variableSymbol: userVs,
+                    variableSymbol: vsDigits || undefined,
                     message: 'RozpIS tampony na fakultu'
                 });
                 const demoBanner = isDemoMode() && !c.TAMPON_ACCOUNT_FALLBACK && !cached?.accountNumber
-                    ? '<div class="demo-qr-tag">Ukázkový QR (demo režim)</div>'
+                    ? '<div class="demo-qr-tag">Ukázkový QR (demo)</div>'
                     : '';
                 tamponQrBox.innerHTML = `<img src="${dataUrl}" alt="QR platba na tampony na fakultu" class="qr-img">${demoBanner}`;
-            } catch (err) {
+            } catch {
                 tamponQrBox.innerHTML = `<div class="qr-placeholder">QR kód se nepodařilo vygenerovat.</div>`;
             }
 
             tamponMeta.innerHTML = `
-                <div class="meta-row"><span>Účet (Fio)</span><strong>${escapeHtml(acc)}</strong> <button type="button" class="copy-mini" data-copy="${escapeHtml(acc)}">Kopírovat</button></div>
-                <div class="meta-row"><span>Variabilní symbol</span><strong>${escapeHtml(userVs)}</strong> <button type="button" class="copy-mini" data-copy="${escapeHtml(userVs)}">Kopírovat</button></div>
+                <div class="meta-row"><span>Účet Fio</span><span class="meta-val"><strong>${escapeHtml(acc)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(acc)}">Kopírovat</button></span></div>
+                ${vsDigits ? `<div class="meta-row"><span>Variabilní symbol</span><span class="meta-val"><strong>${escapeHtml(vsDigits)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(vsDigits)}">Kopírovat</button></span></div>` : `<div class="meta-row"><span>Variabilní symbol</span><span style="color:var(--rz-subtle);">žádný (anonymní dar)</span></div>`}
                 <div class="meta-row"><span>Částka</span><strong>${state.tamponAmount ? escapeHtml(state.tamponAmount + ' Kč') : 'libovolná'}</strong></div>
             `;
             bindCopyButtons(tamponMeta);
@@ -254,7 +243,7 @@
             }
 
             charitaMeta.innerHTML = `
-                <div class="meta-row"><span>Účet (KB Ostrava)</span><strong>${escapeHtml(charita.accountNumber)}</strong> <button type="button" class="copy-mini" data-copy="${escapeHtml(charita.accountNumber)}">Kopírovat</button></div>
+                <div class="meta-row"><span>Účet KB Ostrava</span><span class="meta-val"><strong>${escapeHtml(charita.accountNumber)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(charita.accountNumber)}">Kopírovat</button></span></div>
                 <div class="meta-row"><span>Příjemce</span><strong>${escapeHtml(charita.name)}</strong></div>
                 <div class="meta-row"><span>Částka</span><strong>${state.charitaAmount ? escapeHtml(state.charitaAmount + ' Kč') : 'libovolná'}</strong></div>
             `;
@@ -294,6 +283,14 @@
             });
         }
 
+        if (ucoInput) {
+            ucoInput.addEventListener('input', () => {
+                state.ucoVs = ucoInput.value.replace(/\D/g, '').slice(0, 7);
+                if (ucoInput.value !== state.ucoVs) ucoInput.value = state.ucoVs;
+                updateTamponQr();
+            });
+        }
+
         setupAmountPills('tampon', (amt) => {
             state.tamponAmount = amt;
             updateTamponQr();
@@ -303,64 +300,48 @@
             updateCharitaQr();
         });
 
-        async function verifyVs(vsToCheck, statusEl, btn) {
-            const cleanVs = String(vsToCheck || '').replace(/\D/g, '');
-            if (cleanVs.length < 4) {
-                statusEl.textContent = 'Zadej prosím platný variabilní symbol (4–10 číslic).';
-                statusEl.className = 'verify-status is-error';
-                return;
-            }
-            if (btn) btn.disabled = true;
-            statusEl.textContent = 'Ověřuji platbu přes Fio API…';
-            statusEl.className = 'verify-status';
-
-            try {
-                const res = await fetch(c.VERIFY_ENDPOINT || '/api/verify-donation', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ vs: cleanVs })
-                });
-                const data = await res.json();
-                if (data.unlocked) {
-                    try { localStorage.setItem(VS_STORAGE_KEY, cleanVs); } catch {}
-                    statusEl.textContent = 'Děkujeme! Platba ověřena — růžové téma je odemčené. 🩷';
-                    statusEl.className = 'verify-status is-ok';
-                    markUnlocked('tampon', options.onThemeUnlocked);
-                } else {
-                    statusEl.textContent = data.message || 'Platbu s tímto VS jsme zatím neviděli (převod může trvat pár minut).';
-                    statusEl.className = 'verify-status is-warn';
+        const verifyBtn = containerEl.querySelector('[data-verify-pink]');
+        if (verifyBtn) {
+            verifyBtn.addEventListener('click', async () => {
+                if (isPinkUnlocked()) {
+                    if (typeof options.onThemeUnlocked === 'function') options.onThemeUnlocked('pink');
+                    return;
                 }
-            } catch {
-                statusEl.textContent = 'Ověřovací API momentálně není dostupné (na lokálním náhledu bez Fio tokenu to je normální).';
-                statusEl.className = 'verify-status is-warn';
-            } finally {
-                if (btn) btn.disabled = false;
-            }
+
+                let keyHash = null;
+                if (state.ucoVs.length >= 4) {
+                    keyHash = await hashUcoLocal(state.ucoVs);
+                } else {
+                    keyHash = getSavedKeyHash();
+                }
+
+                if (!keyHash) {
+                    tamponStatus.textContent = 'Zadej výše své UČO (použije se jen jako lokální SHA-256 klíč) nebo si nejdřív přidej předmět přes rozšíření.';
+                    tamponStatus.className = 'verify-status is-warn';
+                    return;
+                }
+
+                verifyBtn.disabled = true;
+                tamponStatus.textContent = 'Ověřuji klíč proti Fio účtu…';
+                tamponStatus.className = 'verify-status';
+
+                if (global.RozpisThemes && typeof global.RozpisThemes.verifyPinkThemeUnlock === 'function') {
+                    const result = await global.RozpisThemes.verifyPinkThemeUnlock({ keyHashOverride: keyHash, silent: false });
+                    verifyBtn.disabled = false;
+                    if (result.unlocked) {
+                        tamponStatus.textContent = 'Platba ověřena. Růžové téma je aktivní.';
+                        tamponStatus.className = 'verify-status is-ok';
+                        if (typeof options.onThemeUnlocked === 'function') options.onThemeUnlocked('pink');
+                    } else {
+                        tamponStatus.textContent = result.message || 'Zatím nenalezeno.';
+                        tamponStatus.className = 'verify-status is-warn';
+                    }
+                } else {
+                    verifyBtn.disabled = false;
+                }
+            });
         }
 
-        const verifyBtn = containerEl.querySelector('[data-verify-tampon]');
-        verifyBtn.addEventListener('click', () => {
-            if (isUnlocked('tampon')) {
-                markUnlocked('tampon', options.onThemeUnlocked);
-                return;
-            }
-            verifyVs(userVs, tamponStatus, verifyBtn);
-        });
-
-        const restoreBtn = containerEl.querySelector('[data-restore-vs-btn]');
-        const restoreInput = containerEl.querySelector('[data-restore-vs-input]');
-        restoreBtn.addEventListener('click', () => {
-            verifyVs(restoreInput.value, tamponStatus, restoreBtn);
-        });
-
-        const charitaBtn = containerEl.querySelector('[data-unlock-charita]');
-        charitaBtn.addEventListener('click', () => {
-            charitaStatus.textContent = 'Mockrát děkujeme za podporu Charity Ostrava! Modré téma je aktivní. 💙';
-            charitaStatus.className = 'verify-status is-ok';
-            markUnlocked('charita', options.onThemeUnlocked);
-        });
-
-        // Aktualizovat číslo účtu, pokud dorazí později z /api/tampon-stats
         global.addEventListener('isrozpis:stats-loaded', (e) => {
             const acc = e.detail?.stats?.accountNumber;
             if (acc && acc !== state.tamponAccount) {
@@ -373,5 +354,5 @@
         updateCharitaQr();
     }
 
-    global.RozpisSupport = { mount, isUnlocked, getOrCreateUserVs };
+    global.RozpisSupport = { mount, isPinkUnlocked, hashUcoLocal };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

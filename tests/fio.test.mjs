@@ -7,6 +7,7 @@ import {
     REFRESH_INTERVAL_MS,
     FIO_MIN_GAP_MS
 } from '../functions/api/_fio.js';
+import { onRequestPost as verifyDonationPost } from '../functions/api/verify-donation.js';
 
 function createMemoryKv() {
     const store = new Map();
@@ -107,6 +108,36 @@ test('getTamponSnapshot respects 45s rate limit and handles HTTP 409 gracefully'
     assert.equal(calls, 2);
     assert.equal(fallback.mode, 'rate_limited_cached');
     assert.equal(fallback.totalRaisedCzk, 300);
+});
+
+test('verify-donation accepts only 64-hex SHA-256 keyHash and matches Fio VS hash', async () => {
+    const kv = createMemoryKv();
+    const mockFetch = async () => new Response(JSON.stringify(SAMPLE_FIO), { status: 200 });
+    const env = { FIO_API_TOKEN: 'dummy-token', TAMPON_KV: kv };
+    await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: Date.UTC(2026, 9, 1, 12, 0, 0), fetchImpl: mockFetch });
+
+    // Odmítne surové UČO / VS místo hashe
+    const badRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            body: JSON.stringify({ keyHash: '77001122' })
+        })
+    });
+    assert.equal(badRes.status, 400);
+
+    // Přijme odpovídající SHA-256 hash s prefixem isrozpis-pink-key:
+    const goodHash = await hashVs('77001122');
+    const okRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            body: JSON.stringify({ keyHash: goodHash })
+        })
+    });
+    assert.equal(okRes.status, 200);
+    const okBody = await okRes.json();
+    assert.equal(okBody.unlocked, true);
 });
 
 test('getTamponSnapshot returns clean unconfigured state without token', async () => {

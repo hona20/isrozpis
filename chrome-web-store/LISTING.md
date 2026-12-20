@@ -20,7 +20,7 @@ RozpIS je bezplatný nezávislý studentský nástroj, který ti pomůže poskl�
 
 **Soukromí na prvním místě:**
 - Rozšíření pracuje **100 % lokálně** v prohlížeči.
-- **Nečte tvoje UČO, jméno ani žádné přihlašovací údaje.**
+- **Neukládá ani nikam neposílá tvoje surové UČO, jméno ani přihlašovací údaje.** Pro ověření volitelného Růžového tématu se z UČO lokálně v prohlížeči spočítá jen jednosměrný SHA-256 klíč.
 - Neposílá žádná data na cizí servery, neobsahuje analytiku ani reklamy.
 - Nic samo nerefreshuje, nekliká ani neběží na pozadí.
 
@@ -29,7 +29,7 @@ RozpIS je bezplatný nezávislý studentský nástroj, který ti pomůže poskl�
 ## Detailed Description (EN — pro reviewery)
 RozpIS is a free, independent student tool that lets Masaryk University students import lecture and seminar timetables from an `is.muni.cz` course page into the free visual schedule planner at `https://isrozpis.cz/planovac/`.
 
-All parsing happens 100% locally in the browser. The extension never accesses student IDs (UČO), names, or credentials, makes zero external network requests, has no background service worker, and does not perform any automation or auto-refreshing.
+All parsing happens 100% locally in the browser. For an optional Pink supporter theme unlock, the content script computes a one-way SHA-256 hash of the student ID in the browser; the raw UČO never leaves the content script. The extension makes zero external network requests, has no background service worker, and does not perform any automation or auto-refreshing.
 
 ## Zdůvodnění oprávnění (Privacy Practices → Permissions)
 - **Single purpose:** Reads lecture and seminar timetable data from the currently active `is.muni.cz` course information page when clicked by the user, and opens it in `https://isrozpis.cz/planovac/`.

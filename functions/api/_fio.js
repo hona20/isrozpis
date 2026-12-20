@@ -6,7 +6,7 @@
 
 export const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 export const FIO_MIN_GAP_MS = 45 * 1000;
-export const CACHE_KEY = 'fio_cache_v1';
+export const CACHE_KEY = 'fio_cache_v2';
 
 export function normalizeVs(raw) {
     const digits = String(raw ?? '').replace(/\D/g, '').replace(/^0+/, '');
@@ -16,12 +16,14 @@ export function normalizeVs(raw) {
 export async function hashVs(vs) {
     const norm = normalizeVs(vs);
     if (!norm) return '';
-    const data = new TextEncoder().encode(`isrozpis-tampon-vs:${norm}`);
+    const data = new TextEncoder().encode(`isrozpis-pink-key:${norm}`);
     const digest = await crypto.subtle.digest('SHA-256', data);
     return Array.from(new Uint8Array(digest))
         .map((b) => b.toString(16).padStart(2, '0'))
         .join('');
 }
+
+export const hashKey = hashVs;
 
 export function parseFioTransactions(json, { minUnlockCzk = 100 } = {}) {
     const rows = json?.accountStatement?.transactionList?.transaction;

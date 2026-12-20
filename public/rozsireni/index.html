@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chrome rozšíření — RozpIS (isrozpis.cz)</title>
-    <meta name="description" content="Stáhni si čisté, lokální rozšíření RozpIS pro Google Chrome. Načte předměty z IS MUNI přímo do isrozpis.cz/planovac/.">
+    <title>Chrome rozšíření — RozpIS</title>
+    <meta name="description" content="Čisté, lokální rozšíření RozpIS pro Google Chrome.">
     <link rel="icon" type="image/png" href="/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body class="site-body">
     <nav class="site-nav">
@@ -20,51 +22,56 @@
                 <a href="/rozsireni/" class="is-active">Rozšíření</a>
                 <a href="/navod/">Návod</a>
                 <a href="/#podpora">Podpořit</a>
-                <a href="/planovac/" class="nav-cta">Otevřít plánovač →</a>
+                <a href="/planovac/" class="nav-cta">Plánovač</a>
             </div>
         </div>
     </nav>
 
     <main class="site-container">
         <article class="doc-card">
-            <div class="hero-badge" id="cws-status-badge">🧩 Rozšíření v2.0.0 · 100 % lokální & bez obfuskace</div>
-            <h1>Rozšíření RozpIS pro Google Chrome</h1>
+            <div class="doc-eyebrow">Rozšíření v2.0.0 · lokální a neobfuskované</div>
+            <h1>Rozšíření pro Google Chrome</h1>
             <p>
-                Rozšíření umí jedinou věc a dělá ji jednoduše: když máš v IS MUNI otevřenou stránku předmětu, přečte rozpis přednášek a seminářů přímo u tebe v prohlížeči a otevře ho v plánovači na <strong>isrozpis.cz/planovac/</strong>.
+                Přečte přednášky a semináře ze stránky předmětu v IS MUNI přímo u tebe v prohlížeči a otevře je v plánovači na <strong>isrozpis.cz/planovac/</strong>.
             </p>
 
-            <div style="display:flex; flex-wrap:wrap; gap:12px; margin:20px 0;" id="ext-download-actions">
-                <a href="/downloads/isrozpis-rozsireni.zip" download="isrozpis-rozsireni.zip" class="btn-rz btn-green">⬇ Stáhnout čistý ZIP (v2.0.0)</a>
-                <a href="/planovac/" class="btn-rz btn-soft">Otevřít plánovač →</a>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 12px;" id="ext-download-actions">
+                <a href="/downloads/isrozpis-rozsireni.zip" download="isrozpis-rozsireni.zip" class="btn-rz btn-green">Stáhnout ZIP (v2.0.0)</a>
+                <a href="/planovac/" class="btn-rz btn-soft">Otevřít plánovač</a>
             </div>
-            <p id="cws-note" style="font-size:13.5px; color:#54645b;">
-                Chystáme i publikaci přímo do Chrome Web Store — do té doby můžeš použít čistý, neobfuskovaný ZIP výše (funguje v Chrome, Edge, Brave i Opera).
+            <p id="cws-note" style="font-size:13px; color:var(--rz-subtle);">
+                Balíček chystáme i do Chrome Web Store. Mezitím můžeš použít čistý ZIP výše — funguje v Chrome, Edge, Brave i Opera.
             </p>
 
-            <h2>Instalace ze ZIPu (zabere 30 vteřin)</h2>
+            <hr class="doc-divider">
+
+            <h2>Instalace ze ZIPu</h2>
             <ol>
-                <li>Stáhni si soubor <code>isrozpis-rozsireni.zip</code> a <strong>rozbal ho</strong> do nějaké stálé složky (např. <code>Dokumenty/RozpIS</code>).</li>
-                <li>Otevři v prohlížeči adresu <code>chrome://extensions</code> (v Edge <code>edge://extensions</code>).</li>
-                <li>Vpravo nahoře zapni přepínač <strong>Režim pro vývojáře</strong>.</li>
-                <li>Klikni na <strong>Načíst rozbalené</strong> a vyber rozbalenou složku s rozšířením.</li>
+                <li>Stáhni <code>isrozpis-rozsireni.zip</code> a rozbal ho do stálé složky.</li>
+                <li>Otevři <code>chrome://extensions</code> (v Edge <code>edge://extensions</code>).</li>
+                <li>Vpravo nahoře zapni <strong>Režim pro vývojáře</strong>.</li>
+                <li>Klikni na <strong>Načíst rozbalené</strong> a vyber rozbalenou složku.</li>
             </ol>
 
-            <h2>Úplná transparentnost: co dělá a co NEDĚLÁ</h2>
-            <div class="doc-grid-2">
-                <div class="do-dont-box is-do">
-                    <strong>✅ Co rozšíření dělá</strong>
+            <hr class="doc-divider">
+
+            <h2>Co dělá a co nedělá</h2>
+            <div class="do-dont-grid">
+                <div class="do-dont-col">
+                    <h3>Co dělá</h3>
                     <ul>
-                        <li>Přečte rozvrh přednášek a seminářů ze stránky <em>Informace o předmětu</em> na <code>is.muni.cz</code>, až když na něj sám klikneš.</li>
-                        <li>Celé parsování provádí lokálně přímo v prohlížeči (čistý, čitelný JavaScript).</li>
-                        <li>Předá předmět do <code>isrozpis.cz/planovac/</code> přes lokální URL fragment (<code>#import=...</code>).</li>
+                        <li>Přečte rozvrh ze stránky <em>Informace o předmětu</em> na <code>is.muni.cz</code> po tvém kliknutí.</li>
+                        <li>Zpracovává data lokálně v prohlížeči.</li>
+                        <li>Z UČO lokálně vytvoří jen jednosměrný SHA-256 klíč pro ověření volitelného Růžového tématu.</li>
+                        <li>Předá předmět přes URL fragment (<code>#import=...</code>) do plánovače.</li>
                     </ul>
                 </div>
-                <div class="do-dont-box is-dont">
-                    <strong>🚫 Co rozšíření zásadně nedělá</strong>
+                <div class="do-dont-col is-dont">
+                    <h3>Co nedělá</h3>
                     <ul>
-                        <li>Nečte tvoje UČO, jméno ani žádné přihlašovací údaje.</li>
-                        <li>Neposílá žádná data na cizí server (žádné API, žádné trackery).</li>
-                        <li>Nic samo nerefreshuje, nekliká na registrace, nehlídá kapacity ani neběží na pozadí.</li>
+                        <li>Neukládá ani nikam neposílá tvoje surové UČO, jméno ani přihlašovací údaje.</li>
+                        <li>Neposílá žádná data rozvrhu na cizí server.</li>
+                        <li>Nic samo nerefreshuje, nekliká ani neběží na pozadí.</li>
                     </ul>
                 </div>
             </div>
@@ -73,21 +80,20 @@
 
     <footer class="site-footer">
         <div class="site-container">
-            <div>
+            <div class="site-footer-links">
                 <a href="/">isrozpis.cz</a>
-                · <a href="/planovac/">Plánovač</a>
-                · <a href="/rozsireni/">Rozšíření</a>
-                · <a href="/navod/">Návod</a>
-                · <a href="/soukromi/">Soukromí</a>
-                · <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
+                <a href="/planovac/">Plánovač</a>
+                <a href="/navod/">Návod</a>
+                <a href="/soukromi/">Soukromí</a>
+                <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
             </div>
             <div class="site-footer-disclaimer">
-                Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+                RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
             </div>
         </div>
     </footer>
 
-    <script src="/assets/js/config.js?v=1"></script>
+    <script src="/assets/js/config.js?v=2"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const c = window.ISROZPIS_CONFIG;
@@ -98,14 +104,14 @@
                 cwsBtn.target = '_blank';
                 cwsBtn.rel = 'noopener noreferrer';
                 cwsBtn.className = 'btn-rz btn-green';
-                cwsBtn.textContent = '🌐 Přidat z Chrome Web Store';
+                cwsBtn.textContent = 'Přidat z Chrome Web Store';
                 const zipBtn = actions.querySelector('a[download]');
                 if (zipBtn) {
                     zipBtn.className = 'btn-rz btn-soft';
-                    zipBtn.textContent = '⬇ Stáhnout ZIP zálohu';
+                    zipBtn.textContent = 'Stáhnout ZIP zálohu';
                 }
                 actions.prepend(cwsBtn);
-                document.getElementById('cws-note').textContent = 'Doporučujeme instalaci z Chrome Web Store (automatické aktualizace). ZIP záloha zůstává k dispozici níže.';
+                document.getElementById('cws-note').textContent = 'Doporučujeme instalaci z Chrome Web Store. ZIP záloha zůstává k dispozici výše.';
             }
         });
     </script>

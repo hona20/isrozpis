@@ -12,7 +12,7 @@
     }
 
     function formatRelativeTime(iso) {
-        if (!iso) return 'zatím nesynchronizováno';
+        if (!iso) return 'čeká na synchronizaci';
         const diffMs = Date.now() - new Date(iso).getTime();
         if (!Number.isFinite(diffMs) || diffMs < 0) return 'právě teď';
         const mins = Math.floor(diffMs / 60000);
@@ -78,37 +78,33 @@
         const refreshMin = Number(stats?.refreshIntervalMinutes) || 30;
         const readyToBuy = currentCycle >= goalStep;
 
-        const statusBadge = stats?.configured
-            ? `↻ Obnovuje se každých ${refreshMin} min · aktualizováno ${formatRelativeTime(stats.syncedAt)}`
-            : `⏳ Čeká na napojení Fio účtu · obnovování nastaveno na ${refreshMin} min`;
-
-        const headline = readyToBuy
-            ? `Máme ${formatCzk(currentCycle)} — jde se nakupovat! 🎉`
-            : `${formatCzk(currentCycle)} <span class="tc-goal">/ ${formatCzk(goalStep)}</span>`;
+        const syncLabel = stats?.configured
+            ? `Aktualizováno ${formatRelativeTime(stats.syncedAt)} · obnova každých ${refreshMin} min`
+            : `Obnova každých ${refreshMin} min`;
 
         const sub = readyToBuy
-            ? `Cíl ${formatCzk(goalStep)} je splněn! Další nákup už je na cestě na fakultu.`
-            : `Zbývá ${formatCzk(remaining)} do dalšího nákupu tamponů na fakultu.`;
+            ? `Cíl ${formatCzk(goalStep)} je splněn, jde se nakupovat na fakultu.`
+            : `Do dalšího nákupu zbývá ${formatCzk(remaining)}.`;
 
         el.innerHTML = `
             <div class="tampon-counter ${compact ? 'is-compact' : ''}">
                 <div class="tc-top">
                     <div>
-                        <div class="tc-eyebrow">🩸 Tampon Counter · průběžný stav</div>
-                        <div class="tc-value">${headline}</div>
-                        <div class="tc-sub">${sub}</div>
+                        <div class="tc-eyebrow"><span class="tc-dot" aria-hidden="true"></span>Tampony na fakultu · Fio účet</div>
+                        <div class="tc-value">${formatCzk(currentCycle)} <span class="tc-goal">/ ${formatCzk(goalStep)}</span></div>
+                        <div class="tc-sub">${escapeHtml(sub)}</div>
                     </div>
-                    <div class="tc-pct" aria-label="Plnění cíle">${progressPct}%</div>
+                    <div class="tc-pct" aria-label="Plnění cíle">${progressPct} %</div>
                 </div>
                 <div class="tc-bar" role="progressbar" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
                     <div class="tc-bar-fill" style="width: ${progressPct}%;"></div>
                 </div>
                 <div class="tc-meta">
-                    <span><strong>Celkem vybráno:</strong> ${formatCzk(totalRaised)}</span>
-                    <span><strong>Příspěvků:</strong> ${donorsCount}</span>
-                    <span><strong>Nakoupeno:</strong> ${purchases.length}× (${formatCzk(totalSpent)})</span>
+                    <span>Vybráno celkem <strong>${formatCzk(totalRaised)}</strong></span>
+                    <span>Příspěvků <strong>${donorsCount}</strong></span>
+                    <span>Nakoupeno <strong>${purchases.length}×</strong> (${formatCzk(totalSpent)})</span>
+                    <span class="tc-meta-sync">${escapeHtml(syncLabel)}</span>
                 </div>
-                <div class="tc-sync">${escapeHtml(statusBadge)}</div>
             </div>
         `;
     }
@@ -139,10 +135,15 @@
         if (!purchases.length) {
             el.innerHTML = `
                 <div class="purchases-empty">
-                    <div class="purchases-empty-icon">📸</div>
+                    <div class="purchases-empty-icon" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                    </div>
                     <div>
-                        <strong>Tady budou fotky z nákupů</strong>
-                        <p>Jakmile se na účtu nastřádá první 1 000 Kč, nakoupím hygienické potřeby, doplním je na fakultě a přidám sem fotku s účtenkou.</p>
+                        <strong>Zatím čekáme na první tisícovku</strong>
+                        <p>Jakmile se vybere prvních 1 000 Kč, koupím hygienické potřeby, doplním je na fakultě a přidám sem fotku i částku.</p>
                     </div>
                 </div>
             `;
@@ -159,7 +160,7 @@
                 const packs = p.packs ? `${escapeHtml(p.packs)} bal.` : '';
                 const photoHtml = p.photo
                     ? `<img src="${escapeHtml(p.photo)}" alt="${title}" loading="lazy" class="purchase-photo">`
-                    : `<div class="purchase-photo-placeholder">🛍️ Bez fotky</div>`;
+                    : `<div class="purchase-photo-placeholder">Bez fotografie</div>`;
                 return `
                     <article class="purchase-card" data-photo="${escapeHtml(p.photo || '')}" data-caption="${title} — ${formatCzk(p.amountCzk)}">
                         ${photoHtml}

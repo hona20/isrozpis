@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectsEl = document.getElementById('subjects');
 
     let scannedSubject = null;
+    let scannedKeyHash = null;
 
     scanPage();
 
@@ -24,7 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     openPlannerBtn.addEventListener('click', () => {
         if (!scannedSubject) return;
-        const encoded = encodeURIComponent(JSON.stringify({ subjects: [scannedSubject] }));
+        const payload = { subjects: [scannedSubject] };
+        if (scannedKeyHash) payload.keyHash = scannedKeyHash;
+        const encoded = encodeURIComponent(JSON.stringify(payload));
         const fullUrl = `${PLANNER_URL}#import=${encoded}`;
 
         chrome.tabs.query({}, (tabs) => {
@@ -111,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function scanPage() {
         scannedSubject = null;
+        scannedKeyHash = null;
         setButtonsEnabled(false);
         setStatus('warning', 'Čtu otevřenou stránku…');
         subjectsEl.innerHTML = '';
@@ -143,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parsed = globalThis.RozpisParser.parseScheduleSnapshot(response.raw);
                 if (parsed && parsed.success && parsed.subject) {
                     scannedSubject = parsed.subject;
+                    scannedKeyHash = response.keyHash || null;
                     displayResult(parsed.subject);
                     setButtonsEnabled(true);
                     setStatus('success', 'Předmět načten lokálně — připraveno!');

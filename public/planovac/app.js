@@ -203,141 +203,143 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // ==========================================
-// THEME MANAGEMENT (light, dark, tampon, charita)
+// THEME MANAGEMENT (light, dark, pink)
 // ==========================================
 
 const THEME_STORAGE_KEY = 'isrozpis_theme';
 const THEME_UNLOCK_PREFIX = 'isrozpis_unlocked_';
-const VALID_THEMES = ['light', 'dark', 'tampon', 'charita'];
-const BONUS_THEMES = ['tampon', 'charita'];
+const KEY_HASH_STORAGE_KEY = 'isrozpis_key_hash';
+const VALID_THEMES = ['light', 'dark', 'pink'];
+const BONUS_THEMES = ['pink'];
 const THEME_LABELS = {
     light: 'Světlé téma',
     dark: 'Tmavé téma',
-    tampon: 'Růžové tamponové téma',
-    charita: 'Modré téma Charita Ostrava'
+    pink: 'Růžové téma'
 };
 
-let activePreviewTimer = null;
-let themeBeforePreview = null;
+function normalizeUcoDigits(raw) {
+    return String(raw || '').replace(/\D/g, '').replace(/^0+/, '');
+}
 
-function isThemeUnlocked(theme) {
-    if (!BONUS_THEMES.includes(theme)) return true;
+async function hashUcoLocal(rawUco) {
+    const norm = normalizeUcoDigits(rawUco);
+    if (!norm || norm.length < 4 || !window.crypto?.subtle) return null;
+    const bytes = new TextEncoder().encode('isrozpis-pink-key:' + norm);
+    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+}
+
+function saveKeyHash(hash) {
+    if (typeof hash !== 'string' || !/^[a-f0-9]{64}$/i.test(hash.trim())) return false;
     try {
-        return localStorage.getItem(THEME_UNLOCK_PREFIX + theme) === '1';
+        localStorage.setItem(KEY_HASH_STORAGE_KEY, hash.trim().toLowerCase());
+        return true;
     } catch {
         return false;
     }
 }
 
-function unlockTheme(theme) {
+function getKeyHash() {
+    try {
+        const val = localStorage.getItem(KEY_HASH_STORAGE_KEY);
+        return val && /^[a-f0-9]{64}$/i.test(val) ? val.toLowerCase() : null;
+    } catch {
+        return null;
+    }
+}
+
+function hasImportedSubject() {
+    return Array.isArray(AppState.subjects) && AppState.subjects.length > 0;
+}
+
+function isThemeUnlocked(theme) {
+    if (!BONUS_THEMES.includes(theme)) return true;
+    try {
+        return localStorage.getItem(THEME_UNLOCK_PREFIX + theme) === '1'
+            || localStorage.getItem(THEME_UNLOCK_PREFIX + 'tampon') === '1';
+    } catch {
+        return false;
+    }
+}
+
+function unlockTheme(theme = 'pink', options = {}) {
     if (!BONUS_THEMES.includes(theme)) return;
     try {
         localStorage.setItem(THEME_UNLOCK_PREFIX + theme, '1');
     } catch {}
-    cancelThemePreview(false);
-    applyTheme(theme, { persist: true, notify: true });
-    window.dispatchEvent(new CustomEvent('isrozpis:theme-change', { detail: { theme, unlocked: true } }));
+    if (options.activate !== false) {
+        applyTheme(theme, { persist: true, notify: options.notify !== false });
+    } else {
+        window.dispatchEvent(new CustomEvent('isrozpis:theme-change', { detail: { theme: getCurrentTheme(), unlocked: true } }));
+    }
+}
+
+async function verifyPinkThemeUnlock({ keyHashOverride = null, silent = false } = {}) {
+    const hash = keyHashOverride && /^[a-f0-9]{64}$/i.test(keyHashOverride)
+        ? keyHashOverride.toLowerCase()
+        : getKeyHash();
+
+    if (!hash) {
+        return { unlocked: false, reason: 'missing_key', message: 'Nejprve si přidej první předmět přes rozšíření (pro odvození klíče z UČO).' };
+    }
+
+    try {
+        const res = await fetch('/api/verify-donation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ keyHash: hash })
+        });
+        const data = await res.json();
+        if (data && data.unlocked) {
+            saveKeyHash(hash);
+            if (hasImportedSubject()) {
+                unlockTheme('pink', { activate: !silent, notify: !silent });
+                if (silent && typeof showToast === 'function') {
+                    showToast('Růžové téma je odemčené — najdeš ho v přepínači témat.', 'success');
+                }
+                return { unlocked: true, message: data.message || 'Růžové téma je odemčené.' };
+            }
+            return {
+                unlocked: false,
+                paid: true,
+                reason: 'need_subject',
+                message: 'Platba je ověřená. Růžové téma se aktivuje hned poté, co si přidáš první předmět.'
+            };
+        }
+        return { unlocked: false, reason: 'not_found', message: data?.message || 'Platbu s tímto UČO jako VS (100+ Kč) jsme zatím nenašli.' };
+    } catch {
+        return { unlocked: false, reason: 'network', message: 'Ověřovací API momentálně neodpovídá, zkus to prosím za chvíli.' };
+    }
 }
 
 function updateHeaderLogo(theme) {
     const isLogo = document.querySelector('.header-is-logo');
     if (isLogo) {
-        isLogo.src = theme === 'dark' ? 'images_dark.png?v=41' : 'images.png?v=41';
+        isLogo.src = theme === 'dark' ? 'images_dark.png?v=43' : 'images.png?v=43';
     }
 }
 
 function applyTheme(theme, options = {}) {
-    const { persist = true, notify = false, isPreview = false } = options;
-    const safeTheme = VALID_THEMES.includes(theme) ? theme : 'light';
-    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme) && !isPreview) {
+    const { persist = true, notify = false } = options;
+    let normalized = theme === 'tampon' ? 'pink' : theme;
+    const safeTheme = VALID_THEMES.includes(normalized) ? normalized : 'light';
+    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme)) {
         return applyTheme('light', { persist, notify: false });
     }
     document.documentElement.setAttribute('data-theme', safeTheme);
     updateHeaderLogo(safeTheme);
-    if (persist && !isPreview) {
+    if (persist) {
         try {
             localStorage.setItem(THEME_STORAGE_KEY, safeTheme);
         } catch {}
     }
-    window.dispatchEvent(new CustomEvent('isrozpis:theme-change', { detail: { theme: safeTheme, isPreview } }));
+    window.dispatchEvent(new CustomEvent('isrozpis:theme-change', { detail: { theme: safeTheme } }));
     if (notify && typeof showToast === 'function') {
         showToast((THEME_LABELS[safeTheme] || safeTheme) + ' aktivováno', 'info');
     }
     return safeTheme;
-}
-
-function cancelThemePreview(restore = true) {
-    if (activePreviewTimer) {
-        clearInterval(activePreviewTimer);
-        activePreviewTimer = null;
-    }
-    const bar = document.getElementById('theme-preview-banner');
-    if (bar) bar.remove();
-    if (restore && themeBeforePreview) {
-        const prev = themeBeforePreview;
-        themeBeforePreview = null;
-        applyTheme(prev, { persist: false, notify: false });
-    } else {
-        themeBeforePreview = null;
-    }
-}
-
-function previewTheme(theme, seconds = 15) {
-    if (!BONUS_THEMES.includes(theme)) return;
-    if (isThemeUnlocked(theme)) {
-        applyTheme(theme, { persist: true, notify: true });
-        return;
-    }
-    const savedPrev = themeBeforePreview || getCurrentTheme();
-    cancelThemePreview(false);
-    themeBeforePreview = BONUS_THEMES.includes(savedPrev) && !isThemeUnlocked(savedPrev) ? 'light' : savedPrev;
-    applyTheme(theme, { persist: false, isPreview: true });
-
-    let remaining = seconds;
-    const banner = document.createElement('div');
-    banner.id = 'theme-preview-banner';
-    banner.className = 'theme-preview-banner theme-preview-' + theme;
-
-    const label = document.createElement('span');
-    label.className = 'theme-preview-text';
-    const themeEmoji = theme === 'tampon' ? '🩷' : '💙';
-    const renderLabel = () => {
-        label.textContent = themeEmoji + ' Živý náhled: ' + THEME_LABELS[theme] + ' (' + remaining + ' s)';
-    };
-    renderLabel();
-
-    const unlockBtn = document.createElement('button');
-    unlockBtn.type = 'button';
-    unlockBtn.className = 'theme-preview-unlock';
-    unlockBtn.textContent = 'Odemknout napořád (100+ Kč)';
-    unlockBtn.addEventListener('click', () => {
-        if (window.RozpisSupportModal && typeof window.RozpisSupportModal.open === 'function') {
-            window.RozpisSupportModal.open(theme);
-        }
-    });
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'theme-preview-close';
-    closeBtn.textContent = 'Zavřít';
-    closeBtn.addEventListener('click', () => cancelThemePreview(true));
-
-    banner.appendChild(label);
-    banner.appendChild(unlockBtn);
-    banner.appendChild(closeBtn);
-    document.body.appendChild(banner);
-
-    activePreviewTimer = setInterval(() => {
-        remaining -= 1;
-        if (remaining <= 0) {
-            cancelThemePreview(true);
-            if (typeof showToast === 'function') {
-                showToast('Náhled skončil — téma odemkneš příspěvkem 100+ Kč.', 'info');
-            }
-        } else {
-            renderLabel();
-        }
-    }, 1000);
 }
 
 function initTheme() {
@@ -345,6 +347,7 @@ function initTheme() {
     try {
         savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
     } catch {}
+    if (savedTheme === 'tampon') savedTheme = 'pink';
 
     let activeTheme = 'light';
     if (savedTheme && VALID_THEMES.includes(savedTheme)) {
@@ -376,7 +379,6 @@ function initThemeToggle() {
 function toggleTheme() {
     const currentTheme = getCurrentTheme();
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    cancelThemePreview(false);
     applyTheme(newTheme, { persist: true, notify: true });
 }
 
@@ -386,11 +388,14 @@ function getCurrentTheme() {
 
 window.RozpisThemes = {
     applyTheme,
-    previewTheme,
-    cancelThemePreview,
     unlockTheme,
     isThemeUnlocked,
     getActiveTheme: getCurrentTheme,
+    getKeyHash,
+    saveKeyHash,
+    hasImportedSubject,
+    verifyPinkThemeUnlock,
+    hashUcoLocal,
     VALID_THEMES,
     BONUS_THEMES,
     THEME_LABELS
@@ -2116,13 +2121,23 @@ function checkUrlImport() {
             const json = decodeURIComponent(window.location.hash.substring(8));
             const data = JSON.parse(json);
 
+            // Uložit lokální SHA-256 klíč odvozený z UČO (surové UČO nikdy nepřichází)
+            if (data && typeof data.keyHash === 'string') {
+                saveKeyHash(data.keyHash);
+            }
+
             // Set import data via DOM element first (reusing existing logic)
-            DOM.importData.value = JSON.stringify(data);
+            DOM.importData.value = JSON.stringify({ subjects: data.subjects || [] });
             DOM.mergeImport.checked = true; // Default to merge
             handleImport();
 
             // Clear hash
             history.replaceState(null, null, ' ');
+
+            // Tichá kontrola, zda už uživatel dříve odemkl Růžové téma
+            if (!isThemeUnlocked('pink') && getKeyHash() && hasImportedSubject()) {
+                verifyPinkThemeUnlock({ silent: true });
+            }
 
         } catch (e) {
             console.error('Import failed:', e);

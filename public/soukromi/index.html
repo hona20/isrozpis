@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ochrana soukromí — RozpIS (isrozpis.cz)</title>
+    <title>Ochrana soukromí — RozpIS</title>
     <meta name="description" content="Zásady ochrany soukromí webu isrozpis.cz a Chrome rozšíření RozpIS.">
     <link rel="icon" type="image/png" href="/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css?v=3">
 </head>
 <body class="site-body">
     <nav class="site-nav">
@@ -20,60 +22,61 @@
                 <a href="/rozsireni/">Rozšíření</a>
                 <a href="/navod/">Návod</a>
                 <a href="/#podpora">Podpořit</a>
-                <a href="/planovac/" class="nav-cta">Otevřít plánovač →</a>
+                <a href="/planovac/" class="nav-cta">Plánovač</a>
             </div>
         </div>
     </nav>
 
     <main class="site-container">
         <article class="doc-card">
-            <div class="hero-badge">🔒 Soukromí & Privacy Policy</div>
+            <div class="doc-eyebrow">Privacy Policy · 2026</div>
             <h1>Zásady ochrany soukromí</h1>
-            <p>Poslední aktualizace: 2026. Web <strong>isrozpis.cz</strong> i Chrome rozšíření <strong>RozpIS</strong> jsou navržené tak, aby o tobě nesbíraly žádná zbytečná data.</p>
+            <p>Web <strong>isrozpis.cz</strong> i rozšíření <strong>RozpIS</strong> jsou postavené tak, aby nesbíraly žádná zbytečná osobní data.</p>
 
-            <h2>1. Chrome rozšíření RozpIS</h2>
+            <h2>1. Chrome rozšíření</h2>
             <ul>
-                <li>Rozšíření se aktivuje pouze tehdy, když na něj sám klikneš na stránce předmětu v <code>is.muni.cz</code>.</li>
-                <li>Parsuje pouze název předmětu, časy, místnosti, vyučující a kódy seminárních skupin — <strong>nikdy nečte tvoje UČO, jméno ani jiná osobní data</strong>.</li>
-                <li>Veškeré zpracování probíhá lokálně v prohlížeči. Rozšíření neodesílá žádná data na žádný server a nepoužívá žádné analytické ani reklamní skripty.</li>
+                <li>Aktivuje se pouze po tvém kliknutí na stránce předmětu na <code>is.muni.cz</code>.</li>
+                <li>Parsuje pouze rozpis výuky. Vše běží lokálně v prohlížeči bez externích API a bez trackingu.</li>
+                <li>Pro volitelné odemčení Růžového tématu lokálně v prohlížeči vypočítá z UČO jednosměrný SHA-256 klíč — samotné UČO nikam neposílá ani neukládá.</li>
             </ul>
 
-            <h2>2. Webový plánovač (isrozpis.cz/planovac/)</h2>
+            <h2>2. Webový plánovač</h2>
             <ul>
-                <li>Tvůj rozvrh, varianty A/B/C a zvolené téma jsou uložené výhradně v <code>localStorage</code> tvého prohlížeče.</li>
+                <li>Rozvrh, varianty a zvolené téma se ukládají pouze do <code>localStorage</code> v tvém prohlížeči.</li>
                 <li>Nepoužíváme přihlašování ani reklamní cookies.</li>
             </ul>
 
-            <h2>3. Dobrovolné příspěvky a Tampon Counter</h2>
+            <h2>3. Dobrovolné příspěvky a seznam klíčů</h2>
             <ul>
-                <li>Pro zobrazení celkové vybrané částky (aktualizované každých 30 minut) čte náš serverový endpoint na Cloudflare Pages souhrn příchozích plateb ze samostatného Fio účtu.</li>
-                <li>Na veřejný web ani do mezipaměti se <strong>nikdy neukládají jména dárců ani čísla jejich účtů</strong>.</li>
-                <li>Pro automatické odemčení růžového tamponového tématu se ukládá pouze jednosměrný kryptografický otisk (SHA-256 hash) variabilního symbolu.</li>
-                <li>Dary na Charitu Ostrava jdou přímo na účet <code>19-6352520277/0100</code> u Komerční banky a vůbec neprocházejí naším systémem.</li>
+                <li>Pro Tampon Counter čte serverová funkce na Cloudflare Pages pouze souhrn příchozích plateb ze samostatného Fio účtu (obnova každých 30 minut).</li>
+                <li>Jména dárců ani čísla jejich účtů se nikde neukládají ani nezveřejňují.</li>
+                <li>Jediný seznam existuje jen pro dárce, kteří do platby 100+ Kč uvedou své UČO jako variabilní symbol — i tam se ukládá pouze jednosměrný SHA-256 otisk jako klíč k Růžovému tématu.</li>
+                <li>Dary na Charitu Ostrava jdou přímo na <code>19-6352520277/0100</code> u Komerční banky úplně mimo náš systém.</li>
             </ul>
 
-            <h2>4. Privacy Policy Summary (English, for Chrome Web Store)</h2>
+            <hr class="doc-divider">
+
+            <h2>Privacy Policy Summary (EN)</h2>
             <p>
-                <strong>RozpIS – IS MUNI Schedule Planner</strong> does not collect, store, sell, or transmit any personal or browsing data. When the user clicks the extension icon on an <code>is.muni.cz</code> course page, the extension locally extracts course schedule details (lectures and seminars) in the browser and passes them to <code>https://isrozpis.cz/planovac/</code> via the URL fragment (<code>#import=...</code>), which is never sent to a server. No student IDs (UČO), names, cookies, or external analytics are accessed or transmitted.
+                <strong>RozpIS – IS MUNI Schedule Planner</strong> does not store, sell, or transmit raw student IDs (UČO), names, or browsing data. When triggered on an <code>is.muni.cz</code> course page, the extension parses timetable details locally and computes a one-way SHA-256 hash of the student ID in the browser solely to check eligibility for an optional Pink theme. The raw UČO never leaves the content script. Only donors who voluntarily enter their UČO as a payment variable symbol have its SHA-256 hash stored in the cache to unlock the theme.
             </p>
 
             <h2>Kontakt</h2>
-            <p>Provozovatel: Honza Zubík (nezávislý studentský projekt) · <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a></p>
+            <p>Honza Zubík · <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a></p>
         </article>
     </main>
 
     <footer class="site-footer">
         <div class="site-container">
-            <div>
+            <div class="site-footer-links">
                 <a href="/">isrozpis.cz</a>
-                · <a href="/planovac/">Plánovač</a>
-                · <a href="/rozsireni/">Rozšíření</a>
-                · <a href="/navod/">Návod</a>
-                · <a href="/soukromi/">Soukromí</a>
-                · <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
+                <a href="/planovac/">Plánovač</a>
+                <a href="/rozsireni/">Rozšíření</a>
+                <a href="/navod/">Návod</a>
+                <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
             </div>
             <div class="site-footer-disclaimer">
-                Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+                RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
             </div>
         </div>
     </footer>
