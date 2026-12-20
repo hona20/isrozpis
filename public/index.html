@@ -4,114 +4,220 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RozpIS — Plánovač rozvrhu pro IS MUNI</title>
-    <meta name="description" content="Poskládej si rozvrh v IS MUNI bez stresu a zadarmo. Vše běží lokálně v prohlížeči.">
+    <meta name="description" content="Skládání rozvrhu pro IS MUNI na jednom místě. Zdarma, bez registrace, všechno zůstává v tvém prohlížeči.">
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=4">
+    <link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
-<body class="site-body">
-    <nav class="site-nav">
-        <div class="site-container site-nav-inner">
-            <a href="/" class="site-brand">
-                <img src="/logo.png" alt="RozpIS">
-                <div>Rozp<span>IS</span></div>
-            </a>
-            <div class="site-nav-links">
-                <a href="/rozsireni/">Rozšíření</a>
-                <a href="/navod/">Návod</a>
-                <a href="#podpora">Podpořit</a>
-                <a href="/planovac/" class="nav-cta">Plánovač</a>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <div class="site-container">
-            <h1>Rozvrh z IS MUNI,<br>poskládaný během chvilky.</h1>
-            <p class="lead">
-                Načte předměty přímo z IS, přehledně ukáže liché i sudé týdny a udrží stejnou skupinu v Režimu prváka. Všechno zůstává jen v tvém prohlížeči.
-            </p>
-            <div class="hero-actions">
-                <a href="/planovac/" class="btn-rz btn-green">Otevřít plánovač</a>
-                <a href="/rozsireni/" class="btn-rz btn-soft">Chrome rozšíření</a>
-            </div>
-            <div class="hero-footnote">Zdarma · bez registrace · bez odesílání dat</div>
-        </div>
-    </header>
-
-    <section class="site-section">
-        <div class="site-container">
-            <div class="steps-strip">
-                <div class="step-item">
-                    <div class="step-num">01</div>
-                    <h3>Přidej rozšíření</h3>
-                    <p>Nainstaluj si čisté, lokální <a href="/rozsireni/">rozšíření pro Chrome</a>. Nečte UČO ani osobní údaje.</p>
+<body class="split-home-body">
+    <main class="split-home">
+        <section class="split-left" aria-label="RozpIS">
+            <div class="split-left-inner">
+                <div class="split-brand">
+                    <img src="/logo.png" alt="RozpIS" class="split-logo">
+                    <h1>RozpIS</h1>
                 </div>
-                <div class="step-item">
-                    <div class="step-num">02</div>
-                    <h3>Načti předměty z IS</h3>
-                    <p>Otevři stránku <em>Informace o předmětu</em> a jedním kliknutím pošli rozvrh do plánovače.</p>
+                <p class="split-tagline">Skládání rozvrhu pro IS MUNI na jednom místě.</p>
+                <button type="button" class="split-video-btn" id="home-video-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
+                    </svg>
+                    <span>Video s vysvětlením funkce</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="13 6 19 12 13 18"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <section class="split-right" aria-label="Začít">
+            <div class="split-right-inner">
+                <div class="split-card">
+                    <h2>Začít</h2>
+                    <p class="split-card-sub">Zdarma, bez registrace, všechno zůstává v tvém prohlížeči.</p>
+
+                    <div class="split-card-actions">
+                        <a href="/planovac/" class="btn-rz btn-green split-btn-primary">Otevřít plánovač</a>
+                        <a href="/rozsireni/" class="btn-rz split-btn-secondary">Rozšíření pro Chrome</a>
+                    </div>
+
+                    <div class="split-card-divider" role="presentation"></div>
+
+                    <button type="button" class="split-support-row" id="home-support-open">
+                        <span class="split-support-label">
+                            <span class="sc-dot is-pink" aria-hidden="true"></span>
+                            <span>Podpora — tampony na fakultu / Charita Ostrava</span>
+                        </span>
+                        <span class="split-support-status" id="home-support-mini">0 / 1 000 Kč</span>
+                    </button>
                 </div>
-                <div class="step-item">
-                    <div class="step-num">03</div>
-                    <h3>Zkopíruj kódy do IS</h3>
-                    <p>Porovnej varianty A, B, C a na konci si vyexportuj seznam kódů pro registraci.</p>
+
+                <nav class="split-subpill" aria-label="Další odkazy">
+                    <a href="/navod/">Návod</a>
+                    <span class="split-subpill-sep" aria-hidden="true">·</span>
+                    <a href="/soukromi/">Soukromí</a>
+                    <span class="split-subpill-sep" aria-hidden="true">·</span>
+                    <a href="mailto:honza.zubik@gmail.com">Jan Zubík</a>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <div class="rz-modal-backdrop" id="home-support-modal" hidden>
+        <div class="rz-modal is-wide" role="dialog" aria-modal="true" aria-labelledby="support-modal-title">
+            <div class="rz-modal-head">
+                <div>
+                    <h2 id="support-modal-title">Podpora — tampony na fakultu / Charita Ostrava</h2>
+                    <p>RozpIS dělám sám jako nezávislý studentský projekt (Jan Zubík). Pokud ti ušetřil čas, můžeš dobrovolně pomoct.</p>
+                </div>
+                <button type="button" class="rz-modal-close" data-modal-close="home-support-modal" aria-label="Zavřít">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="rz-modal-body">
+                <div id="home-tampon-counter"></div>
+                <div id="home-support-cards"></div>
+
+                <div class="modal-purchases-block">
+                    <h3>Jak se nakupovalo</h3>
+                    <div id="home-purchases-gallery"></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="site-section" id="podpora">
-        <div class="site-container">
-            <div class="section-head is-centered">
-                <h2>Zdarma — ale můžeš pomoct</h2>
-                <p>RozpIS nic nestojí. Pokud ti ušetřil čas, můžeš dobrovolně přispět na tampony na fakultu nebo přímo Charitě Ostrava.</p>
+    <div class="rz-modal-backdrop" id="home-video-modal" hidden>
+        <div class="rz-modal is-compact" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+            <div class="rz-modal-head">
+                <div>
+                    <h2 id="video-modal-title">Video s vysvětlením funkce</h2>
+                </div>
+                <button type="button" class="rz-modal-close" data-modal-close="home-video-modal" aria-label="Zavřít">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
-
-            <div id="home-tampon-counter"></div>
-            <div id="home-support-cards"></div>
-        </div>
-    </section>
-
-    <section class="site-section" id="nakupy">
-        <div class="site-container">
-            <div class="section-head">
-                <h2>Jak se nakupovalo</h2>
-                <p>Při každé nasbírané tisícovce doplním hygienické potřeby na fakultě a přidám sem fotku.</p>
-            </div>
-            <div id="home-purchases-gallery"></div>
-        </div>
-    </section>
-
-    <footer class="site-footer">
-        <div class="site-container">
-            <div class="site-footer-links">
-                <a href="/planovac/">Plánovač</a>
-                <a href="/rozsireni/">Rozšíření</a>
-                <a href="/navod/">Návod</a>
-                <a href="/soukromi/">Soukromí</a>
-                <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
-            </div>
-            <div class="site-footer-disclaimer">
-                RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+            <div class="rz-modal-body">
+                <p class="video-modal-text">Video právě připravuji — brzy ho sem přidám.</p>
+                <div class="video-modal-actions">
+                    <a href="/navod/" class="btn-rz btn-soft">Přečíst stručný návod</a>
+                    <button type="button" class="btn-rz btn-green" data-modal-close="home-video-modal">Rozumím</button>
+                </div>
             </div>
         </div>
-    </footer>
+    </div>
 
-    <script src="/assets/js/config.js?v=2"></script>
+    <script src="/assets/js/config.js?v=3"></script>
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
-    <script src="/assets/js/tampon-counter.js?v=2"></script>
-    <script src="/assets/js/support.js?v=3"></script>
+    <script src="/assets/js/tampon-counter.js?v=3"></script>
+    <script src="/assets/js/support.js?v=4"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const c = window.ISROZPIS_CONFIG || {};
+            const goalStep = Number(c.GOAL_STEP_CZK) || 1000;
+            const miniEl = document.getElementById('home-support-mini');
+            const supportModal = document.getElementById('home-support-modal');
+            const videoModal = document.getElementById('home-video-modal');
+            const supportOpenBtn = document.getElementById('home-support-open');
+            const videoBtn = document.getElementById('home-video-btn');
+            let supportMounted = false;
+
+            function formatCzk(value) {
+                return Math.round(Number(value) || 0).toLocaleString('cs-CZ') + ' Kč';
+            }
+
+            function updateMiniStatus(stats, purchases) {
+                if (!miniEl) return;
+                const totalRaised = Number(stats?.totalRaisedCzk) || 0;
+                const list = Array.isArray(purchases) ? purchases : [];
+                const totalSpent = list.reduce((sum, p) => sum + (Number(p?.amountCzk) || 0), 0);
+                const currentCycle = Math.max(0, totalRaised - totalSpent);
+                miniEl.textContent = `${Math.round(currentCycle).toLocaleString('cs-CZ')} / ${formatCzk(goalStep)}`;
+            }
+
+            function openModal(el) {
+                if (!el) return;
+                el.hidden = false;
+                document.body.classList.add('has-modal-open');
+            }
+
+            function closeModal(el) {
+                if (!el) return;
+                el.hidden = true;
+                if (supportModal.hidden && videoModal.hidden) {
+                    document.body.classList.remove('has-modal-open');
+                }
+            }
+
+            function openSupportModal() {
+                if (!supportMounted) {
+                    window.RozpisSupport.mount(document.getElementById('home-support-cards'));
+                    supportMounted = true;
+                }
+                openModal(supportModal);
+            }
+
+            window.addEventListener('isrozpis:stats-loaded', (e) => {
+                updateMiniStatus(e.detail?.stats, e.detail?.purchases);
+            });
+
             window.RozpisTamponCounter.mount({
                 counterEl: document.getElementById('home-tampon-counter'),
-                galleryEl: document.getElementById('home-purchases-gallery')
+                galleryEl: document.getElementById('home-purchases-gallery'),
+                compact: true
             });
-            window.RozpisSupport.mount(document.getElementById('home-support-cards'));
+
+            if (supportOpenBtn) {
+                supportOpenBtn.addEventListener('click', openSupportModal);
+            }
+
+            if (videoBtn) {
+                videoBtn.addEventListener('click', () => {
+                    const url = (window.ISROZPIS_CONFIG && window.ISROZPIS_CONFIG.VIDEO_URL || '').trim();
+                    if (url) {
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                    } else {
+                        openModal(videoModal);
+                    }
+                });
+            }
+
+            document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    closeModal(document.getElementById(btn.dataset.modalClose));
+                });
+            });
+
+            [supportModal, videoModal].forEach((backdrop) => {
+                if (!backdrop) return;
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) closeModal(backdrop);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!document.getElementById('isrozpis-lightbox')) {
+                        closeModal(supportModal);
+                        closeModal(videoModal);
+                    }
+                }
+            });
+
+            if (window.location.hash === '#podpora') {
+                openSupportModal();
+            }
         });
     </script>
 </body>

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.RozpisTamponCounter) {
             window.RozpisTamponCounter.mount({
                 counterEl: document.getElementById('planner-tampon-counter'),
-                galleryEl: null,
+                galleryEl: document.getElementById('planner-purchases-gallery'),
                 compact: true
             });
         }
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         verifyBtn.textContent = 'Ověřit odemčení';
         verifyBtn.addEventListener('click', async () => {
             verifyBtn.disabled = true;
-            lockStatus.textContent = 'Ověřuji klíč proti bankovnímu účtu…';
+            lockStatus.textContent = 'Ověřuji platbu…';
             lockStatus.className = 'verify-status';
             const res = await window.RozpisThemes.verifyPinkThemeUnlock({ silent: false });
             verifyBtn.disabled = false;

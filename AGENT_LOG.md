@@ -2,16 +2,17 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:15:38+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:22:25+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) s minimalistickým glassmorphismem, zjemněným **Růžovým tématem** (dusty-rose `#b56b84`, světlé pudrové hlavičky + vlastní SVG vzor tamponků) a úhledným volně dostupným tématem **Charita Ostrava** (barvy `OSTRAVA!!!` `#009ec2` / `#00385e`, světlé ledové hlavičky + vlastní SVG vzor `!!!`, sanitky, srdce s křížkem a těžní věže).
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se split-screen úvodní stránkou ve stylu MedRozpis, opraveným širokým glass modalem podpory (jemně růžová a jemně modrá karta), texty všude v 1. osobě jednotného čísla (Jan Zubík) bez zbytečných technikálií a novou opt-in funkcí **Oblíbenost seminářů** napojenou na **Cloudflare D1** (`isrozpis-popularity`, v defaultu vypnutou).
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
 - D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Z UČO lokálně v `content.js` počítá jen jednosměrný SHA-256 klíč (`isrozpis-pink-key:`); surové UČO nikdy neopouští `content.js`.
 - D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`).
 - D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) jako čistý přímý dar bez odemykání tématu ani evidence.
-- D-006: Minimalistický glassmorphism bez emoji spamu (4 swatch tečky: Světlé, Tmavé, Charita Ostrava zdarma, Růžové za 100+ Kč přes SHA-256 UČO klíč). Obě speciální témata používají světlé skleněné hlavičky a subtilní vlastní SVG vzory v pozadí.
+- D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
+- D-008: Úvodní stránka je split-screen ve stylu MedRozpis (100vh blueprint + skleněná karta + video odkaz); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
 - Vyčkat na propagaci DNS zóny `isrozpis.cz` u CZ.NIC (a ověřit odebrání starého `KEYSET ID: WEDOS`).
 - Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip` do Chrome Web Store Developer Console a po schválení vyplnit `CWS_URL` v `public/assets/js/config.js`.
@@ -21,6 +22,13 @@ _Aktualizováno: 2026-12-21T00:15:38+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:22:25+01:00] Gemini Neon | Split-screen úvod, oprava modalu, jednotné číslo, jemné tónování QR karet a D1 Oblíbenost seminářů
+**Changed:** `public/index.html`, `public/assets/css/site.css`, `public/assets/js/{config.js,tampon-counter.js,support.js}`, `public/{rozsireni,navod,soukromi}/index.html`, `extension/{popup.html,popup.js}`, `public/downloads/isrozpis-rozsireni.zip`, `public/planovac/{index.html,styles.css,app.js,themes-addon.js,popularity-addon.js}`, `functions/api/{_popularity.js,popularity.js}`, `scripts/dev-server.mjs`, `tests/popularity.test.mjs`, `wrangler.jsonc`, `AGENTS.md`, `AGENT_LOG.md`.
+**Decisions:** D-007 a D-008. Vytvořena D1 databáze `isrozpis-popularity` (`e94cf32c-57a1-457f-9f7b-ae5c3123dda5`) a binding `POPULARITY_DB` + `ACADEMIC_YEAR=2026/2027` + secret `POPULARITY_SALT`. Opraven úzký `.modal-content` na `max-width: 880px` s čistou skleněnou hlavičkou; jemné pudrově růžové a ledově modré tónování karet podpory i Tampon Counteru. Text tlačítka v hlavičce: „Pomohl ti RozpIS? Přispěj na charitu / školní tampony“.
+**Verified:** `npm.cmd run build:ext` (19 980 B, 8 souborů, POSIX `/`); `npm.cmd test` 18/18 pass (196 ms).
+**Next:** Ověřit Cloudflare Pages auto-deploy, živý D1 smoke test `/api/popularity` a stav propagace `isrozpis.cz`.
+**Status:** Done
 
 ### [2026-12-21T00:16:56+01:00] Gemini Neon | Text tlačítka podpory v hlavičce plánovače
 **Changed:** `public/planovac/index.html`, `public/planovac/styles.css`, `AGENT_LOG.md`.

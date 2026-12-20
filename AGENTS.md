@@ -28,8 +28,9 @@ Projekt vznikl čistým oddělením od starého výzkumného repozitáře `Web p
 - **Cloudflare Pages projekt:** `isrozpis` (`https://isrozpis.pages.dev/`, `destination_dir`: `public`)
 - **Custom domény:** `isrozpis.cz` a `www.isrozpis.cz` (zóna v Cloudflare ID `d9baa23295452684ffd34815190a42ad`, čeká na přepnutí NS u WEDOSu na `brett.ns.cloudflare.com` a `chan.ns.cloudflare.com`)
 - **KV Namespace:** `isrozpis-tampon-kv` (binding `TAMPON_KV`, ID `71c545d7250d4ed38f12144d140d8e29`)
+- **D1 Database (Oblíbenost seminářů, opt-in):** `isrozpis-popularity` (`eu`, binding `POPULARITY_DB`, ID `e94cf32c-57a1-457f-9f7b-ae5c3123dda5`, `ACADEMIC_YEAR=2026/2027`, secret `POPULARITY_SALT`)
 - **Fio účet (tampony):** `2803688362/2010` (`FIO_START_DATE=2026-12-01`)
-- **Tajný token `FIO_API_TOKEN`:** uložený výhradně jako Windows User env, lokálně v ignorovaném `.dev.vars` a jako Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat!
+- **Tajný token `FIO_API_TOKEN` a `POPULARITY_SALT`:** uložené výhradně jako tajemství mimo git — nikdy nevypisovat ani necommitovat!
 - Po schválení v Chrome Web Store stačí vložit URL do `public/assets/js/config.js` → `CWS_URL`.
 
 ## Co nedělat

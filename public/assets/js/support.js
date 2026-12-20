@@ -1,6 +1,6 @@
 // Minimalistické QR karty podpory:
-// 1) Tampony na fakultu (Fio API) — volitelné UČO jako VS (nikam se neukládá, hashuje se lokálně v prohlížeči)
-// 2) Charita Ostrava — čistý přímý dar na účet KB Ostrava (bez odemykání tématu)
+// 1) Tampony na fakultu — volitelné UČO jako variabilní symbol (lokálně v prohlížeči)
+// 2) Charita Ostrava — čistý přímý dar na oficiální účet Charity Ostrava
 (function (global) {
     'use strict';
 
@@ -71,7 +71,7 @@
         } catch {}
     }
 
-    const SHIELD_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
+    const SHIELD_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
 
     function mount(containerEl, options = {}) {
         if (!containerEl) return;
@@ -107,9 +107,9 @@
                         <span class="sc-label"><span class="sc-dot is-pink" aria-hidden="true"></span>Tampony na fakultu</span>
                         <span class="sc-perk ${pinkUnlocked ? 'is-unlocked' : ''}">${pinkUnlocked ? 'Růžové téma odemčeno' : `${minUnlock}+ Kč · Růžové téma`}</span>
                     </div>
-                    <h3>Doplníme hygienické potřeby</h3>
+                    <h3>Doplním hygienické potřeby</h3>
                     <p class="sc-desc">
-                        Peníze jdou na samostatný Fio účet. Při každé tisícovce nakoupím tampony na fakultu a přidám sem fotku.
+                        Peníze jdou na samostatný účet. Při každé tisícovce koupím tampony na fakultu a přidám sem fotku.
                     </p>
 
                     <div class="amount-pills" data-for="tampon">
@@ -144,7 +144,7 @@
                         <div class="verify-status" data-verify-status="tampon"></div>
                         <div class="support-privacy-row">
                             ${SHIELD_SVG}
-                            <span>UČO nikam neukládáme. Zůstává jen jako klíč pro Růžové téma (v prohlížeči se převádí na jednosměrný SHA-256 otisk). Bez zadání UČO je dar 100 % anonymní.</span>
+                            <span>Tvoje UČO nikde neukládám. Slouží jen jako klíč k Růžovému tématu — jediný seznam vedu pro ty, kteří pošlou dar se svým UČO jako variabilním symbolem.</span>
                         </div>
                     </div>
                 </article>
@@ -152,11 +152,11 @@
                 <article class="support-card" data-support-card="charita">
                     <div class="sc-head">
                         <span class="sc-label"><span class="sc-dot is-blue" aria-hidden="true"></span>Charita Ostrava</span>
-                        <span class="sc-perk">Přímý účet KB</span>
+                        <span class="sc-perk">Přímý účet</span>
                     </div>
                     <h3>Přímo na pomoc v Ostravě</h3>
                     <p class="sc-desc">
-                        QR kód pošle dar přímo na oficiální účet Charity Ostrava bez prostředníka. Účet si můžeš ověřit na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
+                        Dar jde přímo na oficiální účet Charity Ostrava bez prostředníka. Účet si můžeš ověřit na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
                     </p>
 
                     <div class="amount-pills" data-for="charita">
@@ -177,7 +177,7 @@
                     <div class="bank-meta" data-meta="charita"></div>
 
                     <div class="unlock-box">
-                        <p class="unlock-footnote">Dar jde mimo náš účet a nijak ho neevidujeme ani neověřujeme. Potvrzení o daru pro daně vystaví <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.</p>
+                        <p class="unlock-footnote">Dar jde mimo můj účet a nijak ho neeviduji ani neověřuji. Potvrzení o daru vystaví <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.</p>
                     </div>
                 </article>
             </div>
@@ -223,7 +223,7 @@
             }
 
             tamponMeta.innerHTML = `
-                <div class="meta-row"><span>Účet Fio</span><span class="meta-val"><strong>${escapeHtml(acc)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(acc)}">Kopírovat</button></span></div>
+                <div class="meta-row"><span>Číslo účtu</span><span class="meta-val"><strong>${escapeHtml(acc)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(acc)}">Kopírovat</button></span></div>
                 ${vsDigits ? `<div class="meta-row"><span>Variabilní symbol</span><span class="meta-val"><strong>${escapeHtml(vsDigits)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(vsDigits)}">Kopírovat</button></span></div>` : `<div class="meta-row"><span>Variabilní symbol</span><span style="color:var(--rz-subtle);">žádný (anonymní dar)</span></div>`}
                 <div class="meta-row"><span>Částka</span><strong>${state.tamponAmount ? escapeHtml(state.tamponAmount + ' Kč') : 'libovolná'}</strong></div>
             `;
@@ -243,7 +243,7 @@
             }
 
             charitaMeta.innerHTML = `
-                <div class="meta-row"><span>Účet KB Ostrava</span><span class="meta-val"><strong>${escapeHtml(charita.accountNumber)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(charita.accountNumber)}">Kopírovat</button></span></div>
+                <div class="meta-row"><span>Číslo účtu</span><span class="meta-val"><strong>${escapeHtml(charita.accountNumber)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(charita.accountNumber)}">Kopírovat</button></span></div>
                 <div class="meta-row"><span>Příjemce</span><strong>${escapeHtml(charita.name)}</strong></div>
                 <div class="meta-row"><span>Částka</span><strong>${state.charitaAmount ? escapeHtml(state.charitaAmount + ' Kč') : 'libovolná'}</strong></div>
             `;
@@ -316,13 +316,13 @@
                 }
 
                 if (!keyHash) {
-                    tamponStatus.textContent = 'Zadej výše své UČO (použije se jen jako lokální SHA-256 klíč) nebo si nejdřív přidej předmět přes rozšíření.';
+                    tamponStatus.textContent = 'Zadej výše své UČO nebo si nejdřív přidej předmět přes rozšíření.';
                     tamponStatus.className = 'verify-status is-warn';
                     return;
                 }
 
                 verifyBtn.disabled = true;
-                tamponStatus.textContent = 'Ověřuji klíč proti Fio účtu…';
+                tamponStatus.textContent = 'Ověřuji platbu…';
                 tamponStatus.className = 'verify-status';
 
                 if (global.RozpisThemes && typeof global.RozpisThemes.verifyPinkThemeUnlock === 'function') {

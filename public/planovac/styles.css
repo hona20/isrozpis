@@ -2654,9 +2654,10 @@ body {
 /* ==========================================
    MODAL SE ZÁMEČKEM PRO RŮŽOVÉ TÉMA
    ========================================== */
-.pink-lock-dialog {
+.modal-content.pink-lock-dialog {
     position: relative;
     width: min(440px, calc(100vw - 28px));
+    max-width: 440px;
     padding: 34px 28px 26px;
     border-radius: 22px;
     background: rgba(255, 255, 255, 0.90);
@@ -2666,13 +2667,23 @@ body {
     box-shadow: 0 26px 65px -18px rgba(45, 24, 34, 0.24), 0 0 0 1px rgba(17, 24, 28, 0.06);
     text-align: center;
     color: #11181c;
+    overflow-y: auto;
 }
 
 .pink-lock-close {
     position: absolute;
     top: 14px;
     right: 16px;
-    color: #88929a;
+    color: #5c666d;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.pink-lock-close:hover {
+    color: #11181c;
+    background: rgba(17, 24, 28, 0.06);
 }
 
 .pink-lock-icon-ring {
@@ -2738,30 +2749,175 @@ body {
 }
 
 /* --- Support modal inside planner (glass) --- */
-.support-modal-content {
-    width: min(960px, calc(100vw - 24px));
+.modal-content.support-modal-content {
+    width: min(880px, calc(100vw - 32px));
+    max-width: 880px;
     max-height: calc(100vh - 36px);
     overflow-y: auto;
     border-radius: 22px;
-    background: rgba(244, 246, 245, 0.90);
+    background: rgba(244, 246, 245, 0.92);
     backdrop-filter: blur(26px) saturate(160%);
     -webkit-backdrop-filter: blur(26px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.88);
     box-shadow: 0 28px 70px -20px rgba(15, 23, 42, 0.30);
-}
-
-.support-modal-content .modal-header {
-    background: transparent;
-    border-bottom: 1px solid rgba(17, 24, 28, 0.08);
     color: #11181c;
 }
 
-.support-modal-content .modal-close {
-    color: #5c666d;
+.modal-content.support-modal-content .modal-header {
+    background: transparent;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(17, 24, 28, 0.08);
 }
 
-.support-modal-content .modal-body {
-    padding: 20px;
+.modal-content.support-modal-content .modal-header h2 {
+    color: #11181c;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-content.support-modal-content .modal-close {
+    color: #5c666d;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-content.support-modal-content .modal-close:hover {
+    color: #11181c;
+    background: rgba(17, 24, 28, 0.06);
+}
+
+.modal-content.support-modal-content .modal-body {
+    padding: 20px 24px 24px;
+    max-height: none;
+}
+
+/* ==========================================
+   OBLÍBENOST SEMINÁŘŮ (OPT-IN, DEFAULT VYPNUTO)
+   ========================================== */
+.popularity-section {
+    border-left-color: var(--primary, #089327);
+}
+
+.popularity-title-icon {
+    display: inline-block;
+    vertical-align: -2px;
+    margin-right: 6px;
+    color: var(--primary, #089327);
+}
+
+.popularity-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.81rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-dark);
+}
+
+.popularity-toggle input[type="checkbox"] {
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--primary, #089327);
+}
+
+.popularity-hint {
+    margin: 7px 0 0;
+    font-size: 0.72rem;
+    line-height: 1.42;
+    color: var(--text-muted);
+}
+
+.popularity-status {
+    margin: 7px 0 0;
+    font-size: 0.71rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--primary, #089327);
+}
+
+.popularity-status.hidden {
+    display: none;
+}
+
+.popularity-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-body);
+    background: rgba(17, 24, 28, 0.055);
+    border: 1px solid rgba(17, 24, 28, 0.10);
+}
+
+.popularity-pill.is-hot {
+    color: #8a4b00;
+    background: rgba(217, 119, 6, 0.12);
+    border-color: rgba(217, 119, 6, 0.30);
+}
+
+[data-theme="dark"] .popularity-toggle {
+    color: var(--text-dark);
+}
+
+[data-theme="dark"] .popularity-status {
+    color: #5ce68a;
+}
+
+[data-theme="dark"] .popularity-pill {
+    color: #d6deeb;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .popularity-pill.is-hot {
+    color: #fcd38d;
+    background: rgba(245, 158, 11, 0.20);
+    border-color: rgba(251, 191, 36, 0.38);
+}
+
+[data-theme="pink"] .popularity-status {
+    color: #8f4f66;
+}
+
+[data-theme="pink"] .popularity-pill {
+    color: #5c3747;
+    background: rgba(181, 107, 132, 0.10);
+    border-color: rgba(181, 107, 132, 0.22);
+}
+
+[data-theme="pink"] .popularity-pill.is-hot {
+    color: #7d2f49;
+    background: rgba(181, 107, 132, 0.20);
+    border-color: rgba(181, 107, 132, 0.40);
+}
+
+[data-theme="ostrava"] .popularity-status {
+    color: #006f8c;
+}
+
+[data-theme="ostrava"] .popularity-pill {
+    color: #164463;
+    background: rgba(0, 137, 171, 0.09);
+    border-color: rgba(0, 137, 171, 0.22);
+}
+
+[data-theme="ostrava"] .popularity-pill.is-hot {
+    color: #00385e;
+    background: rgba(0, 158, 194, 0.18);
+    border-color: rgba(0, 56, 94, 0.32);
 }
 
 @media (max-width: 1280px) {

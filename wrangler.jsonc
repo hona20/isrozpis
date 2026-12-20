@@ -7,7 +7,8 @@
     "FIO_START_DATE": "2026-12-01",
     "TAMPON_ACCOUNT": "2803688362/2010",
     "GOAL_STEP_CZK": "1000",
-    "THEME_UNLOCK_MIN_CZK": "100"
+    "THEME_UNLOCK_MIN_CZK": "100",
+    "ACADEMIC_YEAR": "2026/2027"
   },
   // Po vytvoření KV namespace v Cloudflare Dashboardu (např. isrozpis-tampon-kv)
   // doplň reálné ID a v Pages Settings → Environment variables přidej secret FIO_API_TOKEN.
@@ -15,6 +16,13 @@
     {
       "binding": "TAMPON_KV",
       "id": "71c545d7250d4ed38f12144d140d8e29"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "POPULARITY_DB",
+      "database_name": "isrozpis-popularity",
+      "database_id": "e94cf32c-57a1-457f-9f7b-ae5c3123dda5"
     }
   ]
 }

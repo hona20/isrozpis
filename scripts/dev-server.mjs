@@ -51,7 +51,19 @@ const server = http.createServer((req, res) => {
             JSON.stringify({
                 unlocked: false,
                 configured: false,
-                message: 'Lokální dev server bez Fio tokenu — na produkci v Cloudflare Pages ověří platbu z Fio API.'
+                message: 'Lokální náhled bez napojení na banku — na ostrém webu se platba ověří automaticky.'
+            })
+        );
+        return;
+    }
+
+    if (pathname === '/api/popularity') {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(
+            JSON.stringify({
+                configured: false,
+                academicYear: '2026/2027',
+                subjects: {}
             })
         );
         return;

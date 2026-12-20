@@ -1,4 +1,4 @@
-// RozpIS v2.0 — lokální popup (žádné API volání, žádný reload ostatních tabů).
+// RozpIS v2.0 — plně lokální popup (bez obnovování ostatních panelů).
 
 document.addEventListener('DOMContentLoaded', () => {
     const PLANNER_URL = 'https://isrozpis.cz/planovac/';

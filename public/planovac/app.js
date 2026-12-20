@@ -283,7 +283,7 @@ async function verifyPinkThemeUnlock({ keyHashOverride = null, silent = false } 
         : getKeyHash();
 
     if (!hash) {
-        return { unlocked: false, reason: 'missing_key', message: 'Nejprve si přidej první předmět přes rozšíření (pro odvození klíče z UČO).' };
+        return { unlocked: false, reason: 'missing_key', message: 'Nejprve si přidej první předmět přes rozšíření, abych mohl ověřit tvoje UČO.' };
     }
 
     try {
@@ -309,9 +309,9 @@ async function verifyPinkThemeUnlock({ keyHashOverride = null, silent = false } 
                 message: 'Platba je ověřená. Růžové téma se aktivuje hned poté, co si přidáš první předmět.'
             };
         }
-        return { unlocked: false, reason: 'not_found', message: data?.message || 'Platbu s tímto UČO jako VS (100+ Kč) jsme zatím nenašli.' };
+        return { unlocked: false, reason: 'not_found', message: data?.message || 'Platbu s tímto UČO jako variabilním symbolem (100+ Kč) jsem zatím nenašel.' };
     } catch {
-        return { unlocked: false, reason: 'network', message: 'Ověřovací API momentálně neodpovídá, zkus to prosím za chvíli.' };
+        return { unlocked: false, reason: 'network', message: 'Ověřování teď neodpovídá, zkus to prosím za chvíli.' };
     }
 }
 
@@ -412,6 +412,14 @@ window.RozpisThemes = {
     VALID_THEMES,
     BONUS_THEMES,
     THEME_LABELS
+};
+
+window.RozpisState = {
+    getSnapshot: () => ({
+        subjects: AppState.subjects,
+        currentVariant: AppState.currentVariant,
+        placed: AppState.variants[AppState.currentVariant] || []
+    })
 };
 
 // NeonOrbs removed as it refers to a non-existent particle-canvas element.
@@ -934,10 +942,16 @@ function renderSeminarList() {
             ? 'Semináře se zobrazí po importu dat.'
             : 'Všechny semináře jsou již umístěny nebo filtrovány.';
         DOM.seminarList.innerHTML = `<p class="empty-state">${message}</p>`;
+        window.dispatchEvent(new CustomEvent('isrozpis:schedule-rendered'));
         return;
     }
 
     const currentLockedGroupForList = getCurrentLockedGroupNumber();
+    const escAttr = (val) => String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 
     DOM.seminarList.innerHTML = seminars.map(seminar => {
         const isFirstYear = matchFirstYearSubject(seminar.subjectName);
@@ -954,7 +968,9 @@ function renderSeminarList() {
         ` : `<span class="seminar-group">${seminar.group || ''}</span>`;
 
         return `
-        <div class="seminar-item" 
+        <div class="seminar-item"
+             data-subject-id="${escAttr(seminar.subjectId)}"
+             data-seminar-group="${escAttr(seminar.group || '')}"
              style="cursor: pointer; border-left-color: ${seminar.subjectColor}">
             <div class="seminar-header">
                 <span class="seminar-name">${seminar.subjectName}</span>
@@ -978,6 +994,8 @@ function renderSeminarList() {
             addSeminarDirectly(seminars[index]);
         });
     });
+
+    window.dispatchEvent(new CustomEvent('isrozpis:schedule-rendered'));
 }
 
 // ==========================================
@@ -1098,7 +1116,7 @@ function renderGroupLockPanel() {
                 </div>
                 <div class="lock-status-content">
                     <span class="lock-status-title">Zámek skupin je odemknutý</span>
-                    <span class="lock-status-desc">Semináře můžete volit jednotlivě bez vázání skupin</span>
+                    <span class="lock-status-desc">Semináře můžeš volit jednotlivě bez vázání skupin</span>
                 </div>
             `;
         } else if (lockedGroupNum !== null) {
@@ -1239,11 +1257,13 @@ function renderSchedule() {
 
     // Show conflict warning
     if (conflicts.length > 0) {
-        DOM.conflictWarning.classList.remove('hidden');
-        DOM.conflictMessage.textContent = `Detekováno ${conflicts.length} konfliktů v rozvrhu!`;
+        if (DOM.conflictWarning) DOM.conflictWarning.classList.remove('hidden');
+        if (DOM.conflictMessage) DOM.conflictMessage.textContent = `Detekováno ${conflicts.length} konfliktů v rozvrhu!`;
     } else {
-        DOM.conflictWarning.classList.add('hidden');
+        if (DOM.conflictWarning) DOM.conflictWarning.classList.add('hidden');
     }
+
+    window.dispatchEvent(new CustomEvent('isrozpis:schedule-rendered'));
 }
 
 // Show available seminars as clickable abbreviations in cells

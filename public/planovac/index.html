@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=45">
-    <link rel="stylesheet" href="/assets/css/site.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=46">
+    <link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
 
 <body>
@@ -39,7 +39,7 @@
             </div>
             <button type="button" id="open-support-btn" class="header-support-btn" title="Tampon Counter a dobrovolné QR kódy">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                Pomohl Vám RozpIS? Přispěj na charitu.
+                Pomohl ti RozpIS? Přispěj na charitu / školní tampony
             </button>
             <button id="print-btn" class="btn btn-secondary btn-with-svg">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -94,6 +94,27 @@
                     </label>
                     <div id="group-lock-status-card" class="group-lock-status-card"></div>
                     <p class="group-lock-hint" id="group-lock-hint"></p>
+                </div>
+            </section>
+
+            <section class="sidebar-section popularity-section" id="popularity-section">
+                <h2>
+                    <svg class="popularity-title-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Oblíbenost seminářů
+                </h2>
+                <div class="sidebar-section-body">
+                    <label class="popularity-toggle">
+                        <input type="checkbox" id="popularity-toggle">
+                        <span>Zobrazit, o které semináře bude největší boj</span>
+                    </label>
+                    <p class="popularity-hint">
+                        Ve výchozím nastavení vypnuto. Neukládám tvoje UČO ani osobní údaje — jen anonymní zájem o semináře pro tento rok.
+                    </p>
+                    <p class="popularity-status hidden" id="popularity-status"></p>
                 </div>
             </section>
 
@@ -170,7 +191,7 @@
             </div>
             <div class="modal-body">
                 <p class="modal-description">
-                    Vložte JSON data z rozšíření RozpIS:
+                    Vlož JSON data z rozšíření RozpIS:
                 </p>
                 <div class="import-actions" style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                     <a href="/rozsireni/" class="btn btn-secondary">Stáhnout rozšíření</a>
@@ -260,7 +281,7 @@
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
-                <span>Tvoje UČO neukládáme ani neposíláme. Z UČO se jen lokálně v prohlížeči vytvoří jednosměrný SHA-256 klíč k růžovému tématu. Jediný seznam existuje jen pro dárce, kteří uvedou své UČO jako variabilní symbol (a i tam se porovnává jen jeho otisk).</span>
+                <span>Tvoje UČO nikde neukládám. Slouží jen jako klíč k Růžovému tématu — jediný seznam vedu pro ty, kteří pošlou dar se svým UČO jako variabilním symbolem.</span>
             </div>
         </div>
     </div>
@@ -275,19 +296,21 @@
             <div class="modal-body">
                 <div id="planner-tampon-counter"></div>
                 <div id="planner-support-cards"></div>
+                <div id="planner-purchases-gallery" style="margin-top: 20px;"></div>
             </div>
         </div>
     </div>
 
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="app.js?v=44"></script>
-    <script src="/assets/js/config.js?v=2"></script>
+    <script src="app.js?v=46"></script>
+    <script src="/assets/js/config.js?v=3"></script>
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
-    <script src="/assets/js/tampon-counter.js?v=2"></script>
-    <script src="/assets/js/support.js?v=3"></script>
-    <script src="themes-addon.js?v=4"></script>
+    <script src="/assets/js/tampon-counter.js?v=3"></script>
+    <script src="/assets/js/support.js?v=4"></script>
+    <script src="themes-addon.js?v=5"></script>
+    <script src="popularity-addon.js?v=1"></script>
 </body>
 
 </html>

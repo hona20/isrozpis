@@ -1,5 +1,5 @@
-// Tampon Counter + Fotogalerie nákupů ("Jak se nakupovalo")
-// Obnovování counteru probíhá striktně 1× za 30 minut (řízeno backendem /api/tampon-stats).
+// Počítadlo tamponů + fotogalerie nákupů ("Jak se nakupovalo")
+// Obnovování probíhá jednou za 30 minut.
 (function (global) {
     'use strict';
 
@@ -9,18 +9,6 @@
     function formatCzk(value) {
         const n = Math.round(Number(value) || 0);
         return n.toLocaleString('cs-CZ') + ' Kč';
-    }
-
-    function formatRelativeTime(iso) {
-        if (!iso) return 'čeká na synchronizaci';
-        const diffMs = Date.now() - new Date(iso).getTime();
-        if (!Number.isFinite(diffMs) || diffMs < 0) return 'právě teď';
-        const mins = Math.floor(diffMs / 60000);
-        if (mins < 1) return 'právě teď';
-        if (mins === 1) return 'před 1 min';
-        if (mins < 60) return `před ${mins} min`;
-        const hours = Math.floor(mins / 60);
-        return `před ${hours} h`;
     }
 
     async function fetchStats() {
@@ -78,19 +66,15 @@
         const refreshMin = Number(stats?.refreshIntervalMinutes) || 30;
         const readyToBuy = currentCycle >= goalStep;
 
-        const syncLabel = stats?.configured
-            ? `Aktualizováno ${formatRelativeTime(stats.syncedAt)} · obnova každých ${refreshMin} min`
-            : `Obnova každých ${refreshMin} min`;
-
         const sub = readyToBuy
-            ? `Cíl ${formatCzk(goalStep)} je splněn, jde se nakupovat na fakultu.`
+            ? `Cíl ${formatCzk(goalStep)} je splněn — jdu nakupovat na fakultu.`
             : `Do dalšího nákupu zbývá ${formatCzk(remaining)}.`;
 
         el.innerHTML = `
             <div class="tampon-counter ${compact ? 'is-compact' : ''}">
                 <div class="tc-top">
                     <div>
-                        <div class="tc-eyebrow"><span class="tc-dot" aria-hidden="true"></span>Tampony na fakultu · Fio účet</div>
+                        <div class="tc-eyebrow"><span class="tc-dot" aria-hidden="true"></span>Tampony na fakultu</div>
                         <div class="tc-value">${formatCzk(currentCycle)} <span class="tc-goal">/ ${formatCzk(goalStep)}</span></div>
                         <div class="tc-sub">${escapeHtml(sub)}</div>
                     </div>
@@ -103,7 +87,7 @@
                     <span>Vybráno celkem <strong>${formatCzk(totalRaised)}</strong></span>
                     <span>Příspěvků <strong>${donorsCount}</strong></span>
                     <span>Nakoupeno <strong>${purchases.length}×</strong> (${formatCzk(totalSpent)})</span>
-                    <span class="tc-meta-sync">${escapeHtml(syncLabel)}</span>
+                    <span class="tc-meta-sync">Aktualizováno každých ${refreshMin} min</span>
                 </div>
             </div>
         `;
@@ -142,8 +126,8 @@
                         </svg>
                     </div>
                     <div>
-                        <strong>Zatím čekáme na první tisícovku</strong>
-                        <p>Jakmile se vybere prvních 1 000 Kč, koupím hygienické potřeby, doplním je na fakultě a přidám sem fotku i částku.</p>
+                        <strong>Zatím čekám na první tisícovku</strong>
+                        <p>Jakmile se vybere prvních 1 000 Kč, koupím hygienické potřeby, doplním je na fakultě a přidám sem fotku.</p>
                     </div>
                 </div>
             `;
