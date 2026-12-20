@@ -2799,129 +2799,133 @@ body {
    OBLÍBENOST SEMINÁŘŮ (OPT-IN, DEFAULT VYPNUTO)
    ========================================== */
 .popularity-section {
-    border-left-color: var(--primary, #089327);
+    border-left-color: var(--primary, #0a7c24);
+}
+
+.popularity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.popularity-heading-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .popularity-title-icon {
-    display: inline-block;
-    vertical-align: -2px;
-    margin-right: 6px;
-    color: var(--primary, #089327);
+    flex-shrink: 0;
+}
+
+.popularity-info-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.14s ease, background 0.14s ease;
+    flex-shrink: 0;
+}
+
+.popularity-info-btn:hover,
+.popularity-info-btn[aria-expanded="true"] {
+    opacity: 1;
+    background: rgba(17, 24, 28, 0.08);
+}
+
+[data-theme="dark"] .popularity-info-btn:hover,
+[data-theme="dark"] .popularity-info-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.popularity-info-box {
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(17, 24, 28, 0.045);
+    border: 1px solid rgba(17, 24, 28, 0.08);
+    font-size: 12px;
+    line-height: 1.48;
+    color: var(--text-muted);
+}
+
+.popularity-info-box.hidden {
+    display: none;
+}
+
+[data-theme="dark"] .popularity-info-box {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.10);
+    color: #cbd5e1;
 }
 
 .popularity-toggle {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
-    cursor: pointer;
-    font-size: 0.81rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: 0.84rem;
+    font-weight: 500;
     color: var(--text-dark);
+    cursor: pointer;
+    user-select: none;
 }
 
 .popularity-toggle input[type="checkbox"] {
-    margin: 2px 0 0;
+    margin: 0;
     flex-shrink: 0;
     cursor: pointer;
-    accent-color: var(--primary, #089327);
+    accent-color: var(--primary, #0a7c24);
 }
 
-.popularity-hint {
-    margin: 7px 0 0;
-    font-size: 0.72rem;
-    line-height: 1.42;
-    color: var(--text-muted);
+/* --- Spodní barevný proužek oblíbenosti (bez čísel a procent) --- */
+.seminar-item,
+.cell-option {
+    position: relative;
+    overflow: hidden;
 }
 
-.popularity-status {
-    margin: 7px 0 0;
-    font-size: 0.71rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--primary, #089327);
+.popularity-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: auto;
 }
 
-.popularity-status.hidden {
-    display: none;
+.seminar-item .popularity-bar {
+    height: 4px;
 }
 
-.popularity-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    align-self: flex-start;
-    margin-top: 3px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--text-body);
-    background: rgba(17, 24, 28, 0.055);
-    border: 1px solid rgba(17, 24, 28, 0.10);
+.cell-option .popularity-bar {
+    height: 3px;
 }
 
-.popularity-pill.is-hot {
-    color: #8a4b00;
-    background: rgba(217, 119, 6, 0.12);
-    border-color: rgba(217, 119, 6, 0.30);
+.popularity-bar.pop-low {
+    background: #16a34a;
 }
 
-[data-theme="dark"] .popularity-toggle {
-    color: var(--text-dark);
+.popularity-bar.pop-medium {
+    background: #ea580c;
 }
 
-[data-theme="dark"] .popularity-status {
-    color: #5ce68a;
+.popularity-bar.pop-high {
+    background: #dc2626;
 }
 
-[data-theme="dark"] .popularity-pill {
-    color: #d6deeb;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.14);
+.popularity-bar.pop-full {
+    background: #11181c;
 }
 
-[data-theme="dark"] .popularity-pill.is-hot {
-    color: #fcd38d;
-    background: rgba(245, 158, 11, 0.20);
-    border-color: rgba(251, 191, 36, 0.38);
-}
-
-[data-theme="pink"] .popularity-status {
-    color: #8f4f66;
-}
-
-[data-theme="pink"] .popularity-pill {
-    color: #5c3747;
-    background: rgba(181, 107, 132, 0.10);
-    border-color: rgba(181, 107, 132, 0.22);
-}
-
-[data-theme="pink"] .popularity-pill.is-hot {
-    color: #7d2f49;
-    background: rgba(181, 107, 132, 0.20);
-    border-color: rgba(181, 107, 132, 0.40);
-}
-
-[data-theme="ostrava"] .popularity-status {
-    color: #006f8c;
-}
-
-[data-theme="ostrava"] .popularity-pill {
-    color: #164463;
-    background: rgba(0, 137, 171, 0.09);
-    border-color: rgba(0, 137, 171, 0.22);
-}
-
-[data-theme="ostrava"] .popularity-pill.is-hot {
-    color: #00385e;
-    background: rgba(0, 158, 194, 0.18);
-    border-color: rgba(0, 56, 94, 0.32);
-}
-
-@media (max-width: 1280px) {
-    .header-quick-links {
-        display: none;
-    }
+[data-theme="dark"] .popularity-bar.pop-full {
+    background: #000000;
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.28);
 }

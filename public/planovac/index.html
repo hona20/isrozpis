@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=46">
+    <link rel="stylesheet" href="styles.css?v=47">
     <link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
 
@@ -98,23 +98,31 @@
             </section>
 
             <section class="sidebar-section popularity-section" id="popularity-section">
-                <h2>
-                    <svg class="popularity-title-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="20" x2="18" y2="10"></line>
-                        <line x1="12" y1="20" x2="12" y2="4"></line>
-                        <line x1="6" y1="20" x2="6" y2="14"></line>
-                    </svg>
-                    Oblíbenost seminářů
+                <h2 class="popularity-heading">
+                    <span class="popularity-heading-left">
+                        <svg class="popularity-title-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        Oblíbenost seminářů
+                    </span>
+                    <button type="button" id="popularity-info-btn" class="popularity-info-btn" aria-label="Informace o oblíbenosti seminářů" aria-expanded="false">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </button>
                 </h2>
                 <div class="sidebar-section-body">
+                    <div id="popularity-info-box" class="popularity-info-box hidden">
+                        Ve výchozím nastavení je vypnuto. Když to zapneš, při kliknutí na Pro IS se anonymně uloží tvoje vybrané semináře a u skupin uvidíš barvou, jak velký o ně letos je zájem. UČO ani osobní údaje neukládám.
+                    </div>
                     <label class="popularity-toggle">
                         <input type="checkbox" id="popularity-toggle">
-                        <span>Zobrazit, o které semináře bude největší boj</span>
+                        <span>Zobrazit zájem o semináře</span>
                     </label>
-                    <p class="popularity-hint">
-                        Ve výchozím nastavení vypnuto. Neukládám tvoje UČO ani osobní údaje — jen anonymní zájem o semináře pro tento rok.
-                    </p>
-                    <p class="popularity-status hidden" id="popularity-status"></p>
                 </div>
             </section>
 
@@ -303,14 +311,14 @@
 
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="app.js?v=46"></script>
+    <script src="app.js?v=47"></script>
     <script src="/assets/js/config.js?v=3"></script>
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
     <script src="/assets/js/tampon-counter.js?v=3"></script>
     <script src="/assets/js/support.js?v=4"></script>
     <script src="themes-addon.js?v=5"></script>
-    <script src="popularity-addon.js?v=1"></script>
+    <script src="popularity-addon.js?v=2"></script>
 </body>
 
 </html>

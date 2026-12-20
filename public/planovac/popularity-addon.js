@@ -1,20 +1,22 @@
 // Volitelná funkce „Oblíbenost seminářů“ (ve výchozím nastavení vypnutá).
-// Dokud si ji uživatel sám nezapne, nevytváří se žádný identifikátor a neposílá se žádný požadavek.
+// - Čtení (GET /api/popularity) probíhá jen když je přepínač zapnutý.
+// - Ukládání (POST /api/popularity) probíhá výhradně při kliknutí na „Pro IS“ (#export-is-btn)
+//   a pouze pokud má uživatel přepínač zapnutý.
+// - Na UI se zobrazuje jen čistý spodní barevný proužek (bez čísel, procent nebo legendy prahů).
 
 (function () {
     'use strict';
 
     const OPTIN_KEY = 'isrozpis_popularity_optin';
     const CLIENT_KEY = 'isrozpis_pop_client';
-    const DEBOUNCE_MS = 800;
     const SUBJECT_RX = /^[A-Z0-9_-]{2,20}$/i;
     const MAX_SUBJECTS = 25;
+    const DEFAULT_SEMINAR_CAPACITY = 24;
 
-    let debounceTimer = null;
-    let lastSignature = null;
+    let lastFetchedSubjectsKey = '';
     let lastData = null;
     let lastCodeMap = new Map();
-    let hasPostedThisSession = false;
+    let lastCapacityMap = new Map();
 
     function isOptedIn() {
         try {
@@ -64,30 +66,8 @@
         return SUBJECT_RX.test(s) ? s : null;
     }
 
-    function formatStudents(count) {
-        if (count === 1) return '1 student';
-        if (count >= 2 && count <= 4) return `${count} studenti`;
-        return `${count} studentů`;
-    }
-
-    function getStatusEl() {
-        return document.getElementById('popularity-status');
-    }
-
-    function setStatus(text, visible = true) {
-        const el = getStatusEl();
-        if (!el) return;
-        if (!visible || !text) {
-            el.textContent = '';
-            el.classList.add('hidden');
-            return;
-        }
-        el.textContent = text;
-        el.classList.remove('hidden');
-    }
-
-    function removeAllPills() {
-        document.querySelectorAll('#seminar-list .popularity-pill').forEach((el) => el.remove());
+    function removeAllBars() {
+        document.querySelectorAll('#seminar-list .popularity-bar, .cell-option .popularity-bar').forEach((el) => el.remove());
     }
 
     function extractSnapshotPayload() {
@@ -96,20 +76,25 @@
         const placed = Array.isArray(snapshot?.placed) ? snapshot.placed : [];
 
         const codeMap = new Map();
+        const capacityMap = new Map();
         const trackedSet = new Set();
 
         for (const subject of subjects) {
             if (!subject) continue;
             const code = normalizeSubjectCode(subject.code || subject.id);
             if (!code) continue;
-            if (subject.id != null) {
-                codeMap.set(String(subject.id), code);
-            }
-            if (subject.code != null) {
-                codeMap.set(String(subject.code), code);
-            }
-            if (trackedSet.size < MAX_SUBJECTS) {
-                trackedSet.add(code);
+            if (subject.id != null) codeMap.set(String(subject.id), code);
+            if (subject.code != null) codeMap.set(String(subject.code), code);
+            if (trackedSet.size < MAX_SUBJECTS) trackedSet.add(code);
+
+            const seminars = Array.isArray(subject.seminars) ? subject.seminars : [];
+            for (const sem of seminars) {
+                const grp = String(sem?.group || '').trim();
+                if (!grp) continue;
+                const cap = Number(sem?.capacity);
+                if (Number.isFinite(cap) && cap > 0) {
+                    capacityMap.set(`${code}|${grp}`, cap);
+                }
             }
         }
 
@@ -140,177 +125,161 @@
             .map(([subjectCode, seminarGroup]) => ({ subjectCode, seminarGroup }));
 
         lastCodeMap = codeMap;
+        lastCapacityMap = capacityMap;
 
         const keyHash = window.RozpisThemes?.getKeyHash?.() || null;
-        const signature = JSON.stringify({ trackedSubjects, selections, hasKey: Boolean(keyHash) });
-
-        return { trackedSubjects, selections, keyHash, signature };
+        return { trackedSubjects, selections, keyHash };
     }
 
-    function applyPills(data) {
-        removeAllPills();
-        if (!isOptedIn() || !data || !data.subjects) return;
+    function classifyHeat(count, capacity) {
+        const cap = capacity > 0 ? capacity : DEFAULT_SEMINAR_CAPACITY;
+        const ratio = count / cap;
+        if (ratio >= 1.0) return { cls: 'pop-full', label: 'Extrémní zájem' };
+        if (ratio >= 0.75) return { cls: 'pop-high', label: 'Velký zájem' };
+        if (ratio >= 0.5) return { cls: 'pop-medium', label: 'Střední zájem' };
+        return { cls: 'pop-low', label: 'Malý zájem' };
+    }
 
-        const items = document.querySelectorAll('#seminar-list .seminar-item');
-        items.forEach((item) => {
-            const rawSubjectId = item.dataset.subjectId;
+    function attachBarsToElements(elements, data) {
+        elements.forEach((el) => {
+            const rawSubjectId = el.dataset.subjectId;
             const subjectCode = (rawSubjectId && lastCodeMap.get(String(rawSubjectId)))
                 || normalizeSubjectCode(rawSubjectId);
-            const seminarGroup = String(item.dataset.seminarGroup || '').trim();
+            const seminarGroup = String(el.dataset.seminarGroup || '').trim();
             if (!subjectCode || !seminarGroup) return;
 
             const entry = data.subjects[subjectCode];
             if (!entry || !entry.groups) return;
 
-            const total = Number(entry.total) || 0;
             const count = Number(entry.groups[seminarGroup]) || 0;
-            if (count <= 0) return;
+            const capacity = lastCapacityMap.get(`${subjectCode}|${seminarGroup}`) || DEFAULT_SEMINAR_CAPACITY;
+            const heat = classifyHeat(count, capacity);
 
-            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-            const values = Object.values(entry.groups).map((v) => Number(v) || 0);
-            const maxCount = values.length ? Math.max(...values) : 0;
-            const isHot = total >= 3 && maxCount > 0 && count === maxCount;
-
-            const pill = document.createElement('div');
-            pill.className = 'popularity-pill' + (isHot ? ' is-hot' : '');
-            pill.textContent = isHot
-                ? `${formatStudents(count)} · ${pct} % · Největší boj`
-                : `${formatStudents(count)} · ${pct} %`;
-            item.appendChild(pill);
+            const bar = document.createElement('div');
+            bar.className = `popularity-bar ${heat.cls}`;
+            bar.title = heat.label;
+            bar.setAttribute('aria-label', heat.label);
+            el.appendChild(bar);
         });
     }
 
-    async function syncPopularity({ force = false } = {}) {
+    function applyBars(data) {
+        removeAllBars();
+        if (!isOptedIn() || !data || !data.subjects) return;
+        attachBarsToElements(document.querySelectorAll('#seminar-list .seminar-item'), data);
+        attachBarsToElements(document.querySelectorAll('.cell-option'), data);
+    }
+
+    async function fetchReadOnly(force = false) {
         if (!isOptedIn()) {
-            removeAllPills();
-            setStatus('', false);
+            removeAllBars();
             return;
         }
-
-        const { trackedSubjects, selections, keyHash, signature } = extractSnapshotPayload();
-
+        const { trackedSubjects } = extractSnapshotPayload();
         if (trackedSubjects.length === 0) {
-            lastSignature = signature;
-            lastData = null;
-            removeAllPills();
-            setStatus('Přidej předmět a ukážu zájem o semináře.');
+            removeAllBars();
             return;
         }
-
-        if (!force && signature === lastSignature) {
-            if (lastData) applyPills(lastData);
+        const key = trackedSubjects.join(',');
+        if (!force && key === lastFetchedSubjectsKey && lastData) {
+            applyBars(lastData);
             return;
         }
-
-        lastSignature = signature;
+        lastFetchedSubjectsKey = key;
 
         try {
-            let res;
-            if (selections.length > 0 || hasPostedThisSession) {
-                const clientId = getOrCreateClientId();
-                res = await fetch('/api/popularity', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        clientId,
-                        keyHash,
-                        trackedSubjects,
-                        selections
-                    })
-                });
-                hasPostedThisSession = selections.length > 0;
-            } else {
-                const query = encodeURIComponent(trackedSubjects.join(','));
-                res = await fetch(`/api/popularity?subjects=${query}`, { cache: 'no-store' });
-            }
-
-            if (!res.ok) {
-                throw new Error('HTTP ' + res.status);
-            }
-
+            const res = await fetch(`/api/popularity?subjects=${encodeURIComponent(key)}`, { cache: 'no-store' });
+            if (!res.ok) return;
             const data = await res.json();
-            if (!isOptedIn()) {
-                removeAllPills();
-                setStatus('', false);
-                return;
-            }
-
             lastData = data;
-            if (data && data.configured === false) {
-                removeAllPills();
-                setStatus('Sdílené počítání zatím není zapnuté.');
-                return;
-            }
-
-            const year = data?.academicYear || '2026/2027';
-            setStatus(`Rok ${year} · aktivní`);
-            applyPills(data);
-        } catch {
-            if (isOptedIn()) {
-                setStatus('Zájem teď nejde načíst, zkus to za chvíli.');
-            }
-        }
+            if (isOptedIn()) applyBars(data);
+        } catch {}
     }
 
-    function scheduleSync(delay = DEBOUNCE_MS) {
-        if (!isOptedIn()) {
-            removeAllPills();
-            return;
-        }
-        if (lastData) {
-            extractSnapshotPayload();
-            applyPills(lastData);
-        }
-        if (debounceTimer) clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-            debounceTimer = null;
-            syncPopularity();
-        }, delay);
+    async function submitOnExport() {
+        if (!isOptedIn()) return;
+        const { trackedSubjects, selections, keyHash } = extractSnapshotPayload();
+        if (trackedSubjects.length === 0) return;
+
+        try {
+            const clientId = getOrCreateClientId();
+            const res = await fetch('/api/popularity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    clientId,
+                    keyHash: keyHash || null,
+                    trackedSubjects,
+                    selections
+                })
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            lastData = data;
+            lastFetchedSubjectsKey = trackedSubjects.join(',');
+            if (isOptedIn()) applyBars(data);
+        } catch {}
     }
 
-    function init() {
+    document.addEventListener('DOMContentLoaded', () => {
         const toggle = document.getElementById('popularity-toggle');
-        if (!toggle) return;
+        const infoBtn = document.getElementById('popularity-info-btn');
+        const infoBox = document.getElementById('popularity-info-box');
+        const exportBtn = document.getElementById('export-is-btn');
 
-        const optedIn = isOptedIn();
-        toggle.checked = optedIn;
-
-        if (optedIn) {
-            setStatus('Načítám zájem…');
-            syncPopularity({ force: true });
-        } else {
-            removeAllPills();
-            setStatus('', false);
+        // Výchozí stav je vždy vypnuto, dokud uživatel sám nezaškrtne
+        if (toggle) {
+            toggle.checked = isOptedIn();
+            toggle.addEventListener('change', () => {
+                const enabled = Boolean(toggle.checked);
+                setOptedIn(enabled);
+                if (enabled) {
+                    fetchReadOnly(true);
+                } else {
+                    lastFetchedSubjectsKey = '';
+                    lastData = null;
+                    removeAllBars();
+                }
+            });
         }
 
-        toggle.addEventListener('change', () => {
-            if (toggle.checked) {
-                setOptedIn(true);
-                lastSignature = null;
-                setStatus('Načítám zájem…');
-                syncPopularity({ force: true });
-            } else {
-                setOptedIn(false);
-                if (debounceTimer) {
-                    clearTimeout(debounceTimer);
-                    debounceTimer = null;
+        if (infoBtn && infoBox) {
+            infoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = infoBox.classList.toggle('hidden');
+                infoBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!infoBox.classList.contains('hidden') && !infoBox.contains(e.target) && !infoBtn.contains(e.target)) {
+                    infoBox.classList.add('hidden');
+                    infoBtn.setAttribute('aria-expanded', 'false');
                 }
-                lastSignature = null;
-                lastData = null;
-                hasPostedThisSession = false;
-                removeAllPills();
-                setStatus('', false);
-            }
-        });
+            });
+        }
+
+        if (exportBtn) {
+            exportBtn.addEventListener('click', () => {
+                submitOnExport();
+            });
+        }
 
         window.addEventListener('isrozpis:schedule-rendered', () => {
-            scheduleSync(DEBOUNCE_MS);
+            if (!isOptedIn()) {
+                removeAllBars();
+                return;
+            }
+            const { trackedSubjects } = extractSnapshotPayload();
+            const key = trackedSubjects.join(',');
+            if (key && key !== lastFetchedSubjectsKey) {
+                fetchReadOnly(true);
+            } else if (lastData) {
+                applyBars(lastData);
+            }
         });
-    }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+        if (isOptedIn()) {
+            fetchReadOnly(true);
+        }
+    });
 })();

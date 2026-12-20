@@ -1342,6 +1342,7 @@ function renderAvailableSeminarsInCells() {
                 }
 
                 option.dataset.subjectId = sem.subjectId; // For highlighting
+                option.dataset.seminarGroup = sem.group || '';
                 option.style.borderColor = sem.subjectColor;
                 option.style.color = sem.subjectColor;
                 option.style.setProperty('--item-color', sem.subjectColor);

@@ -23,6 +23,13 @@ _Aktualizováno: 2026-12-21T00:22:25+01:00 (Gemini Neon)_
 
 ## Historie
 
+### [2026-12-21T00:29:52+01:00] Gemini Neon | Oblíbenost seminářů s (i), barevným proužkem a ukládáním při Pro IS + CWS podklady
+**Changed:** `public/planovac/{index.html,styles.css,app.js,popularity-addon.js}`, `chrome-web-store/{LISTING.md,screenshot-1-home-1280x800.png,screenshot-2-planner-1280x800.png}`, `AGENT_LOG.md`.
+**Decisions:** Karta Oblíbenost seminářů zjednodušena na kulaté `(i)` v hlavičce + jediný checkbox `Zobrazit zájem o semináře` (v defaultu vypnuto). Ukládání `POST /api/popularity` se děje výhradně při kliknutí na `Pro IS` (`#export-is-btn`). Místo textových pilulek/procent se zobrazuje jen spodní barevný proužek (zelená/oranžová/červená/černá bez odhalení prahů). Do `chrome-web-store/` připraveny `1280×800` screenshoty přes Edge a aktualizován `LISTING.md` v 1. os. j. č.
+**Verified:** `npm.cmd test` 18/18 pass (203 ms). `isrozpis.cz` v Cloudflare je `active` (SSL `full`); `508` na screenshotu pocházelo z WEDOS Global Protection (`185.8.237.6`). Chrome Web Store Dev Console otevřena v prohlížeči a čeká na passkey ověření uživatele.
+**Next:** Po passkey ověření zkontrolovat CWS Developer Console a nahrát ZIP + screenshoty; sledovat vypršení WEDOS DNS cache u `isrozpis.cz`.
+**Status:** Done
+
 ### [2026-12-21T00:22:25+01:00] Gemini Neon | Split-screen úvod, oprava modalu, jednotné číslo, jemné tónování QR karet a D1 Oblíbenost seminářů
 **Changed:** `public/index.html`, `public/assets/css/site.css`, `public/assets/js/{config.js,tampon-counter.js,support.js}`, `public/{rozsireni,navod,soukromi}/index.html`, `extension/{popup.html,popup.js}`, `public/downloads/isrozpis-rozsireni.zip`, `public/planovac/{index.html,styles.css,app.js,themes-addon.js,popularity-addon.js}`, `functions/api/{_popularity.js,popularity.js}`, `scripts/dev-server.mjs`, `tests/popularity.test.mjs`, `wrangler.jsonc`, `AGENTS.md`, `AGENT_LOG.md`.
 **Decisions:** D-007 a D-008. Vytvořena D1 databáze `isrozpis-popularity` (`e94cf32c-57a1-457f-9f7b-ae5c3123dda5`) a binding `POPULARITY_DB` + `ACADEMIC_YEAR=2026/2027` + secret `POPULARITY_SALT`. Opraven úzký `.modal-content` na `max-width: 880px` s čistou skleněnou hlavičkou; jemné pudrově růžové a ledově modré tónování karet podpory i Tampon Counteru. Text tlačítka v hlavičce: „Pomohl ti RozpIS? Přispěj na charitu / školní tampony“.

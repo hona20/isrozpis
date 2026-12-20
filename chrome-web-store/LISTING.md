@@ -2,16 +2,19 @@
 
 ## Základní údaje
 - **Název:** `RozpIS – Plánovač rozvrhu IS MUNI`
-- **Krátký popis (max 132 znaků):** `Načte přednášky a semináře ze stránky předmětu v IS MUNI jedním kliknutím do bezplatného plánovače isrozpis.cz. 100 % lokální.`
+- **Krátký popis (max 132 znaků):** `Načte přednášky a semináře ze stránky předmětu v IS MUNI jedním kliknutím do bezplatného plánovače isrozpis.cz. Vše běží lokálně.`
 - **Kategorie:** Productivity / Education
 - **Jazyk:** Czech (cs)
 - **Webová stránka:** `https://isrozpis.cz`
 - **Privacy Policy URL:** `https://isrozpis.cz/soukromi/`
-- **Balíček k nahrání:** `chrome-web-store/isrozpis-chrome-web-store.zip` (vygenerován skriptem `npm run build:ext` bez obfuskace, POSIX cesty `/`)
+- **Balíček k nahrání:** `chrome-web-store/isrozpis-chrome-web-store.zip`
 - **Small promo tile (440×280):** `chrome-web-store/promo-tile-440x280.png`
+- **Screenshoty (1280×800):**
+  - `chrome-web-store/screenshot-1-home-1280x800.png`
+  - `chrome-web-store/screenshot-2-planner-1280x800.png`
 
 ## Podrobný popis (CZ)
-RozpIS je bezplatný nezávislý studentský nástroj, který ti pomůže poskládat si rozvrh na Masarykově univerzitě bez přepisování do Excelu.
+RozpIS je můj bezplatný nezávislý studentský nástroj (Jan Zubík), který ti pomůže poskládat si rozvrh na Masarykově univerzitě bez přepisování do Excelu.
 
 **Jak to funguje:**
 1. Otevři v IS MUNI stránku konkrétního předmětu (*Informace o předmětu*).
@@ -19,17 +22,16 @@ RozpIS je bezplatný nezávislý studentský nástroj, který ti pomůže poskl�
 3. Rozšíření lokálně přečte rozpis přednášek a seminárních skupin a jedním kliknutím je otevře v plánovači na **isrozpis.cz/planovac/**.
 
 **Soukromí na prvním místě:**
-- Rozšíření pracuje **100 % lokálně** v prohlížeči.
-- **Neukládá ani nikam neposílá tvoje surové UČO, jméno ani přihlašovací údaje.** Pro ověření volitelného Růžového tématu se z UČO lokálně v prohlížeči spočítá jen jednosměrný SHA-256 klíč.
-- Neposílá žádná data na cizí servery, neobsahuje analytiku ani reklamy.
-- Nic samo nerefreshuje, nekliká ani neběží na pozadí.
+- Rozšíření pracuje lokálně v tvém prohlížeči.
+- **Neukládám ani nikam neposílám tvoje surové UČO, jméno ani přihlašovací údaje.** Pro volitelné Růžové téma se z UČO přímo v prohlížeči spočítá jen jednosměrný otisk.
+- Rozšíření neobsahuje analytiku ani reklamy, nic samo nerefreshuje, nekliká ani neběží na pozadí.
 
-*Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.*
+*Upozornění: RozpIS je nezávislý studentský projekt (Jan Zubík). Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.*
 
 ## Detailed Description (EN — pro reviewery)
-RozpIS is a free, independent student tool that lets Masaryk University students import lecture and seminar timetables from an `is.muni.cz` course page into the free visual schedule planner at `https://isrozpis.cz/planovac/`.
+RozpIS is a free, independent student tool created by Jan Zubík that lets Masaryk University students import lecture and seminar timetables from an `is.muni.cz` course page into the free visual schedule planner at `https://isrozpis.cz/planovac/`.
 
-All parsing happens 100% locally in the browser. For an optional Pink supporter theme unlock, the content script computes a one-way SHA-256 hash of the student ID in the browser; the raw UČO never leaves the content script. The extension makes zero external network requests, has no background service worker, and does not perform any automation or auto-refreshing.
+All parsing happens locally in the browser. For an optional Pink supporter theme unlock, the content script computes a one-way SHA-256 hash of the student ID in the browser; the raw UČO never leaves the content script. The extension makes zero external network requests, has no background service worker, and does not perform any automation or auto-refreshing.
 
 ## Zdůvodnění oprávnění (Privacy Practices → Permissions)
 - **Single purpose:** Reads lecture and seminar timetable data from the currently active `is.muni.cz` course information page when clicked by the user, and opens it in `https://isrozpis.cz/planovac/`.
@@ -43,6 +45,6 @@ All parsing happens 100% locally in the browser. For an optional Pink supporter 
 1. Otevřít https://chrome.google.com/webstore/devconsole
 2. Ověřit, že je zaplacen jednorázový vývojářský poplatek (5 USD).
 3. Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip`.
-4. Přidat alespoň 1 screenshot (1280×800) z popupu a plánovače `isrozpis.cz/planovac/` + `promo-tile-440x280.png`.
+4. Přidat oba screenshoty `1280×800` a `promo-tile-440x280.png`.
 5. Vyplnit texty výše + Privacy Policy URL `https://isrozpis.cz/soukromi/`.
-6. Po schválení zkopírovat přidělenou CWS URL do `public/assets/js/config.js` → `CWS_URL`.
+6. Po schválení vložit přidělenou CWS URL do `public/assets/js/config.js` → `CWS_URL`.
