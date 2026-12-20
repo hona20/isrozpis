@@ -2148,7 +2148,7 @@ footer.app-footer {
 
 /* ==========================================
    MINIMALISTICKÝ GLASSMORPHISM: HLAVIČKA, SWATCHE,
-   RŮŽOVÉ TÉMA (#c84b76) & LOCK MODAL
+   JEMNÉ RŮŽOVÉ TÉMA (#b56b84) & CHARITA OSTRAVA (#009ec2 / #00385e)
    ========================================== */
 
 body {
@@ -2223,10 +2223,10 @@ body {
     gap: 6px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(200, 75, 118, 0.24);
+    border: 1px solid rgba(181, 107, 132, 0.28);
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(10px);
-    color: #a1355c;
+    color: #8f4f66;
     font-size: 12.5px;
     font-weight: 500;
     font-family: inherit;
@@ -2236,18 +2236,18 @@ body {
 }
 
 .header-support-btn:hover {
-    background: rgba(200, 75, 118, 0.09);
-    border-color: rgba(200, 75, 118, 0.42);
+    background: rgba(181, 107, 132, 0.10);
+    border-color: rgba(181, 107, 132, 0.45);
     transform: translateY(-1px);
 }
 
 [data-theme="dark"] .header-support-btn {
-    background: rgba(200, 75, 118, 0.14);
-    border-color: rgba(231, 150, 179, 0.35);
-    color: #f3b5cb;
+    background: rgba(181, 107, 132, 0.14);
+    border-color: rgba(223, 176, 192, 0.32);
+    color: #e9cbd6;
 }
 
-/* --- 3 minimalistické skleněné swatch tečky témat --- */
+/* --- 4 minimalistické skleněné swatch tečky témat --- */
 .theme-switcher-pills {
     display: inline-flex;
     align-items: center;
@@ -2268,7 +2268,7 @@ body {
     width: 21px;
     height: 21px;
     border-radius: 50%;
-    border: 1px solid rgba(17, 24, 28, 0.16);
+    border: 1px solid rgba(17, 24, 28, 0.15);
     cursor: pointer;
     padding: 0;
     display: inline-flex;
@@ -2291,9 +2291,14 @@ body {
     border-color: rgba(255, 255, 255, 0.22);
 }
 
+.theme-swatch.swatch-ostrava {
+    background: linear-gradient(135deg, #009ec2 52%, #00385e 52%);
+    border-color: rgba(0, 56, 94, 0.28);
+}
+
 .theme-swatch.swatch-pink {
-    background: linear-gradient(135deg, #e796b3 0%, #c84b76 100%);
-    border-color: rgba(200, 75, 118, 0.45);
+    background: linear-gradient(135deg, #e8ccd6 0%, #b56b84 100%);
+    border-color: rgba(181, 107, 132, 0.35);
 }
 
 .theme-swatch.is-active {
@@ -2309,7 +2314,7 @@ body {
     align-items: center;
     justify-content: center;
     line-height: 0;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
 }
 
 /* --- Export modal support tip --- */
@@ -2339,61 +2344,62 @@ body {
 }
 
 /* ==========================================
-   RŮŽOVÉ TÉMA (kultivovaný blush glassmorphism)
+   RŮŽOVÉ TÉMA (jemná pudrová dusty-rose + tampon SVG vzor)
    ========================================== */
 [data-theme="pink"] {
-    --muni-green: #c84b76;
-    --muni-green-dark: #9e3359;
-    --muni-green-light: #f9ebf0;
-    --muni-green-mid: #d6658c;
-    --muni-blue: #b23b65;
-    --muni-blue-dark: #882649;
-    --muni-blue-light: #f9ebf0;
-    --muni-blue-border: #ecc8d6;
+    --muni-green: #b56b84;
+    --muni-green-dark: #965269;
+    --muni-green-light: #f6ecef;
+    --muni-green-mid: #c9869d;
+    --muni-blue: #9f5870;
+    --muni-blue-dark: #7d4055;
+    --muni-blue-light: #f6ecef;
+    --muni-blue-border: #e7d2da;
 
-    --primary: #c84b76;
-    --primary-dark: #9e3359;
-    --primary-hover: #d6658c;
-    --accent: #b23b65;
-    --accent-dark: #882649;
+    --primary: #b56b84;
+    --primary-dark: #965269;
+    --primary-hover: #a55e76;
+    --accent: #9f5870;
+    --accent-dark: #7d4055;
 
-    --bg-page: #faf3f6;
-    --bg-white: rgba(255, 255, 255, 0.84);
-    --bg-stripe: #fcf7f9;
-    --bg-panel: rgba(255, 255, 255, 0.78);
+    --bg-page: #fbf7f8;
+    --bg-white: rgba(255, 255, 255, 0.80);
+    --bg-stripe: #f6ecef;
+    --bg-panel: rgba(255, 255, 255, 0.72);
     --bg-input: #ffffff;
     --bg-primary: var(--bg-white);
     --bg-secondary: var(--bg-page);
     --bg-tertiary: var(--bg-stripe);
 
-    --text-dark: #2d1822;
-    --text-body: #4b2d3b;
-    --text-secondary: #7a5466;
-    --text-muted: #7e596a;
+    --text-dark: #36222b;
+    --text-body: #533a45;
+    --text-secondary: #7e6370;
+    --text-muted: #846a76;
     --text-primary: var(--text-dark);
-    --text-link: #a6325b;
+    --text-link: #965269;
 
-    --border: rgba(160, 72, 108, 0.16);
-    --border-dark: rgba(160, 72, 108, 0.28);
+    --border: rgba(150, 82, 105, 0.14);
+    --border-dark: rgba(150, 82, 105, 0.24);
     --border-color: var(--border);
 
-    --success: #c84b76;
-    --success-bg: #f9ebf0;
-    --success-border: #e5b3c6;
-    --warning: #b45309;
+    --success: #9f5870;
+    --success-bg: #f6ecef;
+    --success-border: #e2c6d0;
+    --warning: #a16207;
 
-    --subject-1: #c84b76;
-    --subject-2: #8e4585;
-    --subject-3: #d46a8e;
-    --subject-4: #a23b72;
-    --subject-5: #7d5ba6;
-    --subject-6: #c95d7a;
-    --subject-7: #b5486e;
-    --subject-8: #6f4678;
-    --subject-9: #cf6f8d;
-    --subject-10: #9d3b62;
-    --subject-11: #8d4b7c;
-    --subject-12: #bf5a6d;
+    /* Zklidněná harmonická paleta předmětů (bez neonů) */
+    --subject-1: #b56b84;
+    --subject-2: #8a739e;
+    --subject-3: #c4848f;
+    --subject-4: #7b8fa1;
+    --subject-5: #9e6b7c;
+    --subject-6: #7d9686;
+    --subject-7: #b07f6e;
+    --subject-8: #766882;
+    --subject-9: #c2889b;
+    --subject-10: #8f6b7a;
+    --subject-11: #96819c;
+    --subject-12: #a87272;
 
     --r-sm: 6px;
     --r-md: 10px;
@@ -2401,80 +2407,248 @@ body {
 }
 
 [data-theme="pink"] body {
-    background:
-        radial-gradient(55% 45% at 10% 4%, rgba(200, 75, 118, 0.10), transparent 70%),
-        radial-gradient(50% 45% at 92% 14%, rgba(231, 150, 179, 0.14), transparent 70%),
-        #faf3f6;
+    background-color: #fbf7f8;
+    background-image:
+        url('patterns/pink-pattern.svg'),
+        radial-gradient(55% 45% at 8% 4%, rgba(181, 107, 132, 0.07), transparent 70%),
+        radial-gradient(50% 45% at 92% 16%, rgba(223, 176, 192, 0.10), transparent 70%);
+    background-size: 260px 260px, 100% 100%, 100% 100%;
+    background-repeat: repeat, no-repeat, no-repeat;
     background-attachment: fixed;
 }
 
 [data-theme="pink"] .header {
-    background: rgba(255, 250, 252, 0.78);
-    border-bottom: 1px solid rgba(200, 75, 118, 0.16);
+    background: rgba(255, 252, 253, 0.78);
+    border-bottom: 1px solid rgba(150, 82, 105, 0.14);
 }
 
 [data-theme="pink"] .sidebar-section {
     background: rgba(255, 255, 255, 0.76);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-color: rgba(200, 75, 118, 0.14);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-color: rgba(150, 82, 105, 0.13);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
+/* Světlé pudrové hlavičky — klidné a neagresivní */
 [data-theme="pink"] .sidebar-section h2,
-[data-theme="pink"] .grid-header {
-    background: #c84b76;
-    color: #ffffff;
+[data-theme="pink"] .grid-header,
+[data-theme="pink"] .time-header {
+    background: rgba(246, 235, 239, 0.84);
+    color: #5c3747;
+    border-bottom: 1px solid rgba(150, 82, 105, 0.16);
 }
 
-[data-theme="pink"] .time-header {
-    background: #a4365d;
-    color: #ffffff;
+[data-theme="pink"] .time-header::before {
+    content: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23965269" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
 }
 
 [data-theme="pink"] .time-label {
-    background: #f8ecf0;
-    color: #6b334b;
+    background: rgba(248, 240, 243, 0.76);
+    color: #70495a;
 }
 
 [data-theme="pink"] .week-title {
-    background: rgba(255, 255, 255, 0.75);
-    border-left-color: #c84b76;
-    color: #7c2646;
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left-color: #b56b84;
+    color: #6b3f52;
 }
 
 [data-theme="pink"] .schedule-grid {
-    background: rgba(200, 75, 118, 0.12);
+    background: rgba(150, 82, 105, 0.10);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 [data-theme="pink"] .schedule-cell {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.82);
 }
 
 [data-theme="pink"] .schedule-cell:hover {
-    background: #fdf3f6;
+    background: rgba(248, 238, 242, 0.9);
 }
 
 [data-theme="pink"] .schedule-item.is-group-locked {
-    box-shadow: 0 0 0 1.5px rgba(200, 75, 118, 0.42);
+    box-shadow: 0 0 0 1.5px rgba(181, 107, 132, 0.42);
 }
 
 [data-theme="pink"] .schedule-item-lock-badge {
-    background: rgba(200, 75, 118, 0.12);
-    color: #962f53;
-    border-color: rgba(200, 75, 118, 0.28);
+    background: rgba(181, 107, 132, 0.12);
+    color: #7d4055;
+    border-color: rgba(181, 107, 132, 0.25);
+}
+
+[data-theme="pink"] .header-support-btn {
+    background: rgba(245, 230, 236, 0.85);
+    border-color: rgba(181, 107, 132, 0.30);
+    color: #7d4055;
 }
 
 [data-theme="pink"] .app-footer,
 [data-theme="pink"] footer.app-footer {
     background: rgba(255, 252, 253, 0.72);
-    border-top-color: rgba(200, 75, 118, 0.14);
-    color: #7a5466;
+    backdrop-filter: blur(12px);
+    border-top-color: rgba(150, 82, 105, 0.12);
+    color: #7e6370;
 }
 
-[data-theme="pink"] .header-support-btn {
-    background: #c84b76;
-    border-color: #c84b76;
-    color: #ffffff;
+/* ==========================================
+   CHARITA OSTRAVA (klidná OSTRAVA!!! paleta: #009ec2 & #00385e + SVG vzor)
+   ========================================== */
+[data-theme="ostrava"] {
+    --muni-green: #0089ab;
+    --muni-green-dark: #00385e;
+    --muni-green-light: #e7f4f8;
+    --muni-green-mid: #009ec2;
+    --muni-blue: #00385e;
+    --muni-blue-dark: #002744;
+    --muni-blue-light: #e7f4f8;
+    --muni-blue-border: #bddde8;
+
+    --primary: #0089ab;
+    --primary-dark: #00385e;
+    --primary-hover: #009ec2;
+    --accent: #00385e;
+    --accent-dark: #002744;
+
+    --bg-page: #f4f9fb;
+    --bg-white: rgba(255, 255, 255, 0.82);
+    --bg-stripe: #edf6fa;
+    --bg-panel: rgba(255, 255, 255, 0.75);
+    --bg-input: #ffffff;
+    --bg-primary: var(--bg-white);
+    --bg-secondary: var(--bg-page);
+    --bg-tertiary: var(--bg-stripe);
+
+    --text-dark: #092c44;
+    --text-body: #1f4159;
+    --text-secondary: #537185;
+    --text-muted: #5b788b;
+    --text-primary: var(--text-dark);
+    --text-link: #006f8c;
+
+    --border: rgba(0, 56, 94, 0.12);
+    --border-dark: rgba(0, 56, 94, 0.22);
+    --border-color: var(--border);
+
+    --success: #007f9e;
+    --success-bg: #e7f4f8;
+    --success-border: #b8dbe6;
+    --warning: #a16207;
+
+    /* Zklidněná paleta předmětů sladěná s Ostravou & Charitou */
+    --subject-1: #0089ab;
+    --subject-2: #00385e;
+    --subject-3: #2a7f9e;
+    --subject-4: #446480;
+    --subject-5: #0e6f8c;
+    --subject-6: #4f8699;
+    --subject-7: #2d5e80;
+    --subject-8: #1a8aa6;
+    --subject-9: #5b7994;
+    --subject-10: #2b6e78;
+    --subject-11: #3b6f8c;
+    --subject-12: #b84a5b;
+
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+}
+
+[data-theme="ostrava"] body {
+    background-color: #f4f9fb;
+    background-image:
+        url('patterns/ostrava-pattern.svg'),
+        radial-gradient(55% 45% at 10% 4%, rgba(0, 158, 194, 0.07), transparent 70%),
+        radial-gradient(50% 45% at 90% 16%, rgba(0, 56, 94, 0.055), transparent 70%);
+    background-size: 280px 280px, 100% 100%, 100% 100%;
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-attachment: fixed;
+}
+
+[data-theme="ostrava"] .header {
+    background: rgba(250, 253, 254, 0.78);
+    border-bottom: 1px solid rgba(0, 56, 94, 0.11);
+}
+
+[data-theme="ostrava"] .sidebar-section {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-color: rgba(0, 56, 94, 0.11);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Světlé ledové hlavičky — úhledné a neagresivní */
+[data-theme="ostrava"] .sidebar-section h2,
+[data-theme="ostrava"] .grid-header,
+[data-theme="ostrava"] .time-header {
+    background: rgba(232, 245, 250, 0.85);
+    color: #00385e;
+    border-bottom: 1px solid rgba(0, 158, 194, 0.20);
+}
+
+[data-theme="ostrava"] .time-header::before {
+    content: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23007699" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
+}
+
+[data-theme="ostrava"] .time-label {
+    background: rgba(238, 247, 251, 0.78);
+    color: #164463;
+}
+
+[data-theme="ostrava"] .week-title {
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left-color: #0089ab;
+    color: #00385e;
+}
+
+[data-theme="ostrava"] .schedule-grid {
+    background: rgba(0, 56, 94, 0.09);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+[data-theme="ostrava"] .schedule-cell {
+    background: rgba(255, 255, 255, 0.84);
+}
+
+[data-theme="ostrava"] .schedule-cell:hover {
+    background: rgba(235, 246, 250, 0.92);
+}
+
+[data-theme="ostrava"] .schedule-item.is-group-locked {
+    box-shadow: 0 0 0 1.5px rgba(0, 137, 171, 0.42);
+}
+
+[data-theme="ostrava"] .schedule-item-lock-badge {
+    background: rgba(0, 137, 171, 0.12);
+    color: #00385e;
+    border-color: rgba(0, 137, 171, 0.25);
+}
+
+[data-theme="ostrava"] .header-support-btn {
+    background: rgba(231, 244, 248, 0.88);
+    border-color: rgba(0, 137, 171, 0.28);
+    color: #00385e;
+}
+
+[data-theme="ostrava"] .app-footer,
+[data-theme="ostrava"] footer.app-footer {
+    background: rgba(250, 253, 254, 0.72);
+    backdrop-filter: blur(12px);
+    border-top-color: rgba(0, 56, 94, 0.10);
+    color: #537185;
 }
 
 /* ==========================================
@@ -2485,11 +2659,11 @@ body {
     width: min(440px, calc(100vw - 28px));
     padding: 34px 28px 26px;
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(26px) saturate(165%);
     -webkit-backdrop-filter: blur(26px) saturate(165%);
     border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 26px 65px -18px rgba(45, 24, 34, 0.28), 0 0 0 1px rgba(17, 24, 28, 0.06);
+    box-shadow: 0 26px 65px -18px rgba(45, 24, 34, 0.24), 0 0 0 1px rgba(17, 24, 28, 0.06);
     text-align: center;
     color: #11181c;
 }
@@ -2506,9 +2680,9 @@ body {
     height: 60px;
     margin: 0 auto 16px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(231, 150, 179, 0.28), rgba(200, 75, 118, 0.16));
-    border: 1px solid rgba(200, 75, 118, 0.24);
-    color: #b23b65;
+    background: linear-gradient(135deg, rgba(223, 176, 192, 0.30), rgba(181, 107, 132, 0.16));
+    border: 1px solid rgba(181, 107, 132, 0.22);
+    color: #965269;
     display: flex;
     align-items: center;
     justify-content: center;

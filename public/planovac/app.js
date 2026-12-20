@@ -209,12 +209,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 const THEME_STORAGE_KEY = 'isrozpis_theme';
 const THEME_UNLOCK_PREFIX = 'isrozpis_unlocked_';
 const KEY_HASH_STORAGE_KEY = 'isrozpis_key_hash';
-const VALID_THEMES = ['light', 'dark', 'pink'];
+const VALID_THEMES = ['light', 'dark', 'pink', 'ostrava'];
 const BONUS_THEMES = ['pink'];
 const THEME_LABELS = {
     light: 'Světlé téma',
     dark: 'Tmavé téma',
-    pink: 'Růžové téma'
+    pink: 'Růžové téma',
+    ostrava: 'Charita Ostrava'
 };
 
 function normalizeUcoDigits(raw) {
@@ -322,27 +323,39 @@ function updateHeaderLogo(theme) {
 }
 
 function applyTheme(theme, options = {}) {
-    const { persist = true, notify = false } = options;
+    const { persist = true, notify = false, forcePreview = false } = options;
     let normalized = theme === 'tampon' ? 'pink' : theme;
     const safeTheme = VALID_THEMES.includes(normalized) ? normalized : 'light';
-    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme)) {
+    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme) && !forcePreview) {
         return applyTheme('light', { persist, notify: false });
     }
     document.documentElement.setAttribute('data-theme', safeTheme);
     updateHeaderLogo(safeTheme);
-    if (persist) {
+    if (persist && !forcePreview) {
         try {
             localStorage.setItem(THEME_STORAGE_KEY, safeTheme);
         } catch {}
     }
     window.dispatchEvent(new CustomEvent('isrozpis:theme-change', { detail: { theme: safeTheme } }));
     if (notify && typeof showToast === 'function') {
-        showToast((THEME_LABELS[safeTheme] || safeTheme) + ' aktivováno', 'info');
+        const msg = safeTheme === 'ostrava'
+            ? 'Téma Charita Ostrava aktivováno — podpořit je můžeš přes QR v sekci Podpořit.'
+            : (THEME_LABELS[safeTheme] || safeTheme) + ' aktivováno';
+        showToast(msg, 'info');
     }
     return safeTheme;
 }
 
 function initTheme() {
+    // Volitelný neperzistentní náhled ?preview=pink pro rychlou vizuální kontrolu
+    try {
+        const previewParam = new URLSearchParams(window.location.search).get('preview');
+        if (previewParam === 'pink' || previewParam === 'ostrava') {
+            applyTheme(previewParam, { persist: false, notify: false, forcePreview: true });
+            return;
+        }
+    } catch {}
+
     let savedTheme = null;
     try {
         savedTheme = localStorage.getItem(THEME_STORAGE_KEY);

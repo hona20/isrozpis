@@ -20,12 +20,12 @@
 
     --rz-green: #0a7c24;
     --rz-green-hover: #08651d;
-    --rz-pink: #c84b76;
-    --rz-pink-hover: #b23b65;
-    --rz-pink-soft: #f3dce5;
-    --rz-blue: #0c7bb3;
-    --rz-blue-hover: #0f4c81;
-    --rz-blue-soft: #d9edf8;
+    --rz-pink: #b56b84;
+    --rz-pink-hover: #9f5870;
+    --rz-pink-soft: #f5e9ee;
+    --rz-blue: #0089ab;
+    --rz-blue-hover: #00385e;
+    --rz-blue-soft: #e6f4f8;
 
     --rz-radius-sm: 10px;
     --rz-radius-md: 14px;
@@ -126,7 +126,7 @@
     height: 100%;
     min-width: 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, #e796b3 0%, #c84b76 100%);
+    background: linear-gradient(90deg, #dfb0c0 0%, #b56b84 100%);
     transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -651,7 +651,7 @@
     background: var(--rz-pink);
     color: #fff;
     flex: 1;
-    box-shadow: 0 6px 18px -8px rgba(200, 75, 118, 0.45);
+    box-shadow: 0 6px 18px -8px rgba(181, 107, 132, 0.42);
 }
 
 .btn-pink:hover:not(:disabled) {

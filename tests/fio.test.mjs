@@ -114,7 +114,7 @@ test('verify-donation accepts only 64-hex SHA-256 keyHash and matches Fio VS has
     const kv = createMemoryKv();
     const mockFetch = async () => new Response(JSON.stringify(SAMPLE_FIO), { status: 200 });
     const env = { FIO_API_TOKEN: 'dummy-token', TAMPON_KV: kv };
-    await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: Date.UTC(2026, 9, 1, 12, 0, 0), fetchImpl: mockFetch });
+    await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: Date.now(), fetchImpl: mockFetch });
 
     // Odmítne surové UČO / VS místo hashe
     const badRes = await verifyDonationPost({
