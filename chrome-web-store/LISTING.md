@@ -1,0 +1,48 @@
+# Chrome Web Store Listing — RozpIS v2.0.0
+
+## Základní údaje
+- **Název:** `RozpIS – Plánovač rozvrhu IS MUNI`
+- **Krátký popis (max 132 znaků):** `Načte přednášky a semináře ze stránky předmětu v IS MUNI jedním kliknutím do bezplatného plánovače isrozpis.cz. 100 % lokální.`
+- **Kategorie:** Productivity / Education
+- **Jazyk:** Czech (cs)
+- **Webová stránka:** `https://isrozpis.cz`
+- **Privacy Policy URL:** `https://isrozpis.cz/soukromi/`
+- **Balíček k nahrání:** `chrome-web-store/isrozpis-chrome-web-store.zip` (vygenerován skriptem `npm run build:ext` bez obfuskace, POSIX cesty `/`)
+- **Small promo tile (440×280):** `chrome-web-store/promo-tile-440x280.png`
+
+## Podrobný popis (CZ)
+RozpIS je bezplatný nezávislý studentský nástroj, který ti pomůže poskládat si rozvrh na Masarykově univerzitě bez přepisování do Excelu.
+
+**Jak to funguje:**
+1. Otevři v IS MUNI stránku konkrétního předmětu (*Informace o předmětu*).
+2. Klikni na ikonu rozšíření RozpIS.
+3. Rozšíření lokálně přečte rozpis přednášek a seminárních skupin a jedním kliknutím je otevře v plánovači na **isrozpis.cz/planovac/**.
+
+**Soukromí na prvním místě:**
+- Rozšíření pracuje **100 % lokálně** v prohlížeči.
+- **Nečte tvoje UČO, jméno ani žádné přihlašovací údaje.**
+- Neposílá žádná data na cizí servery, neobsahuje analytiku ani reklamy.
+- Nic samo nerefreshuje, nekliká ani neběží na pozadí.
+
+*Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.*
+
+## Detailed Description (EN — pro reviewery)
+RozpIS is a free, independent student tool that lets Masaryk University students import lecture and seminar timetables from an `is.muni.cz` course page into the free visual schedule planner at `https://isrozpis.cz/planovac/`.
+
+All parsing happens 100% locally in the browser. The extension never accesses student IDs (UČO), names, or credentials, makes zero external network requests, has no background service worker, and does not perform any automation or auto-refreshing.
+
+## Zdůvodnění oprávnění (Privacy Practices → Permissions)
+- **Single purpose:** Reads lecture and seminar timetable data from the currently active `is.muni.cz` course information page when clicked by the user, and opens it in `https://isrozpis.cz/planovac/`.
+- **`activeTab`:** Used only after the user clicks the extension icon to read the active `is.muni.cz` course page text for local schedule parsing.
+- **`tabs`:** Used to locate an already open `isrozpis.cz/planovac/` tab (or open a new one) so imported courses are merged into the same planner tab instead of opening duplicates.
+- **Host permission `*://is.muni.cz/*`:** Required to inject the minimal `content.js` reader script on IS MUNI course pages when triggered by the popup.
+- **Remote code:** None. All JavaScript is bundled cleanly and unobfuscated inside the extension package.
+- **Data collection:** None. Check "I do not collect or use user data".
+
+## Checklist před odesláním v Developer Console
+1. Otevřít https://chrome.google.com/webstore/devconsole
+2. Ověřit, že je zaplacen jednorázový vývojářský poplatek (5 USD).
+3. Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip`.
+4. Přidat alespoň 1 screenshot (1280×800) z popupu a plánovače `isrozpis.cz/planovac/` + `promo-tile-440x280.png`.
+5. Vyplnit texty výše + Privacy Policy URL `https://isrozpis.cz/soukromi/`.
+6. Po schválení zkopírovat přidělenou CWS URL do `public/assets/js/config.js` → `CWS_URL`.

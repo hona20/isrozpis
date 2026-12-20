@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "isrozpis",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-09-01",
+  "vars": {
+    "FIO_START_DATE": "2026-09-01",
+    "TAMPON_ACCOUNT": "",
+    "GOAL_STEP_CZK": "1000",
+    "THEME_UNLOCK_MIN_CZK": "100"
+  },
+  // Po vytvoření KV namespace v Cloudflare Dashboardu (např. isrozpis-tampon-kv)
+  // doplň reálné ID a v Pages Settings → Environment variables přidej secret FIO_API_TOKEN.
+  "kv_namespaces": [
+    {
+      "binding": "TAMPON_KV",
+      "id": "REPLACE_WITH_CLOUDFLARE_KV_ID"
+    }
+  ]
+}

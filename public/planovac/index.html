@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RozpIS — Bezplatný vizuální plánovač rozvrhu pro IS MUNI. Všechno běží lokálně v prohlížeči.">
+    <title>Plánovač rozvrhu — RozpIS (isrozpis.cz)</title>
+    <link rel="icon" type="image/png" href="logo.png?v=41">
+    <link rel="stylesheet" href="styles.css?v=41">
+    <link rel="stylesheet" href="/assets/css/site.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="/" class="header-brand-link" title="Zpět na úvodní stránku isrozpis.cz">
+                <img src="logo.png?v=41" alt="RozpIS Logo" class="header-logo-img">
+                <div class="header-name-block">
+                    <div class="header-app-name">Rozp<span style="color: var(--primary, #089327);">IS</span></div>
+                    <img src="podpis.png?v=41" alt="By Honza Zubík" class="header-signature">
+                </div>
+            </a>
+            <span class="theme-supporter-badge badge-tampon" title="Děkujeme za podporu tamponů na fakultu!">🩷 Tampon Supporter</span>
+            <span class="theme-supporter-badge badge-charita" title="Děkujeme za podporu Charity Ostrava!">💙 Charita Ostrava</span>
+        </div>
+
+        <div class="header-center">
+            <div class="theme-switcher-pills" role="group" aria-label="Výběr tématu">
+                <button type="button" class="theme-pill" data-theme-pick="light" title="Světlé téma">☀️ <span class="pill-label">Světlé</span></button>
+                <button type="button" class="theme-pill" data-theme-pick="dark" title="Tmavé téma">🌙 <span class="pill-label">Tmavé</span></button>
+                <button type="button" class="theme-pill" data-theme-pick="tampon" title="Růžové tamponové téma (bonus za 100+ Kč na tampony)">🩷 <span class="pill-label">Tampon</span><span class="lock-dot" data-lock-for="tampon">🔒</span></button>
+                <button type="button" class="theme-pill" data-theme-pick="charita" title="Modré téma Charita Ostrava (bonus za dar 100+ Kč)">💙 <span class="pill-label">Charita</span><span class="lock-dot" data-lock-for="charita">🔒</span></button>
+            </div>
+            <button type="button" id="open-support-btn" class="header-support-btn" title="Tampon Counter a dobrovolné QR kódy">💛 Podpořit</button>
+            <button id="print-btn" class="btn btn-secondary">🖨 TISK</button>
+            <button id="export-is-btn" class="btn btn-primary">→ PRO IS</button>
+        </div>
+
+        <div class="header-right">
+            <div class="header-quick-links">
+                <a href="/rozsireni/" class="header-mini-link">🧩 Rozšíření</a>
+                <a href="/navod/" class="header-mini-link">📖 Návod</a>
+            </div>
+            <div class="variant-selector">
+                <label for="variant-select">Varianta:</label>
+                <select id="variant-select">
+                    <option value="A">Varianta A</option>
+                </select>
+                <button id="add-variant-btn" class="btn btn-outline" title="Přidat variantu">Přidat</button>
+                <button id="delete-variant-btn" class="btn btn-outline" title="Smazat variantu"
+                    style="color: var(--danger);">Smazat</button>
+                <button id="reset-all-btn" class="btn btn-danger" title="Smazat VŠECHNO">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Subject List -->
+            <section class="sidebar-section">
+                <h2>Předměty</h2>
+                <div class="sidebar-section-body">
+                    <div id="subject-list" class="subject-list">
+                        <p class="empty-state">Zatím žádné předměty. Použij <a href="/rozsireni/">Chrome rozšíření</a> pro načtení z IS MUNI.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Režim prváka: společná seminární skupina napříč povinnými předměty 1. ročníku -->
+            <section class="sidebar-section group-lock-section" id="group-lock-section" style="display: none;">
+                <h2>
+                    <svg class="group-lock-title-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    Režim prváka
+                </h2>
+                <div class="sidebar-section-body">
+                    <label class="group-lock-toggle">
+                        <input type="checkbox" id="group-lock-toggle" checked>
+                        <span>Držet všude stejné číslo seminární skupiny</span>
+                    </label>
+                    <div id="group-lock-status-card" class="group-lock-status-card"></div>
+                    <p class="group-lock-hint" id="group-lock-hint"></p>
+                </div>
+            </section>
+
+            <!-- Available Seminars -->
+            <section class="sidebar-section seminars-section">
+                <h2>Dostupné semináře</h2>
+                <div id="seminar-list" class="seminar-list">
+                    <p class="empty-state">Semináře se zobrazí po importu dat.</p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="sidebar-section">
+                <h2>Statistiky</h2>
+                <div class="sidebar-section-body">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-label">Volných bloků:</span>
+                            <span class="stat-value" id="stat-free-blocks">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Nejzatíženější den:</span>
+                            <span class="stat-value" id="stat-busiest-day">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Schedule Grids -->
+        <section class="schedule-container">
+            <div class="week-wrapper">
+                <h3 class="week-title">Lichý týden</h3>
+                <div class="schedule-grid" id="schedule-grid-odd">
+                    <div class="grid-header time-header">Čas</div>
+                    <div class="grid-header day-header">Pondělí</div>
+                    <div class="grid-header day-header">Úterý</div>
+                    <div class="grid-header day-header">Středa</div>
+                    <div class="grid-header day-header">Čtvrtek</div>
+                    <div class="grid-header day-header">Pátek</div>
+                </div>
+            </div>
+
+            <div class="week-wrapper" style="margin-top: 2rem;">
+                <h3 class="week-title">Sudý týden</h3>
+                <div class="schedule-grid" id="schedule-grid-even">
+                    <div class="grid-header time-header">Čas</div>
+                    <div class="grid-header day-header">Pondělí</div>
+                    <div class="grid-header day-header">Úterý</div>
+                    <div class="grid-header day-header">Středa</div>
+                    <div class="grid-header day-header">Čtvrtek</div>
+                    <div class="grid-header day-header">Pátek</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+        <div class="app-footer-top">
+            <a href="/" class="app-footer-link">isrozpis.cz</a>
+            · <a href="/rozsireni/" class="app-footer-secondary-link">Chrome rozšíření</a>
+            · <a href="/navod/" class="app-footer-secondary-link">Návod</a>
+            · <a href="/soukromi/" class="app-footer-secondary-link">Soukromí</a>
+            · <a href="mailto:honza.zubik@gmail.com" class="app-footer-secondary-link">honza.zubik@gmail.com</a>
+        </div>
+        <div class="app-footer-disclaimer">
+            Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+        </div>
+    </footer>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Import dat</h2>
+                <button class="modal-close" data-modal="import-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">
+                    Vložte JSON data z rozšíření RozpIS:
+                </p>
+                <div class="import-actions" style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                    <a href="/rozsireni/" class="btn btn-secondary">🧩 Stáhnout rozšíření</a>
+                    <a href="/navod/" class="btn btn-secondary">📖 Jak importovat</a>
+                </div>
+                <textarea id="import-data" placeholder='{"subjects": [...]}' rows="15"></textarea>
+                <div class="import-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="merge-import">
+                        Sloučit s existujícími daty (jinak nahradí)
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="import-modal">Zrušit</button>
+                <button id="import-confirm-btn" class="btn btn-primary">Importovat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📤 Export rozvrhu</h2>
+                <button class="modal-close" data-modal="export-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button id="export-json-btn" class="export-option">
+                        <span class="export-icon">📄</span>
+                        <span class="export-label">JSON Data</span>
+                        <span class="export-desc">Pro zálohování a import</span>
+                    </button>
+                    <button id="export-png-btn" class="export-option">
+                        <span class="export-icon">🖼️</span>
+                        <span class="export-label">PNG Obrázek</span>
+                        <span class="export-desc">Pro sdílení</span>
+                    </button>
+                    <button id="export-ics-btn" class="export-option future-feature">
+                        <span class="export-icon">📅</span>
+                        <span class="export-label">Kalendář (.ics)</span>
+                        <span class="export-desc">Připravuje se...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IS Export Modal (Registration) -->
+    <div id="is-export-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Export pro registraci (IS)</h2>
+                <button class="modal-close" data-modal="is-export-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Seznam kódů pro hromadnou registraci/zápis seminárů v IS:</p>
+                <div class="share-link-container" style="flex-direction: column; align-items: stretch; gap: 10px;">
+                    <textarea id="is-export-text" readonly
+                        style="min-height: 150px; width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; font-family: monospace; resize: vertical;"></textarea>
+                    <button id="copy-is-export-btn" class="btn btn-primary btn-large">📋 Zkopírovat seznam</button>
+                    <div class="export-support-tip">
+                        Ušetřil ti RozpIS čas? Je úplně zdarma — když budeš chtít, můžeš
+                        <button type="button" id="export-open-support-btn">přispět na tampony na fakultu nebo Charitu Ostrava →</button>
+                    </div>
+                    <p style="font-size: 11.5px; color: var(--text-muted, #888); margin: 4px 0 0; text-align: center;">Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support & Bonus Themes Modal -->
+    <div id="support-modal" class="modal hidden">
+        <div class="modal-content support-modal-content">
+            <div class="modal-header">
+                <h2>💛 Podpořit & bonusová témata</h2>
+                <button class="modal-close" data-modal="support-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="planner-tampon-counter"></div>
+                <div id="planner-support-cards" style="margin-top: 18px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js?v=41"></script>
+    <script src="/assets/js/config.js?v=1"></script>
+    <script src="/assets/js/qrcode.min.js?v=1"></script>
+    <script src="/assets/js/spayd.js?v=1"></script>
+    <script src="/assets/js/tampon-counter.js?v=1"></script>
+    <script src="/assets/js/support.js?v=1"></script>
+    <script src="themes-addon.js?v=1"></script>
+</body>
+
+</html>

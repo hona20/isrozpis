@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/downloads/isrozpis-rozsireni.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="isrozpis-rozsireni.zip"
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/data/purchases.json
+  Cache-Control: public, max-age=300

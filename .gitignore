@@ -1,0 +1,16 @@
+# Environment / secrets (nikdy necommitovat!)
+.env
+.env.*
+.dev.vars
+
+# Dependencies & tooling
+node_modules/
+.wrangler/
+
+# Chrome Web Store pracovní ZIP (webový ZIP v public/downloads/ necháváme v gitu pro zero-build deploy)
+chrome-web-store/*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
+*.log

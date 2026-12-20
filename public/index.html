@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RozpIS — Bezplatný plánovač rozvrhu pro IS MUNI</title>
+    <meta name="description" content="Poskládej si rozvrh v IS MUNI bez stresu a zadarmo. Vše běží lokálně v prohlížeči. Dobrovolně můžeš podpořit tampony na fakultu nebo Charitu Ostrava.">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css?v=1">
+</head>
+<body class="site-body">
+    <nav class="site-nav">
+        <div class="site-container site-nav-inner">
+            <a href="/" class="site-brand">
+                <img src="/logo.png" alt="RozpIS">
+                <div>Rozp<span>IS</span></div>
+            </a>
+            <div class="site-nav-links">
+                <a href="/rozsireni/">Rozšíření</a>
+                <a href="/navod/">Návod</a>
+                <a href="#podpora">Podpořit</a>
+                <a href="/planovac/" class="nav-cta">Otevřít plánovač →</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="site-container">
+            <div class="hero-badge">🎓 Nezávislý studentský projekt · 100 % zdarma</div>
+            <h1>Poskládej si rozvrh v&nbsp;IS&nbsp;MUNI v&nbsp;klidu a&nbsp;zadarmo</h1>
+            <p class="lead">
+                RozpIS načte tvoje předměty přímo z IS MUNI, ukáže liché i sudé týdny přehledně vedle sebe, ohlídá společnou skupinu v&nbsp;Režimu prváka a&nbsp;všechno drží jen v&nbsp;tvém prohlížeči.
+            </p>
+            <div class="hero-actions">
+                <a href="/planovac/" class="btn-rz btn-green">→ Otevřít plánovač</a>
+                <a href="/rozsireni/" class="btn-rz btn-soft">🧩 Přidat rozšíření pro Chrome</a>
+            </div>
+            <div class="trust-pills">
+                <span>✓ Bez registrace</span>
+                <span>✓ Bez reklam a cookie lišt</span>
+                <span>✓ Žádné odesílání dat ani UČO</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="site-section alt-bg">
+        <div class="site-container">
+            <div class="section-head">
+                <h2>Jak to funguje (za 2 minuty hotovo)</h2>
+                <p>Žádné tabulky v Excelu ani přepisování časů na papír.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Přidej rozšíření</h3>
+                    <p>Nainstaluj si čisté, lokální <a href="/rozsireni/">rozšíření pro Chrome</a>. Nečte UČO, nic nikam neposílá a běží jen na stránce předmětu, když na něj klikneš.</p>
+                </article>
+                <article class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Načti předměty z IS</h3>
+                    <p>Otevři v IS MUNI stránku <em>Informace o předmětu</em>, klikni na ikonku RozpIS a jedním kliknutím pošli předmět do plánovače.</p>
+                </article>
+                <article class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Naklikej ideální rozvrh</h3>
+                    <p>Porovnej varianty A/B/C, zapni Režim prváka pro stejné číslo skupiny a na konci si zkopíruj hotové kódy pro zápis v IS.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="site-section" id="podpora">
+        <div class="site-container">
+            <div class="section-head">
+                <h2>RozpIS je zdarma — ale můžeš udělat dobrou věc 💛</h2>
+                <p>Pokud ti nástroj ušetřil čas, můžeš dobrovolně přispět na tampony na fakultu nebo přímo Charitě Ostrava. Jako malé poděkování odemknou obě možnosti speciální téma v plánovači.</p>
+            </div>
+
+            <div id="home-tampon-counter"></div>
+
+            <div class="theme-preview-showcase">
+                <div class="mini-theme-card is-pink">
+                    <div>
+                        <strong>🩷 Růžové tamponové téma</strong>
+                        <div style="font-size:13px;">Bonus za příspěvek 100+ Kč na tampony (ověřeno přes Fio API).</div>
+                    </div>
+                    <div class="mini-theme-swatches" aria-hidden="true">
+                        <i style="background:#fff3f7;border:1px solid #f4b8ce;"></i>
+                        <i style="background:#f472b6;"></i>
+                        <i style="background:#d81b60;"></i>
+                    </div>
+                </div>
+                <div class="mini-theme-card is-blue">
+                    <div>
+                        <strong>💙 Modré téma Charita Ostrava</strong>
+                        <div style="font-size:13px;">Bonus za dobrovolný dar přímo na účet Charity Ostrava.</div>
+                    </div>
+                    <div class="mini-theme-swatches" aria-hidden="true">
+                        <i style="background:#edf7fd;border:1px solid #93cef0;"></i>
+                        <i style="background:#009fe3;"></i>
+                        <i style="background:#0f4c81;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div id="home-support-cards"></div>
+        </div>
+    </section>
+
+    <section class="site-section alt-bg" id="nakupy">
+        <div class="site-container">
+            <div class="section-head">
+                <h2>Jak se nakupovalo 📸</h2>
+                <p>Pokaždé, když se na účtu nastřádá 1 000 Kč, dojdu nakoupit hygienické potřeby na fakultu a dám sem fotku s částkou.</p>
+            </div>
+            <div id="home-purchases-gallery"></div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="site-container">
+            <div>
+                <a href="/">isrozpis.cz</a>
+                · <a href="/planovac/">Plánovač</a>
+                · <a href="/rozsireni/">Rozšíření</a>
+                · <a href="/navod/">Návod</a>
+                · <a href="/soukromi/">Soukromí</a>
+                · <a href="mailto:honza.zubik@gmail.com">honza.zubik@gmail.com</a>
+            </div>
+            <div class="site-footer-disclaimer">
+                Upozornění: RozpIS je nezávislý studentský projekt a není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/config.js?v=1"></script>
+    <script src="/assets/js/qrcode.min.js?v=1"></script>
+    <script src="/assets/js/spayd.js?v=1"></script>
+    <script src="/assets/js/tampon-counter.js?v=1"></script>
+    <script src="/assets/js/support.js?v=1"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.RozpisTamponCounter.mount({
+                counterEl: document.getElementById('home-tampon-counter'),
+                galleryEl: document.getElementById('home-purchases-gallery')
+            });
+            window.RozpisSupport.mount(document.getElementById('home-support-cards'));
+        });
+    </script>
+</body>
+</html>
