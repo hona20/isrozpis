@@ -23,6 +23,13 @@ _Aktualizováno: 2026-12-21T00:22:25+01:00 (Gemini Neon)_
 
 ## Historie
 
+### [2026-12-21T00:36:08+01:00] Gemini Neon | Zkrácení popisu v manifest.json pro Chrome Web Store (<= 132 znaků)
+**Changed:** `extension/manifest.json`, `public/downloads/isrozpis-rozsireni.zip`, `chrome-web-store/isrozpis-chrome-web-store.zip`, `AGENT_LOG.md`.
+**Decisions:** `description` v `extension/manifest.json` zkrácen ze 142 na 129 znaků (přesně podle `chrome-web-store/LISTING.md`), aby vyhověl limitu 132 znaků v Chrome Web Store.
+**Verified:** `npm.cmd run build:ext` (`19 969 B`, 8 souborů, POSIX `/`); `npm.cmd test` 18/18 pass (205 ms). Chrome Web Store Developer Console je aktivní (vydavatel Jan Zubík, limit `0/2`, žádné existující položky), dialog „Přidat novou položku“ je otevřený; MCP `upload_file` nemá přístup k lokálnímu disku.
+**Next:** Po ručním nahrání ZIPu uživatelem nechat prohlížečového subagenta vyplnit a uložit koncept (Záznam v Obchodě + Ochrana soukromí), uživatel ručně nahraje obrázky a potvrdí odeslání ke kontrole; poté zapsat přidělenou `CWS_URL` do `public/assets/js/config.js`.
+**Status:** In Progress
+
 ### [2026-12-21T00:29:52+01:00] Gemini Neon | Oblíbenost seminářů s (i), barevným proužkem a ukládáním při Pro IS + CWS podklady
 **Changed:** `public/planovac/{index.html,styles.css,app.js,popularity-addon.js}`, `chrome-web-store/{LISTING.md,screenshot-1-home-1280x800.png,screenshot-2-planner-1280x800.png}`, `AGENT_LOG.md`.
 **Decisions:** Karta Oblíbenost seminářů zjednodušena na kulaté `(i)` v hlavičce + jediný checkbox `Zobrazit zájem o semináře` (v defaultu vypnuto). Ukládání `POST /api/popularity` se děje výhradně při kliknutí na `Pro IS` (`#export-is-btn`). Místo textových pilulek/procent se zobrazuje jen spodní barevný proužek (zelená/oranžová/červená/černá bez odhalení prahů). Do `chrome-web-store/` připraveny `1280×800` screenshoty přes Edge a aktualizován `LISTING.md` v 1. os. j. č.
