@@ -2,25 +2,31 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-20T23:55:44+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:00:15+01:00 (Gemini Neon)_
 
-**Kde to stojí:** Nový čistý projekt `isrozpis.cz` je kompletně připravený lokálně v `C:\Users\zubik\Desktop\isrozpis` — veřejný web (`/`, `/planovac/`, `/rozsireni/`, `/navod/`, `/soukromi/`), čisté Chrome rozšíření v2.0.0 bez jakéhokoli legacy kódu, Cloudflare Pages Functions pro Fio API (Tampon Counter s obnovou 1× za 30 min + ověření VS pro růžové téma) a dvě bonusová témata (`tampon`, `charita`) s 15s živým náhledem. Všech 14 automatických testů i lokální HTTP smoke test procházejí.
+**Kde to stojí:** Web **`isrozpis.cz`** je **živě nasazený** na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) s funkčním **Fio API Tampon Counterem** (účet `2803688362/2010`, obnova 1× za 30 min, KV `isrozpis-tampon-kv`). GitHub repo `hona20/isrozpis` je napojené na auto-deploy. Zóna `isrozpis.cz` v Cloudflare je připravena — zbývá u WEDOSu odpojit starý KEYSET a přepnout DNS servery.
 **Platná rozhodnutí:**
-- D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` (výzkumné `Web pro pruzkum` zůstává netknuté).
+- D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá rovnou `/planovac/#import=...`).
-- D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované (parser v `extension/parser.js`, žádné čtení UČO, žádný background/auto-reload). Distribuce: odkaz na CWS + záložní ZIP `/downloads/isrozpis-rozsireni.zip`.
-- D-004: Tampon Counter na samostatný Fio účet se obnovuje striktně 1× za 30 minut (`REFRESH_INTERVAL_MS`); on-demand ověření VS je chráněno min. 45s odstupem od Fio API.
+- D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Distribuce: CWS + záložní ZIP `/downloads/isrozpis-rozsireni.zip`.
+- D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; on-demand ověření VS má min. 45s odstup od Fio API.
 - D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava); modré téma se odemyká čestným potvrzením.
 **Otevřené / další kroky:**
-- Založit samostatný Fio účet na tampony, doplnit číslo účtu (`TAMPON_ACCOUNT`) a read-only secret `FIO_API_TOKEN`.
-- Vytvořit GitHub repo a Cloudflare Pages projekt + KV namespace (`TAMPON_KV` ID do `wrangler.jsonc`), připojit doménu `isrozpis.cz`.
+- U WEDOSu odpojit `KEYSET ID: WEDOS` a změnit DNS servery na `brett.ns.cloudflare.com` a `chan.ns.cloudflare.com`.
 - Nahrát `chrome-web-store/isrozpis-chrome-web-store.zip` do Chrome Web Store Developer Console a po schválení vyplnit `CWS_URL` v `public/assets/js/config.js`.
 **Pasti:**
-- ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext` (ne `Compress-Archive`).
-- Na Windows PowerShell 5.1 používat `npm.cmd` (execution policy blokuje `npm.ps1`).
-- Vizuální test reálného QR kódu a nákupní galerie zatím bez ostrého Fio účtu — lokálně lze QR pro tampony vyzkoušet s `?demo=1`.
+- ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
+- `FIO_API_TOKEN` je pouze ve Windows User env, ignorovaném `.dev.vars` a Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat.
+- Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:00:15+01:00] Gemini Neon | Nasazení na GitHub + Cloudflare Pages + KV + Fio API + DNS zóna
+**Changed:** `public/assets/js/config.js`, `wrangler.jsonc`, `AGENTS.md`, `AGENT_LOG.md`; lokální ignorovaný `.dev.vars` + Windows User env `FIO_API_TOKEN` (hodnota nikdy necommitována ani nevypisována).
+**Decisions:** Doplněn dedikovaný Fio účet `2803688362/2010` (`FIO_START_DATE=2026-12-01`) a Cloudflare KV `isrozpis-tampon-kv` (`71c545d7250d4ed38f12144d140d8e29`). Vytvořeno repo `hona20/isrozpis` (`repo_id: 1504909806`), Pages projekt `isrozpis` s GitHub auto-deployem, custom domény `isrozpis.cz` + `www.isrozpis.cz` a zóna `isrozpis.cz` (`d9baa23295452684ffd34815190a42ad`) s proxied CNAME záznamy na `isrozpis.pages.dev`.
+**Verified:** Fio API `200 OK` (účet `2803688362/2010`, zůstatek 0 Kč); `npm.cmd test` 14/14 pass; Cloudflare Pages deployment `60100bf6-6c27-4462-a6fc-76d2a4809ff4` status `success`; live HTTP 200 na `/`, `/planovac/`, `/rozsireni/`, `/navod/`, `/soukromi/`, `/downloads/isrozpis-rozsireni.zip` a `/api/tampon-stats` (`configured: true`, `mode: "fresh"`, `refreshIntervalMinutes: 30`, bez `unlockedVsHashes`).
+**Next:** Přepnutí DNS serverů u WEDOSu (odpojit `KEYSET ID: WEDOS` + nastavit `brett.ns.cloudflare.com`, `chan.ns.cloudflare.com`) a publikace do Chrome Web Store.
+**Status:** Done
 
 ### [2026-12-20T23:55:44+01:00] Gemini Neon | Výchozí stav projektu isrozpis.cz
 **Changed:** `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `package.json`, `wrangler.jsonc`, `extension/*`, `scripts/*`, `public/*` (včetně `planovac/`, `assets/`, `downloads/isrozpis-rozsireni.zip`), `functions/api/*`, `chrome-web-store/LISTING.md`, `chrome-web-store/promo-tile-440x280.png`, `tests/*`.

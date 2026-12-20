@@ -23,16 +23,14 @@ Projekt vznikl čistým oddělením od starého výzkumného repozitáře `Web p
 2. Přidej položku do `public/data/purchases.json` (formát viz `public/data/purchases.example.json`: `date`, `title`, `amountCzk`, `packs`, `photo`, `note`).
 3. Commitni a pushni — po redeployi se counter posune do další 1 000 Kč a fotka se zobrazí v galerii „Jak se nakupovalo“.
 
-## Nasazení na Cloudflare Pages (připraveno)
-1. V Cloudflare Dashboardu vytvoř **KV Namespace** (např. `isrozpis-tampon-kv`) a vlož jeho ID do `wrangler.jsonc`.
-2. Vytvoř **Cloudflare Pages** projekt napojený na GitHub repo (`pages_build_output_dir`: `public`, bez build kroku).
-3. Nastav bindings/env proměnné:
-   - KV binding: `TAMPON_KV`
-   - Env var: `TAMPON_ACCOUNT` (číslo nového Fio účtu na tampony, např. `123456789/2010`)
-   - Env var: `FIO_START_DATE` (datum založení účtu `YYYY-MM-DD`)
-   - **Secret:** `FIO_API_TOKEN` (read-only token „Sledování účtu“ z Fio banky — nikdy neukládat do gitu!)
-4. Připoj doménu `isrozpis.cz` (DNS zóna v Cloudflare → HTTPS automaticky).
-5. Volitelně doplň do `public/assets/js/config.js` položku `TAMPON_ACCOUNT_FALLBACK` a po schválení v Chrome Web Store položku `CWS_URL`.
+## Nasazení na Cloudflare Pages (živé)
+- **GitHub repo:** `https://github.com/hona20/isrozpis` (větev `main` → auto-deploy do Cloudflare Pages)
+- **Cloudflare Pages projekt:** `isrozpis` (`https://isrozpis.pages.dev/`, `destination_dir`: `public`)
+- **Custom domény:** `isrozpis.cz` a `www.isrozpis.cz` (zóna v Cloudflare ID `d9baa23295452684ffd34815190a42ad`, čeká na přepnutí NS u WEDOSu na `brett.ns.cloudflare.com` a `chan.ns.cloudflare.com`)
+- **KV Namespace:** `isrozpis-tampon-kv` (binding `TAMPON_KV`, ID `71c545d7250d4ed38f12144d140d8e29`)
+- **Fio účet (tampony):** `2803688362/2010` (`FIO_START_DATE=2026-12-01`)
+- **Tajný token `FIO_API_TOKEN`:** uložený výhradně jako Windows User env, lokálně v ignorovaném `.dev.vars` a jako Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat!
+- Po schválení v Chrome Web Store stačí vložit URL do `public/assets/js/config.js` → `CWS_URL`.
 
 ## Co nedělat
 - Nikdy nevracet do rozšíření background service worker, skryté dokumenty pro WebSocket, auto-reload ani čtení UČO.
