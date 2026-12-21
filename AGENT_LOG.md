@@ -2,9 +2,9 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:58:27+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:04:09+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** split-screen úvod se samostatnou kartou podpory, vyříznuté **roztomilé ikonky** a bezešvé pozadí pro Růžové téma i Charitu Ostrava (bez jiskřičky u `!!!`), texty v 1. osobě j. č. (Jan Zubík) a opt-in funkce **Oblíbenost seminářů** na **Cloudflare D1** (`isrozpis-popularity`).
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** úvod se samostatnou kartou podpory, obnovená kompletní **6-řádková mřížka rozvrhu** (60 buněk `.schedule-cell`, 8:00–19:40, viditelné `Reset` na `1280px`), střídmé pozadí Růžového a Ostrava tématu (1 jemný rohový akcent pod tabulkou, bez tapety), látková taštička `pink-pouch.png` v kartě podpory, texty v 1. osobě j. č. (Jan Zubík) a opt-in funkce **Oblíbenost seminářů** na **Cloudflare D1**.
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T00:58:27+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:04:09+01:00] Gemini Neon | Obnovení 6-řádkové mřížky rozvrhu, střídmý rohový akcent a taštička v kartě podpory
+**Changed:** `public/assets/icons/{pink-pouch,pink-daisy,ostrava-excl}.png`, smazány `public/planovac/patterns/{pink-icons-tile,ostrava-icons-tile}.png`, `public/planovac/{index.html,styles.css}`, `public/assets/js/support.js`, `public/index.html`, `AGENT_LOG.md`.
+**Decisions:** V `public/planovac/index.html` vráceno všech 60 buněk `.schedule-cell` (6 bloků `8:00–19:40` pro Lichý i Sudý týden), `#conflict-warning` (bez emoji) a `#import-file-input`. Zrušena opakovaná tapeta na pozadí `pink` a `ostrava` ve prospěch jednoho střídmého rohového akcentu (`pink-daisy.png` a čisté `ostrava-excl.png` přes `body::after` pod `.main-content, .app-footer` s `z-index: 1`). V kartě podpory i úvodní liště nahrazen tampon látkovou taštičkou `pink-pouch.png`. Přidán breakpoint `@media (max-width: 1360px)` skrývající `.header-quick-links`, aby na `1280px` nepřetékalo tlačítko `Reset`.
+**Verified:** `npm.cmd test` 18/18 pass (194 ms); vizuálně ověřeny `pink-pouch.png` i všechny 4 lokální `1280×800` náhledy (`preview-green-grid`, `preview-pink-icons`, `preview-ostrava-icons`, `preview-home-support`). `z-index: 1` na `.main-content, .app-footer` přidaný vzápětí zajišťuje, že `body::after` zůstává pod textem `PÁTEK`.
+**Next:** Po potvrzení uživatele pushnout `main` (`d3da323..HEAD`) na Cloudflare Pages.
+**Status:** Done
 
 ### [2026-12-21T00:58:27+01:00] Gemini Neon | Zapracování roztomilých ikonek do Růžového a Ostrava tématu + karet podpory
 **Changed:** `public/assets/icons/{pink-tampon,pink-heart,ostrava-ambulance,ostrava-excl}.png`, `public/planovac/patterns/{pink-icons-tile,ostrava-icons-tile}.png`, `public/planovac/{styles.css,app.js,index.html}`, `public/assets/js/support.js`, `public/assets/css/site.css`, `public/index.html`, `AGENT_LOG.md`.

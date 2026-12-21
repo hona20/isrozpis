@@ -2194,6 +2194,12 @@ body {
     margin-left: 6px;
 }
 
+@media (max-width: 1360px) {
+    .header-quick-links {
+        display: none;
+    }
+}
+
 .header-mini-link {
     display: inline-flex;
     align-items: center;
@@ -2409,12 +2415,33 @@ body {
 [data-theme="pink"] body {
     background-color: #fbf7f8;
     background-image:
-        url('patterns/pink-icons-tile.png'),
-        radial-gradient(55% 45% at 8% 4%, rgba(181, 107, 132, 0.07), transparent 70%),
-        radial-gradient(50% 45% at 92% 16%, rgba(223, 176, 192, 0.10), transparent 70%);
-    background-size: 460px 460px, 100% 100%, 100% 100%;
-    background-repeat: repeat, no-repeat, no-repeat;
+        radial-gradient(55% 45% at 8% 4%, rgba(181, 107, 132, 0.08), transparent 70%),
+        radial-gradient(50% 45% at 92% 94%, rgba(223, 176, 192, 0.14), transparent 70%);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
     background-attachment: fixed;
+}
+
+[data-theme="pink"] .main-content,
+[data-theme="pink"] .app-footer,
+[data-theme="ostrava"] .main-content,
+[data-theme="ostrava"] .app-footer {
+    position: relative;
+    z-index: 1;
+}
+
+[data-theme="pink"] body::after {
+    content: '';
+    position: fixed;
+    right: 26px;
+    bottom: 20px;
+    width: 92px;
+    height: 92px;
+    background: url('/assets/icons/pink-daisy.png') center / contain no-repeat;
+    opacity: 0.24;
+    transform: rotate(-8deg);
+    pointer-events: none;
+    z-index: 0;
 }
 
 [data-theme="pink"] .sidebar,
@@ -2568,12 +2595,25 @@ body {
 [data-theme="ostrava"] body {
     background-color: #f4f9fb;
     background-image:
-        url('patterns/ostrava-icons-tile.png'),
-        radial-gradient(55% 45% at 10% 4%, rgba(0, 158, 194, 0.07), transparent 70%),
-        radial-gradient(50% 45% at 90% 16%, rgba(0, 56, 94, 0.055), transparent 70%);
-    background-size: 460px 460px, 100% 100%, 100% 100%;
-    background-repeat: repeat, no-repeat, no-repeat;
+        radial-gradient(55% 45% at 10% 4%, rgba(0, 158, 194, 0.08), transparent 70%),
+        radial-gradient(50% 45% at 92% 94%, rgba(0, 56, 94, 0.07), transparent 70%);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
     background-attachment: fixed;
+}
+
+[data-theme="ostrava"] body::after {
+    content: '';
+    position: fixed;
+    right: 26px;
+    bottom: 20px;
+    width: 96px;
+    height: 96px;
+    background: url('/assets/icons/ostrava-excl.png') center / contain no-repeat;
+    opacity: 0.16;
+    transform: rotate(-4deg);
+    pointer-events: none;
+    z-index: 0;
 }
 
 [data-theme="ostrava"] .sidebar,

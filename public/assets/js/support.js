@@ -108,7 +108,7 @@
                         <span class="sc-perk ${pinkUnlocked ? 'is-unlocked' : ''}">${pinkUnlocked ? 'Růžové téma odemčeno' : `${minUnlock}+ Kč · Růžové téma`}</span>
                     </div>
                     <div class="sc-title-row">
-                        <img src="/assets/icons/pink-tampon.png" alt="" class="sc-title-icon" width="38" height="38">
+                        <img src="/assets/icons/pink-pouch.png" alt="" class="sc-title-icon" width="38" height="38">
                         <h3>Doplním hygienické potřeby</h3>
                     </div>
                     <p class="sc-desc">

@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=48">
-    <link rel="stylesheet" href="/assets/css/site.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=49">
+    <link rel="stylesheet" href="/assets/css/site.css?v=9">
 </head>
 
 <body>
@@ -176,27 +176,116 @@
         </aside>
 
         <section class="schedule-container">
-            <div class="week-wrapper">
+            <div id="conflict-warning" class="conflict-warning hidden">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span id="conflict-message">Detekován konflikt!</span>
+            </div>
+
+            <div class="schedule-week">
                 <h3 class="week-title">Lichý týden</h3>
-                <div class="schedule-grid" id="schedule-grid-odd">
-                    <div class="grid-header time-header">Čas</div>
+                <div class="schedule-grid" id="schedule-grid-odd" data-week="odd">
+                    <div class="grid-header time-header"></div>
                     <div class="grid-header day-header">Pondělí</div>
                     <div class="grid-header day-header">Úterý</div>
                     <div class="grid-header day-header">Středa</div>
                     <div class="grid-header day-header">Čtvrtek</div>
                     <div class="grid-header day-header">Pátek</div>
+
+                    <div class="time-label"><span class="time-start">8:00</span><span class="time-end">9:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="1" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="1" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="1" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="1" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="1" data-week="odd"></div>
+
+                    <div class="time-label"><span class="time-start">10:00</span><span class="time-end">11:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="2" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="2" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="2" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="2" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="2" data-week="odd"></div>
+
+                    <div class="time-label"><span class="time-start">12:00</span><span class="time-end">13:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="3" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="3" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="3" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="3" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="3" data-week="odd"></div>
+
+                    <div class="time-label"><span class="time-start">14:00</span><span class="time-end">15:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="4" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="4" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="4" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="4" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="4" data-week="odd"></div>
+
+                    <div class="time-label"><span class="time-start">16:00</span><span class="time-end">17:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="5" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="5" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="5" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="5" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="5" data-week="odd"></div>
+
+                    <div class="time-label"><span class="time-start">18:00</span><span class="time-end">19:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="6" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="6" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="St" data-block="6" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="6" data-week="odd"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="6" data-week="odd"></div>
                 </div>
             </div>
 
-            <div class="week-wrapper" style="margin-top: 2rem;">
+            <div class="schedule-week">
                 <h3 class="week-title">Sudý týden</h3>
-                <div class="schedule-grid" id="schedule-grid-even">
-                    <div class="grid-header time-header">Čas</div>
+                <div class="schedule-grid" id="schedule-grid-even" data-week="even">
+                    <div class="grid-header time-header"></div>
                     <div class="grid-header day-header">Pondělí</div>
                     <div class="grid-header day-header">Úterý</div>
                     <div class="grid-header day-header">Středa</div>
                     <div class="grid-header day-header">Čtvrtek</div>
                     <div class="grid-header day-header">Pátek</div>
+
+                    <div class="time-label"><span class="time-start">8:00</span><span class="time-end">9:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="1" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="1" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="1" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="1" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="1" data-week="even"></div>
+
+                    <div class="time-label"><span class="time-start">10:00</span><span class="time-end">11:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="2" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="2" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="2" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="2" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="2" data-week="even"></div>
+
+                    <div class="time-label"><span class="time-start">12:00</span><span class="time-end">13:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="3" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="3" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="3" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="3" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="3" data-week="even"></div>
+
+                    <div class="time-label"><span class="time-start">14:00</span><span class="time-end">15:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="4" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="4" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="4" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="4" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="4" data-week="even"></div>
+
+                    <div class="time-label"><span class="time-start">16:00</span><span class="time-end">17:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="5" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="5" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="5" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="5" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="5" data-week="even"></div>
+
+                    <div class="time-label"><span class="time-start">18:00</span><span class="time-end">19:40</span></div>
+                    <div class="schedule-cell" data-day="Po" data-block="6" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ut" data-block="6" data-week="even"></div>
+                    <div class="schedule-cell" data-day="St" data-block="6" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Ct" data-block="6" data-week="even"></div>
+                    <div class="schedule-cell" data-day="Pa" data-block="6" data-week="even"></div>
                 </div>
             </div>
         </section>
@@ -231,6 +320,7 @@
                     <a href="/rozsireni/" class="btn btn-secondary">Stáhnout rozšíření</a>
                     <a href="/navod/" class="btn btn-secondary">Jak importovat</a>
                 </div>
+                <input type="file" id="import-file-input" accept=".json" style="margin-bottom: 10px; width: 100%;">
                 <textarea id="import-data" placeholder='{"subjects": [...]}' rows="15"></textarea>
                 <div class="import-options">
                     <label class="checkbox-label">
@@ -348,7 +438,7 @@
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
     <script src="/assets/js/tampon-counter.js?v=3"></script>
-    <script src="/assets/js/support.js?v=5"></script>
+    <script src="/assets/js/support.js?v=6"></script>
     <script src="themes-addon.js?v=5"></script>
     <script src="popularity-addon.js?v=2"></script>
 </body>
