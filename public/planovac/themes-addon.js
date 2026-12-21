@@ -98,12 +98,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!hasKey) {
             lockTitle.textContent = 'Chybí klíč z rozšíření';
-            lockDesc.textContent = 'Předmět už máš přidaný. Pro automatické odemčení Růžového tématu načti předmět přes rozšíření RozpIS, nebo otevři QR kartu a ověř odemčení ručně.';
+            lockDesc.textContent = 'Předmět už máš přidaný. Pro ověření a odemčení Růžového tématu načti předmět přes rozšíření RozpIS (z přihlášeného IS MUNI), které lokálně vytvoří otisk tvého UČO.';
+
+            const extLink = document.createElement('a');
+            extLink.href = '/rozsireni/';
+            extLink.className = 'btn-rz btn-pink';
+            extLink.textContent = 'Přidat rozšíření';
+            lockActions.appendChild(extLink);
 
             const qrBtn = document.createElement('button');
             qrBtn.type = 'button';
-            qrBtn.className = 'btn-rz btn-pink';
-            qrBtn.textContent = 'Otevřít QR a ověřit';
+            qrBtn.className = 'btn-rz btn-soft';
+            qrBtn.textContent = 'Zobrazit QR na tampony';
             qrBtn.addEventListener('click', () => openSupportModal('tampon'));
             lockActions.appendChild(qrBtn);
             return;

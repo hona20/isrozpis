@@ -315,15 +315,10 @@
                     return;
                 }
 
-                let keyHash = null;
-                if (state.ucoVs.length >= 4) {
-                    keyHash = await hashUcoLocal(state.ucoVs);
-                } else {
-                    keyHash = getSavedKeyHash();
-                }
+                const keyHash = getSavedKeyHash();
 
                 if (!keyHash) {
-                    tamponStatus.textContent = 'Zadej výše své UČO nebo si nejdřív přidej předmět přes rozšíření.';
+                    tamponStatus.textContent = 'Nejprve si přidej předmět přes rozšíření RozpIS (z přihlášeného IS MUNI), aby se lokálně ověřilo tvoje UČO.';
                     tamponStatus.className = 'verify-status is-warn';
                     return;
                 }
@@ -333,7 +328,7 @@
                 tamponStatus.className = 'verify-status';
 
                 if (global.RozpisThemes && typeof global.RozpisThemes.verifyPinkThemeUnlock === 'function') {
-                    const result = await global.RozpisThemes.verifyPinkThemeUnlock({ keyHashOverride: keyHash, silent: false });
+                    const result = await global.RozpisThemes.verifyPinkThemeUnlock({ silent: false });
                     verifyBtn.disabled = false;
                     if (result.unlocked) {
                         tamponStatus.textContent = 'Platba ověřena. Růžové téma je aktivní.';

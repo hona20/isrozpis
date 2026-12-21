@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:54:40+01:00 (Gemini Execution)_
+_Aktualizováno: 2026-12-21T01:57:55+01:00 (Gemini Execution)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:54:40+01:00 (Gemini Execution)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:57:55+01:00] Gemini Execution | Uzavření obou bypassů pro odemčení Růžového tématu
+**Changed:** `public/planovac/{app.js,themes-addon.js,index.html}` (`app.js?v=51`, `themes-addon.js?v=6`, `support.js?v=9`), `public/assets/js/support.js`, `public/index.html`, `AGENT_LOG.md`.
+**Decisions:** Odstraněn URL bypass `?preview=pink` / `forcePreview` v `app.js` (`?preview=ostrava` ponecháno, jelikož je zdarma). V `verifyPinkThemeUnlock()` a `support.js` odstraněn `keyHashOverride` z ručního vstupu UČO v QR kartě — ruční UČO slouží výhradně pro vyplnění VS v QR kódu. Odemčení Růžového tématu nyní striktně vyžaduje `keyHash` lokálně vytvořený rozšířením z přihlášeného IS MUNI + alespoň 1 importovaný předmět + platbu 100+ Kč na Fio účtu (nebo SHA-256 otisk autora v Cloudflare Pages secretu `BONUS_UNLOCK_KEY_HASHES`).
+**Verified:** `npm.cmd test` 22/22 pass; `git grep` potvrdil nulový výskyt čitelného UČO autora v repozitáři.
+**Next:** Po deployi tohoto commitu hotovo.
+**Status:** Done
 
 ### [2026-12-21T01:54:40+01:00] Gemini Execution | Trvalé uložení FIO_EXCLUDE_TX_IDS a oprava zplošťování seznamu seminářů
 **Changed:** `wrangler.jsonc`, `public/planovac/styles.css`, `public/planovac/index.html` (`styles.css?v=53`), `AGENT_LOG.md`; mimo git: `BONUS_UNLOCK_KEY_HASHES` uloženo jako Cloudflare Pages `secret_text` (`production` i `preview`).

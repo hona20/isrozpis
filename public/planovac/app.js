@@ -277,10 +277,8 @@ function unlockTheme(theme = 'pink', options = {}) {
     }
 }
 
-async function verifyPinkThemeUnlock({ keyHashOverride = null, silent = false } = {}) {
-    const hash = keyHashOverride && /^[a-f0-9]{64}$/i.test(keyHashOverride)
-        ? keyHashOverride.toLowerCase()
-        : getKeyHash();
+async function verifyPinkThemeUnlock({ silent = false } = {}) {
+    const hash = getKeyHash();
 
     if (!hash) {
         return { unlocked: false, reason: 'missing_key', message: 'Nejprve si přidej první předmět přes rozšíření, abych mohl ověřit tvoje UČO.' };
@@ -294,7 +292,6 @@ async function verifyPinkThemeUnlock({ keyHashOverride = null, silent = false } 
         });
         const data = await res.json();
         if (data && data.unlocked) {
-            saveKeyHash(hash);
             if (hasImportedSubject()) {
                 unlockTheme('pink', { activate: !silent, notify: !silent });
                 if (silent && typeof showToast === 'function') {
@@ -343,15 +340,15 @@ function updateHeaderLogo(theme) {
 }
 
 function applyTheme(theme, options = {}) {
-    const { persist = true, notify = false, forcePreview = false } = options;
+    const { persist = true, notify = false } = options;
     let normalized = theme === 'tampon' ? 'pink' : theme;
     const safeTheme = VALID_THEMES.includes(normalized) ? normalized : 'light';
-    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme) && !forcePreview) {
+    if (BONUS_THEMES.includes(safeTheme) && !isThemeUnlocked(safeTheme)) {
         return applyTheme('light', { persist, notify: false });
     }
     document.documentElement.setAttribute('data-theme', safeTheme);
     updateHeaderLogo(safeTheme);
-    if (persist && !forcePreview) {
+    if (persist) {
         try {
             localStorage.setItem(THEME_STORAGE_KEY, safeTheme);
         } catch {}
@@ -367,12 +364,12 @@ function applyTheme(theme, options = {}) {
 }
 
 function initTheme() {
-    // Volitelný neperzistentní náhled ?preview=pink pro rychlou vizuální kontrolu
+    // Volitelný neperzistentní náhled jen pro bezplatné téma Charita Ostrava
     try {
         const url = new URL(window.location.href);
         const previewParam = url.searchParams.get('preview');
-        if (previewParam === 'pink' || previewParam === 'ostrava') {
-            applyTheme(previewParam, { persist: false, notify: false, forcePreview: true });
+        if (previewParam === 'ostrava') {
+            applyTheme(previewParam, { persist: false, notify: false });
             url.searchParams.delete('preview');
             window.history.replaceState(null, '', url.pathname + url.search + url.hash);
             return;
