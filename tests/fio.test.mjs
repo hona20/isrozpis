@@ -146,3 +146,74 @@ test('getTamponSnapshot returns clean unconfigured state without token', async (
     assert.equal(snap.mode, 'unconfigured');
     assert.equal(snap.refreshIntervalMinutes, 30);
 });
+
+test('parseFioTransactions skips excluded transaction IDs (column22.value)', () => {
+    const fio = {
+        accountStatement: {
+            transactionList: {
+                transaction: [
+                    { column22: { value: 999001 }, column1: { value: 100 }, column5: { value: '77009988' }, column14: { value: 'CZK' } },
+                    { column22: { value: 999002 }, column1: { value: -100 }, column5: { value: '' }, column14: { value: 'CZK' } },
+                    { column22: { value: 999003 }, column1: { value: 250 }, column5: { value: '77001122' }, column14: { value: 'CZK' } }
+                ]
+            }
+        }
+    };
+    const parsed = parseFioTransactions(fio, { minUnlockCzk: 100, excludeTxIds: ['999001'] });
+    assert.equal(parsed.totalRaisedCzk, 250);
+    assert.equal(parsed.donorsCount, 1);
+    assert.deepEqual(parsed.qualifyingVsList, ['77001122']);
+});
+
+test('FIO_EXCLUDE_TX_IDS excludes test payment while BONUS_UNLOCK_KEY_HASHES keeps hash unlocked', async () => {
+    const kv = createMemoryKv();
+    const bonusHash = await hashVs('77009988');
+    const otherHash = '0'.repeat(64);
+    const fio = {
+        accountStatement: {
+            transactionList: {
+                transaction: [
+                    { column22: { value: 999001 }, column1: { value: 100 }, column5: { value: '77009988' }, column14: { value: 'CZK' } },
+                    { column22: { value: 999002 }, column1: { value: -100 }, column5: { value: '' }, column14: { value: 'CZK' } }
+                ]
+            }
+        }
+    };
+    const mockFetch = async () => new Response(JSON.stringify(fio), { status: 200 });
+    const env = {
+        FIO_API_TOKEN: 'dummy-token',
+        TAMPON_KV: kv,
+        FIO_EXCLUDE_TX_IDS: '999001',
+        BONUS_UNLOCK_KEY_HASHES: ` ${bonusHash.toUpperCase()} , invalid-hash `
+    };
+
+    const snap = await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: Date.now(), fetchImpl: mockFetch });
+    assert.equal(snap.totalRaisedCzk, 0);
+    assert.equal(snap.donorsCount, 0);
+    assert.ok(snap.unlockedVsHashes.includes(bonusHash));
+    assert.equal(snap.unlockedVsHashes.length, 1);
+
+    // Cache in KV keeps only Fio-derived hashes (not bonusHash), while verify-donation still unlocks it
+    const cachedRaw = await kv.get('fio_cache_v2', 'json');
+    assert.deepEqual(cachedRaw.unlockedVsHashes, []);
+
+    const okRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            body: JSON.stringify({ keyHash: bonusHash })
+        })
+    });
+    assert.equal(okRes.status, 200);
+    assert.equal((await okRes.json()).unlocked, true);
+
+    const noRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            body: JSON.stringify({ keyHash: otherHash })
+        })
+    });
+    assert.equal(noRes.status, 200);
+    assert.equal((await noRes.json()).unlocked, false);
+});

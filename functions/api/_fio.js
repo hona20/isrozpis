@@ -7,6 +7,52 @@
 export const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 export const FIO_MIN_GAP_MS = 45 * 1000;
 export const CACHE_KEY = 'fio_cache_v2';
+const HEX64_RX = /^[a-f0-9]{64}$/i;
+
+export function parseExcludedTxIds(raw) {
+    const items = raw instanceof Set
+        ? Array.from(raw)
+        : Array.isArray(raw)
+            ? raw
+            : String(raw ?? '').split(',');
+    const set = new Set();
+    for (const item of items) {
+        const id = String(item ?? '').trim();
+        if (id) set.add(id);
+    }
+    return set;
+}
+
+export function parseBonusKeyHashes(raw) {
+    const items = raw instanceof Set
+        ? Array.from(raw)
+        : Array.isArray(raw)
+            ? raw
+            : String(raw ?? '').split(',');
+    const seen = new Set();
+    for (const item of items) {
+        const h = String(item ?? '').trim().toLowerCase();
+        if (HEX64_RX.test(h)) seen.add(h);
+    }
+    return Array.from(seen);
+}
+
+function mergeUnlockedHashes(baseHashes, bonusHashes) {
+    const seen = new Set();
+    if (Array.isArray(baseHashes)) {
+        for (const h of baseHashes) {
+            const norm = String(h ?? '').trim().toLowerCase();
+            if (norm) seen.add(norm);
+        }
+    }
+    if (Array.isArray(bonusHashes)) {
+        for (const h of bonusHashes) {
+            const norm = String(h ?? '').trim().toLowerCase();
+            if (norm) seen.add(norm);
+        }
+    }
+    return Array.from(seen);
+}
 
 export function normalizeVs(raw) {
     const digits = String(raw ?? '').replace(/\D/g, '').replace(/^0+/, '');
@@ -25,17 +71,21 @@ export async function hashVs(vs) {
 
 export const hashKey = hashVs;
 
-export function parseFioTransactions(json, { minUnlockCzk = 100 } = {}) {
+export function parseFioTransactions(json, { minUnlockCzk = 100, excludeTxIds = [] } = {}) {
     const rows = json?.accountStatement?.transactionList?.transaction;
     if (!Array.isArray(rows)) {
         return { totalRaisedCzk: 0, donorsCount: 0, qualifyingVsList: [] };
     }
 
+    const excluded = excludeTxIds instanceof Set ? excludeTxIds : parseExcludedTxIds(excludeTxIds);
     let total = 0;
     let donorsCount = 0;
     const vsTotals = new Map();
 
     for (const tx of rows) {
+        const txId = tx?.column22?.value != null ? String(tx.column22.value).trim() : '';
+        if (txId && excluded.has(txId)) continue;
+
         const amount = Number(tx?.column1?.value);
         const currency = tx?.column14?.value || 'CZK';
         if (!Number.isFinite(amount) || amount <= 0 || currency !== 'CZK') continue;
@@ -79,6 +129,8 @@ export async function getTamponSnapshot(
     const accountNumber = env?.TAMPON_ACCOUNT || '';
     const startDate = env?.FIO_START_DATE || '2026-09-01';
     const minUnlockCzk = Number(env?.THEME_UNLOCK_MIN_CZK) || 100;
+    const excludeTxIds = parseExcludedTxIds(env?.FIO_EXCLUDE_TX_IDS);
+    const bonusHashes = parseBonusKeyHashes(env?.BONUS_UNLOCK_KEY_HASHES);
     const kv = env?.TAMPON_KV || null;
 
     if (!token) {
@@ -88,7 +140,7 @@ export async function getTamponSnapshot(
             accountNumber,
             totalRaisedCzk: 0,
             donorsCount: 0,
-            unlockedVsHashes: [],
+            unlockedVsHashes: mergeUnlockedHashes([], bonusHashes),
             syncedAt: null,
             nextRefreshAt: null,
             lastAttemptAt: 0,
@@ -125,7 +177,7 @@ export async function getTamponSnapshot(
             accountNumber,
             totalRaisedCzk: Number(cache?.totalRaisedCzk) || 0,
             donorsCount: Number(cache?.donorsCount) || 0,
-            unlockedVsHashes: Array.isArray(cache?.unlockedVsHashes) ? cache.unlockedVsHashes : [],
+            unlockedVsHashes: mergeUnlockedHashes(cache?.unlockedVsHashes, bonusHashes),
             syncedAt: cache?.syncedAt || null,
             nextRefreshAt: lastSyncedMs ? new Date(lastSyncedMs + REFRESH_INTERVAL_MS).toISOString() : null,
             lastAttemptAt: lastAttemptMs,
@@ -161,13 +213,14 @@ export async function getTamponSnapshot(
             }
             return {
                 ...fallback,
+                unlockedVsHashes: mergeUnlockedHashes(fallback.unlockedVsHashes, bonusHashes),
                 mode: res.status === 409 ? 'rate_limited_cached' : 'error_cached',
                 retryAfterSeconds: res.status === 409 ? 45 : 0
             };
         }
 
         const json = await res.json();
-        const parsed = parseFioTransactions(json, { minUnlockCzk });
+        const parsed = parseFioTransactions(json, { minUnlockCzk, excludeTxIds });
         const hashes = [];
         for (const vs of parsed.qualifyingVsList) {
             const h = await hashVs(vs);
@@ -192,6 +245,7 @@ export async function getTamponSnapshot(
 
         return {
             ...updated,
+            unlockedVsHashes: mergeUnlockedHashes(updated.unlockedVsHashes, bonusHashes),
             mode: 'fresh',
             retryAfterSeconds: 0
         };
@@ -213,6 +267,7 @@ export async function getTamponSnapshot(
         }
         return {
             ...fallback,
+            unlockedVsHashes: mergeUnlockedHashes(fallback.unlockedVsHashes, bonusHashes),
             mode: 'error_cached',
             retryAfterSeconds: 0
         };

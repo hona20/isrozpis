@@ -2,26 +2,33 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:41:39+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:47:59+01:00 (Gemini Execution)_
 
-**Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se právě nasazuje s kompletním novým designem: světlý glassmorphism úvod se samostatnou kartou podpory, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i růžová a modrá loga/nápis/podpis (`By Honza Zubík`), taštička `pink-pouch.png`, vysvětlení hashování, opt-in Oblíbenost seminářů na D1 a kontaktní e-mail **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail).
+**Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
 - D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Z UČO lokálně v `content.js` počítá jen jednosměrný SHA-256 klíč (`isrozpis-pink-key:`); surové UČO nikdy neopouští `content.js`.
-- D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`).
+- D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`). Volitelné Pages env `FIO_EXCLUDE_TX_IDS` (ID pohybu `column22.value`) vyřadí testovací transakce z počítadla a `BONUS_UNLOCK_KEY_HASHES` udrží vybrané 64-hex SHA-256 otisky odemčené bez ukládání čitelného UČO do gitu.
 - D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) s VS `11163` (Hospic sv. Lukáše) v QR kódu jako čistý přímý dar bez odemykání tématu ani evidence.
 - D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
 - D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
-- E-mail `jan.zubik@isrozpis.cz`: příjem aktivní (`isrozpis-email-forward`), DNS záznamy v Cloudflare hotové (MX 3, sloučený SPF, DMARC, DKIM `brevo1`/`brevo2`, `brevo-code`); po doznění DNS cache zopakovat `authenticate` domény `isrozpis.cz` v Brevu (`id: 6b286e771b45a6c6890adda9`) a aktivovat odesílatele `id: 6`.
 - Chrome Web Store: v2.0.1 (`hljliphpknimjimdmikoepccppehohee`) **odesláno ke kontrole** (předchozí `v2.0.0` zrušena, popis upraven na *Katalog předmětu*). Po schválení doplnit `CWS_URL = "https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee"` do `public/assets/js/config.js` a volitelně nahrát `v2.0.2` ZIP (zpevněný parser + přesnější čtení UČO z horní lišty).
+- Po natočení videa nastavit `VIDEO_URL` v `public/assets/js/config.js`; po první vybrané tisícovce přidat fotku nákupu do `public/nakupy/` a záznam do `public/data/purchases.json`.
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
 - `FIO_API_TOKEN` je pouze ve Windows User env, ignorovaném `.dev.vars` a Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat.
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:47:59+01:00] Gemini Execution | Vyřazení testovací 100 Kč platby z Tampon Counteru a zachování bonus SHA-256 klíče
+**Changed:** `functions/api/_fio.js`, `tests/fio.test.mjs`, `AGENT_LOG.md`; mimo git: Cloudflare Pages env `FIO_EXCLUDE_TX_IDS`, `BONUS_UNLOCK_KEY_HASHES` (production i preview) a promazání `fio_cache_v2`.
+**Decisions:** D-004 rozšířeno — přidána podpora `FIO_EXCLUDE_TX_IDS` (filtr podle Fio `column22.value`, takže se vyřadí jen konkrétní testovací platba a budoucí reálné dary se dál sčítají) a `BONUS_UNLOCK_KEY_HASHES` (slučuje se do `unlockedVsHashes` bez ukládání do KV cache a bez čitelného UČO v repozitáři).
+**Verified:** `npm.cmd test` 21/21 pass; Cloudflare Pages `PATCH` zachoval oba `secret_text` (`FIO_API_TOKEN`, `POPULARITY_SALT`).
+**Next:** Ověřit živé `/api/tampon-stats` (`0 Kč / 0`) a `/api/verify-donation` po deployi.
+**Status:** Done
 
 ### [2026-12-21T01:41:39+01:00] Gemini Neon | VS 11163 (Hospic sv. Lukáše) v QR kódu Charity Ostrava
 **Changed:** `public/assets/js/{config.js,support.js}` (`config.js?v=4`, `support.js?v=8`), `public/{index.html,planovac/index.html}`, `AGENT_LOG.md`.
