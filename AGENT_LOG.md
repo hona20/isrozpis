@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:34:52+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:41:39+01:00 (Gemini Neon)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se právě nasazuje s kompletním novým designem: světlý glassmorphism úvod se samostatnou kartou podpory, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i růžová a modrá loga/nápis/podpis (`By Honza Zubík`), taštička `pink-pouch.png`, vysvětlení hashování, opt-in Oblíbenost seminářů na D1 a kontaktní e-mail **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail).
 **Platná rozhodnutí:**
@@ -10,7 +10,7 @@ _Aktualizováno: 2026-12-21T01:34:52+01:00 (Gemini Neon)_
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
 - D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Z UČO lokálně v `content.js` počítá jen jednosměrný SHA-256 klíč (`isrozpis-pink-key:`); surové UČO nikdy neopouští `content.js`.
 - D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`).
-- D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) jako čistý přímý dar bez odemykání tématu ani evidence.
+- D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) s VS `11163` (Hospic sv. Lukáše) v QR kódu jako čistý přímý dar bez odemykání tématu ani evidence.
 - D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
 - D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:34:52+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:41:39+01:00] Gemini Neon | VS 11163 (Hospic sv. Lukáše) v QR kódu Charity Ostrava
+**Changed:** `public/assets/js/{config.js,support.js}` (`config.js?v=4`, `support.js?v=8`), `public/{index.html,planovac/index.html}`, `AGENT_LOG.md`.
+**Decisions:** D-005 aktualizováno — podle oficiálních údajů `ostrava.charita.cz` doplněn variabilní symbol `11163` (středisko Hospic sv. Lukáše) výhradně do generování SPAYD QR kódu; viditelné texty na kartě zůstaly beze změny.
+**Verified:** Node SPAYD check (`X-VS:11163` + IBAN pro `19-6352520277/0100`) a `npm.cmd test` 19/19 pass; pushnuto na `origin/main`.
+**Next:** Po schválení `v2.0.1` v Chrome Web Store doplnit `CWS_URL` do `public/assets/js/config.js`.
+**Status:** Done
 
 ### [2026-12-21T01:34:52+01:00] Gemini Neon | Doplnění vysvětlení účelu a hashování v (i) boxu Oblíbenosti seminářů
 **Changed:** `public/planovac/index.html`, `AGENT_LOG.md`.

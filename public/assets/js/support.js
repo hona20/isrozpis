@@ -80,6 +80,7 @@
         const charita = c.CHARITA_OSTRAVA || {
             name: 'Charita Ostrava',
             accountNumber: '19-6352520277/0100',
+            variableSymbol: '11163',
             bank: 'Komerční banka Ostrava',
             url: 'https://ostrava.charita.cz',
             defaultMessage: 'Dar - isrozpis.cz'
@@ -240,6 +241,7 @@
                 const { dataUrl } = await global.RozpisSpayd.renderSpaydQrToDataUrl({
                     accountNumber: charita.accountNumber,
                     amount: state.charitaAmount,
+                    variableSymbol: charita.variableSymbol || undefined,
                     message: charita.defaultMessage
                 });
                 charitaQrBox.innerHTML = `<img src="${dataUrl}" alt="QR platba Charita Ostrava" class="qr-img">`;
