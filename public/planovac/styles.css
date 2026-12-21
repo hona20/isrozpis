@@ -1,9 +1,6 @@
 /* ===================================
-   MUNI SEMESTR PLANNER — Official MUNI Color Palette
-   #089327 green · #0000DC blue · #000000 black · #ffffff white
+   RozpIS — Plánovač rozvrhu pro IS MUNI
    =================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
 
 /* --- CSS Variables --- */
 :root {
@@ -31,6 +28,8 @@
     --bg-page: #f2f2f2;
     --bg-white: #ffffff;
     --bg-stripe: #f9f9f9;
+    --bg-panel: #f8f9fa;
+    --bg-input: #ffffff;
 
     --bg-primary: var(--bg-white);
     --bg-secondary: var(--bg-page);
@@ -38,19 +37,26 @@
 
     --text-body: #333333;
     --text-dark: #111111;
+    --text-secondary: #555555;
     --text-muted: #666666;
     --text-primary: var(--text-dark);
     --text-link: var(--muni-blue);
 
     --border: #cccccc;
     --border-dark: #999999;
+    --border-focus: var(--primary);
     --border-color: var(--border);
+    --muni-blue-border: #a7d8b3;
 
     /* Status */
     --success: var(--muni-green);
     --success-bg: var(--muni-green-light);
     --success-border: #a5d6a7;
     --warning: #cc6600;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
 
     /* Subject color palette */
     --subject-1: #089327;
@@ -906,7 +912,7 @@ a:hover {
 
 .time-header::before {
     /* SVG Calendar Icon */
-    content: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%230000DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
+    content: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23089327" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
     display: inline-block;
     vertical-align: middle;
 }
@@ -1082,6 +1088,10 @@ a:hover {
     background: white;
 }
 
+[data-theme="dark"] .schedule-grid.highlight-active .cell-option.is-highlighted {
+    background: #263144;
+}
+
 /* ==========================================
    SCHEDULE ITEMS (placed blocks)
    ========================================== */
@@ -1240,18 +1250,39 @@ a:hover {
     --border-dark: #3d4d63;
     --border-color: var(--border);
 
-    /* Override blue with IS green in dark mode for better readability */
-    --muni-blue: var(--muni-green-mid);
-    --muni-blue-dark: var(--muni-green);
-    --accent: var(--muni-green-mid);
-    --accent-dark: var(--muni-green);
+    /* Override blue with accessible green in dark mode */
+    --muni-blue: #078a24;
+    --muni-blue-dark: #066b1c;
+    --accent: #34d399;
+    --accent-dark: #10b981;
 
     --muni-blue-light: #122a1b;
-    /* Greenish dark tint */
     --muni-blue-border: #1d4a2b;
 
     --success-bg: #122a1b;
     --success-border: #1d4a2b;
+    --danger: #f87171;
+    --danger-bg: rgba(220, 38, 38, 0.16);
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.14);
+
+    /* Světlejší paleta předmětů pro tmavý režim */
+    --subject-1: #4ade80;
+    --subject-2: #60a5fa;
+    --subject-3: #fb923c;
+    --subject-4: #c084fc;
+    --subject-5: #38bdf8;
+    --subject-6: #f472b6;
+    --subject-7: #a3e635;
+    --subject-8: #fb7185;
+    --subject-9: #7dd3fc;
+    --subject-10: #86efac;
+    --subject-11: #93c5fd;
+    --subject-12: #fda4af;
+}
+
+[data-theme="dark"] .time-header::before {
+    content: url('data:image/svg+xml;utf8,<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%238ae8a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
 }
 
 [data-theme="dark"] .schedule-grid {
@@ -1828,78 +1859,199 @@ a:hover {
     .sidebar,
     .conflict-warning,
     .schedule-item .item-remove,
-    .license-gate {
+    .app-footer,
+    .toast-container,
+    .modal,
+    .cell-options {
         display: none !important;
     }
 
-    .main-content {
-        margin-top: 0;
-    }
-
-    .schedule-container {
-        padding: 0;
-    }
-
-    .schedule-grid {
-        min-width: unset;
-        width: 100%;
-    }
-
-    body {
-        background: white;
-        color: black;
+    html,
+    html[data-theme="dark"],
+    html[data-theme="pink"],
+    html[data-theme="ostrava"],
+    body,
+    html[data-theme="dark"] body,
+    html[data-theme="pink"] body,
+    html[data-theme="ostrava"] body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-    .schedule-cell {
-        background: white;
-        border: 1px solid #ddd;
+    html[data-theme="pink"] body::after,
+    html[data-theme="ostrava"] body::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .main-content {
+        display: block !important;
+        margin-top: 0;
+        min-height: 0;
+    }
+
+    .schedule-container {
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .schedule-week {
+        page-break-after: always;
+    }
+
+    .schedule-week:last-child {
+        page-break-after: auto;
+    }
+
+    .schedule-grid,
+    html[data-theme="dark"] .schedule-grid,
+    html[data-theme="pink"] .schedule-grid,
+    html[data-theme="ostrava"] .schedule-grid {
+        min-width: unset;
+        width: 100%;
+        background: #cccccc !important;
+        backdrop-filter: none !important;
+    }
+
+    .schedule-cell,
+    html[data-theme="dark"] .schedule-cell,
+    html[data-theme="pink"] .schedule-cell,
+    html[data-theme="ostrava"] .schedule-cell {
+        background: #ffffff !important;
+        border: 1px solid #dddddd !important;
     }
 
     .grid-header,
-    .time-label {
-        background: #f0f0f0;
-        color: black;
+    .time-label,
+    .week-title,
+    html[data-theme="dark"] .grid-header,
+    html[data-theme="dark"] .time-label,
+    html[data-theme="dark"] .time-header,
+    html[data-theme="dark"] .week-title,
+    html[data-theme="pink"] .grid-header,
+    html[data-theme="pink"] .time-label,
+    html[data-theme="pink"] .time-header,
+    html[data-theme="pink"] .week-title,
+    html[data-theme="ostrava"] .grid-header,
+    html[data-theme="ostrava"] .time-label,
+    html[data-theme="ostrava"] .time-header,
+    html[data-theme="ostrava"] .week-title {
+        background: #f0f0f0 !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+    }
+
+    .week-title::after {
+        display: none !important;
     }
 }
 
 /* ==========================================
    RESPONSIVE
    ========================================== */
-@media (max-width: 1024px) {
-    .sidebar {
-        width: 260px;
-        min-width: 260px;
+@media (max-width: 1180px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 8px 12px;
     }
 
-    .btn {
-        padding: 4px 9px;
+    .header-center {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-support-btn {
         font-size: 0.78rem;
+        padding: 5px 10px;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-y: visible;
+    }
+
+    .seminars-section {
+        max-height: 360px;
+    }
+
+    .schedule-container {
+        width: 100%;
+        padding: var(--s-sm);
+        overflow-x: auto;
+    }
+
+    .schedule-grid {
+        min-width: 680px;
     }
 }
 
 @media (max-width: 768px) {
-    :root {
-        --topbar-h: 50px;
-    }
-
-    [data-theme="dark"] {
-        --topbar-h: 50px;
-    }
-
     .header {
-        padding: 4px 8px;
-        gap: 6px;
-        min-height: 50px;
+        padding: 8px 10px;
+        gap: 6px 8px;
+        min-height: 52px;
+        white-space: normal;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+    .header-left {
+        min-width: 0;
     }
 
     .header-logo-img {
-        height: 40px !important;
-        width: 40px !important;
+        height: 36px !important;
+        width: 36px !important;
     }
 
-    .header-name-block {
+    .header-center {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .header-support-btn {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.25;
+        font-size: 0.76rem;
+        padding: 5px 10px;
+    }
+
+    .header-right {
+        order: 2;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .variant-selector {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .variant-selector label {
         display: none !important;
     }
 
@@ -1907,42 +2059,23 @@ a:hover {
         display: none !important;
     }
 
-    .theme-toggle-label {
-        display: none !important;
-    }
-
-    .variant-selector label {
-        display: none !important;
-    }
-
+    .main-content,
     .sidebar {
-        position: fixed;
-        left: -100%;
-        top: calc(var(--topbar-h) + var(--breadbar-h));
-        height: calc(100vh - var(--topbar-h) - var(--breadbar-h));
-        z-index: 50;
-        transition: left var(--t-normal);
-    }
-
-    .sidebar.open {
-        left: 0;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
     }
 
     .schedule-container {
-        padding: var(--s-sm);
-    }
-}
-
-/* ==========================================
-   PRINT
-   ========================================== */
-@media print {
-    .schedule-week {
-        page-break-after: always;
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
-    .schedule-week:last-child {
-        page-break-after: auto;
+    .btn {
+        padding: 4px 8px;
+        font-size: 0.78rem;
     }
 }
 
@@ -3373,4 +3506,52 @@ body {
     font-size: 0.74rem;
     line-height: 1.45;
     color: var(--text-muted);
+}
+
+/* Finální mobilní pojistka po definici .header-support-btn */
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .header,
+    .main-content,
+    .sidebar,
+    .schedule-container,
+    .schedule-week {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .header-center {
+        flex-wrap: wrap !important;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .header-support-btn {
+        white-space: normal !important;
+        text-align: left;
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: 100%;
+        justify-content: flex-start;
+    }
+
+    .header-center #export-is-btn {
+        flex-shrink: 0;
+    }
+
+    .schedule-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-footer {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
 }

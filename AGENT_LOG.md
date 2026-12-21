@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T02:01:33+01:00 (Gemini Execution)_
+_Aktualizováno: 2026-12-21T02:16:05+01:00 (Gemini Execution)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -19,9 +19,17 @@ _Aktualizováno: 2026-12-21T02:01:33+01:00 (Gemini Execution)_
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
 - `FIO_API_TOKEN` je pouze ve Windows User env, ignorovaném `.dev.vars` a Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat.
+- Fio API `/periods/` má pod PSD2 limit **90 dní zpět** (`FIO_START_DATE = "2026-12-01"`) — do března 2027 přejít na průběžný součet + `/last/` nebo klouzavé ≤89denní okno.
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T02:16:05+01:00] Gemini Execution | Finální předprodukční audit a hardening celého webu, API i rozšíření
+**Changed:** `functions/api/{_fio.js,verify-donation.js,_popularity.js,popularity.js}`, `public/_headers`, `public/{404.html,robots.txt,sitemap.xml}`, `public/{index.html,navod/index.html,rozsireni/index.html,soukromi/index.html}`, `public/assets/css/site.css`, `public/assets/js/{config.js,spayd.js,support.js,tampon-counter.js}`, `public/planovac/{app.js,index.html,styles.css,popularity-addon.js,themes-addon.js}`, `extension/{content.js,parser.js,popup.js}`, `public/downloads/isrozpis-rozsireni.zip`, `tests/{fio.test.mjs,parser.test.mjs,popularity.test.mjs}`, smazáno 8 nepoužitých souborů v `public/`, `AGENT_LOG.md`; mimo git: D1 tabulka `verify_rate_limit`.
+**Decisions:** Kompletní audit 3 subagentů + oprava P0/P1/P2: (1) Backend: `Europe/Prague` datum a `safeKvPut` + 10s timeout ve `_fio.js`, kontrola cache/bonus hashe před voláním Fio, `Origin` (403) + `application/json` (415) + D1 IP rate-limit (429, 15/hod) na `/api/verify-donation`, `UPPER()` normalizace skupin a campus-friendly limity pro ověřený `keyHash` v `_popularity.js`, `HSTS` a `Permissions-Policy` v `_headers`. (2) Plánovač: DOM XSS escapování (`escapeHtml`/`escapeAttr`/`sanitizeColor`/`textContent`), odstraněn `?d=` auto-overwrite a easter eggy/dead kód/emoji, opraveno `addVariant()` (hledá první volné písmeno), filtr předmětů a vyučujících v `#seminar-list`, přebarvení i přepínání témat v reálném čase, guard víkendů `So`/`Ne`, `updateStats()`, `Escape` zavírání modalů, tykání a překlep `seminářů`, doplněny chybějící `:root` proměnné (`--danger`, `--info`, `--border-focus`, …), dark-mode kontrast, print styly a funkční mobilní layout bez ořezu. (3) SEO/assets: `404.html`, `robots.txt`, `sitemap.xml`, `canonical`/OG/Twitter meta na všech 5 stránkách, sjednocené `?v=`, verze `v2.0.2`, smazán `check_muni.png` (411 KB → inline SVG) a další nepoužité duplicity. (4) Rozšíření: `content.js` čte UČO jen z hlavičky přihlášeného uživatele, `parser.js` kontroluje `lich`/`sud` jen před časem a nedělí `12/03`, `popup.js` bez `localhost` a s přesnou kontrolou hostname.
+**Verified:** `npm.cmd run build:ext` + `npm.cmd test` **32/32 pass**; vizuálně ověřeny screenshoty `preview-final-dark-1280x800.png` a `preview-final-mobile-600x844.png`.
+**Next:** Po deployi ověřit živé routy (`404`, `robots.txt`, `sitemap.xml`, `HSTS`, `Permissions-Policy`, `/api/tampon-stats`, `/api/popularity` 405). Po schválení CWS doplnit `CWS_URL` a po natočení videa `VIDEO_URL` do `public/assets/js/config.js`.
+**Status:** Done
 
 ### [2026-12-21T02:01:33+01:00] Gemini Execution | Oblíbenost seminářů jen při kliknutí na Pro IS + anti-probing ochrana v D1
 **Changed:** `functions/api/{_popularity.js,popularity.js}`, `public/planovac/{index.html,popularity-addon.js,styles.css}` (`styles.css?v=54`, `popularity-addon.js?v=3`), `tests/popularity.test.mjs`, `AGENT_LOG.md`; mimo git: D1 tabulka `seminar_probe_log` + indexy `idx_probe_voter_window`, `idx_probe_ip_window`.

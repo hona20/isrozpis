@@ -5,13 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RozpIS — Bezplatný vizuální plánovač rozvrhu pro IS MUNI.">
+    <link rel="canonical" href="https://isrozpis.cz/planovac/">
+    <meta name="theme-color" content="#0a7c24">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="RozpIS">
+    <meta property="og:title" content="Plánovač rozvrhu — RozpIS">
+    <meta property="og:description" content="Bezplatný vizuální plánovač rozvrhu pro IS MUNI.">
+    <meta property="og:url" content="https://isrozpis.cz/planovac/">
+    <meta property="og:image" content="https://isrozpis.cz/logo.png">
+    <meta name="twitter:card" content="summary">
     <title>Plánovač rozvrhu — RozpIS</title>
-    <link rel="icon" type="image/png" href="logo.png?v=42">
+    <link rel="icon" type="image/png" href="/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=54">
-    <link rel="stylesheet" href="/assets/css/site.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=58">
+    <link rel="stylesheet" href="/assets/css/site.css?v=11">
 </head>
 
 <body>
@@ -336,32 +346,6 @@
         </div>
     </div>
 
-    <!-- Export Modal -->
-    <div id="export-modal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Export rozvrhu</h2>
-                <button class="modal-close" data-modal="export-modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="export-options">
-                    <button id="export-json-btn" class="export-option">
-                        <span class="export-label">JSON Data</span>
-                        <span class="export-desc">Pro zálohování a import</span>
-                    </button>
-                    <button id="export-png-btn" class="export-option">
-                        <span class="export-label">PNG Obrázek</span>
-                        <span class="export-desc">Pro sdílení</span>
-                    </button>
-                    <button id="export-ics-btn" class="export-option future-feature">
-                        <span class="export-label">Kalendář (.ics)</span>
-                        <span class="export-desc">Připravuje se</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- IS Export Modal (Registration) -->
     <div id="is-export-modal" class="modal hidden">
         <div class="modal-content">
@@ -370,7 +354,7 @@
                 <button class="modal-close" data-modal="is-export-modal">&times;</button>
             </div>
             <div class="modal-body">
-                <p class="modal-description">Seznam kódů pro hromadnou registraci/zápis seminárů v IS:</p>
+                <p class="modal-description">Seznam kódů pro hromadnou registraci/zápis seminářů v IS:</p>
                 <div class="share-link-container" style="flex-direction: column; align-items: stretch; gap: 10px;">
                     <textarea id="is-export-text" readonly
                         style="min-height: 150px; width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px; font-family: monospace; resize: vertical;"></textarea>
@@ -412,7 +396,7 @@
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
-                <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě. Přímo v prohlížeči se jednosměrně převede na nevratný otisk (hash) — standardní a transparentní postup, jakým se běžně chrání hesla. Zpětně z něj UČO zjistit nejde; slouží jen k porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
+                <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě — přímo v prohlížeči se převede na jednosměrný SHA-256 otisk a slouží jen pro porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
             </div>
         </div>
     </div>
@@ -434,14 +418,14 @@
 
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="app.js?v=51"></script>
-    <script src="/assets/js/config.js?v=4"></script>
+    <script src="app.js?v=52"></script>
+    <script src="/assets/js/config.js?v=5"></script>
     <script src="/assets/js/qrcode.min.js?v=1"></script>
-    <script src="/assets/js/spayd.js?v=1"></script>
-    <script src="/assets/js/tampon-counter.js?v=3"></script>
-    <script src="/assets/js/support.js?v=9"></script>
-    <script src="themes-addon.js?v=6"></script>
-    <script src="popularity-addon.js?v=3"></script>
+    <script src="/assets/js/spayd.js?v=2"></script>
+    <script src="/assets/js/tampon-counter.js?v=4"></script>
+    <script src="/assets/js/support.js?v=10"></script>
+    <script src="themes-addon.js?v=7"></script>
+    <script src="popularity-addon.js?v=4"></script>
 </body>
 
 </html>

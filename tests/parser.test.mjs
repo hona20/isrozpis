@@ -111,3 +111,26 @@ test('extractInstructor handles hyphenated names, double initials, [i], glued co
         'L. Křičková, T. Boková'
     );
 });
+
+test('parseLine checks odd/even parity only before time so surnames Sudová/Lichý stay both weeks', () => {
+    assert.equal(parseLine('každé pondělí 10:00–11:40 160, J. Sudová').week, 'both');
+    assert.equal(parseLine('každý čtvrtek 12:00–13:40 258, M. Lichý').week, 'both');
+    assert.equal(parseLine('každé sudé pondělí 10:00–11:40 160, M. Lichý').week, 'even');
+    assert.equal(parseLine('každé liché úterý 14:00–15:40 258, J. Sudová').week, 'odd');
+});
+
+test('parseScheduleSnapshot does not split lines on numeric ratios like 12/03', () => {
+    const res = parseScheduleSnapshot({
+        title: 'MP900Z Testovací předmět - Informace o předmětu',
+        h1: 'MP900Z Testovací předmět',
+        text: `MP900Z Testovací předmět
+Rozvrh
+každé pondělí 10:00–11:40 140
+Rozvrh seminárních/paralelních skupin:
+MP900Z/01: každé úterý 12:00–13:40 120 12/03, J. Novák
+Omezení`
+    });
+    assert.equal(res.success, true);
+    assert.equal(res.subject.seminars.length, 1);
+    assert.equal(res.subject.seminars[0].instructor, 'J. Novák');
+});

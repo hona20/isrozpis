@@ -33,7 +33,10 @@
 
     function buildSpaydString({ accountNumber, amount, variableSymbol, message = 'isrozpis.cz' }) {
         const iban = czechAccountToIban(accountNumber);
-        let spayd = `SPD*1.0*ACC:${iban || String(accountNumber || '').trim()}`;
+        if (!iban) {
+            throw new Error('Neplatné číslo účtu pro SPAYD QR kód.');
+        }
+        let spayd = `SPD*1.0*ACC:${iban}`;
 
         const numAmount = amount != null && amount !== '' ? Number(amount) : NaN;
         if (Number.isFinite(numAmount) && numAmount > 0) {

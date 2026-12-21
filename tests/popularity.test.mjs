@@ -12,7 +12,7 @@ import {
     normalizeSubjectCode,
     submitAndEvaluatePopularity
 } from '../functions/api/_popularity.js';
-import { onRequestGet as popularityGet } from '../functions/api/popularity.js';
+import { onRequestGet as popularityGet, onRequestPost as popularityPost } from '../functions/api/popularity.js';
 
 function createMemoryD1() {
     const interest = new Map(); // key = `${year}|${subject}|${voter}`
@@ -94,11 +94,11 @@ function createMemoryD1() {
                                 }
                                 return { cnt: seen.size };
                             }
-                            if (normSql.includes('SELECT COUNT(*) AS cnt FROM seminar_interest WHERE academic_year = ? AND subject_code = ? AND seminar_group = ?')) {
+                            if (normSql.includes('SELECT COUNT(*) AS cnt FROM seminar_interest WHERE academic_year = ? AND subject_code = ? AND UPPER(seminar_group) = ?') || normSql.includes('SELECT COUNT(*) AS cnt FROM seminar_interest WHERE academic_year = ? AND subject_code = ? AND seminar_group = ?')) {
                                 const [year, code, group] = params;
                                 let cnt = 0;
                                 for (const r of interest.values()) {
-                                    if (r.academic_year === year && r.subject_code === code && r.seminar_group === group) {
+                                    if (r.academic_year === year && r.subject_code === code && r.seminar_group.toUpperCase() === String(group).toUpperCase()) {
                                         cnt += 1;
                                     }
                                 }
@@ -310,7 +310,7 @@ test('submitAndEvaluatePopularity allows repeat same-group checks, caps at 3 dis
     assert.equal(r4.items[0].status, 'rate_limited');
     assert.equal(r4.items[0].tier, null);
     assert.equal(r4.limitedCount, 1);
-    assert.equal(db.rows.get(`2026/2027|MP810ZK|${voter.voterHash}`).seminar_group, 'MP810Zk/03');
+    assert.equal(db.rows.get(`2026/2027|MP810ZK|${voter.voterHash}`).seminar_group, 'MP810ZK/03');
 
     // Po uplynutí 24 h se kvóta uvolní
     const r5 = await submitAndEvaluatePopularity(db, {
@@ -367,4 +367,73 @@ test('submitAndEvaluatePopularity blocks incognito probing via per-IP 24h cap an
 
     assert.equal(okCount, MAX_PROBES_PER_IP_24H);
     assert.ok(blockedCount >= 3);
+});
+
+test('POST /api/popularity enforces Origin (403) and JSON Content-Type (415)', async () => {
+    const orgRes = await popularityPost({
+        env: {},
+        request: new Request('https://isrozpis.cz/api/popularity', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
+            body: '{}'
+        })
+    });
+    assert.equal(orgRes.status, 403);
+
+    const ctRes = await popularityPost({
+        env: {},
+        request: new Request('https://isrozpis.cz/api/popularity', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: '{}'
+        })
+    });
+    assert.equal(ctRes.status, 415);
+});
+
+test('submitAndEvaluatePopularity normalizes seminarGroup case and raises IP cap for verified keyHash', async () => {
+    const db = createMemoryD1();
+    const t0 = Date.UTC(2026, 11, 21, 14, 0, 0);
+    const sharedIp = '198.51.100.88';
+
+    // MP810Zk/01 a MP810ZK/01 se počítají jako stejná skupina
+    const v1 = await deriveIdentifiers({ keyHash: 'a'.repeat(64), ip: sharedIp, academicYear: '2026/2027', salt: 's' });
+    const v2 = await deriveIdentifiers({ keyHash: 'b'.repeat(64), ip: sharedIp, academicYear: '2026/2027', salt: 's' });
+    await submitAndEvaluatePopularity(db, {
+        academicYear: '2026/2027',
+        ...v1,
+        trackedSubjects: ['MP810ZK'],
+        selections: [{ subjectCode: 'MP810ZK', seminarGroup: 'MP810Zk/01' }],
+        now: t0
+    });
+    await submitAndEvaluatePopularity(db, {
+        academicYear: '2026/2027',
+        ...v2,
+        trackedSubjects: ['MP810ZK'],
+        selections: [{ subjectCode: 'MP810ZK', seminarGroup: 'MP810ZK/01' }],
+        now: t0 + 1000
+    });
+    assert.equal(db.probes.size, 2);
+    const keys = new Set(Array.from(db.rows.values()).map((r) => r.seminar_group));
+    assert.deepEqual(Array.from(keys), ['MP810ZK/01']);
+
+    // Ověřený keyHash může sdílet campus IP až do 18 různých skupin za 24 h
+    let ok = 1; // 01 už existuje
+    for (let g = 2; g <= 10; g++) {
+        const vx = await deriveIdentifiers({
+            keyHash: g.toString(16).padStart(64, 'c'),
+            ip: sharedIp,
+            academicYear: '2026/2027',
+            salt: 's'
+        });
+        const res = await submitAndEvaluatePopularity(db, {
+            academicYear: '2026/2027',
+            ...vx,
+            trackedSubjects: ['MP810ZK'],
+            selections: [{ subjectCode: 'MP810ZK', seminarGroup: `MP810Zk/${String(g).padStart(2, '0')}` }],
+            now: t0 + g * 1000
+        });
+        if (res.items[0].status === 'ok') ok += 1;
+    }
+    assert.equal(ok, 10);
 });

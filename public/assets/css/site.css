@@ -6,7 +6,7 @@
     --rz-bg: #f4f6f5;
     --rz-ink: #11181c;
     --rz-muted: #5c666d;
-    --rz-subtle: #88929a;
+    --rz-subtle: #647079;
     --rz-line: rgba(17, 24, 28, 0.08);
     --rz-line-strong: rgba(17, 24, 28, 0.14);
 
@@ -109,7 +109,7 @@
 .tc-pct {
     font-size: 14px;
     font-weight: 600;
-    color: var(--rz-pink);
+    color: #964e67;
     font-variant-numeric: tabular-nums;
     padding-bottom: 2px;
 }
@@ -659,14 +659,14 @@
 }
 
 .btn-pink {
-    background: var(--rz-pink);
+    background: #9d546d;
     color: #fff;
     flex: 1;
-    box-shadow: 0 6px 18px -8px rgba(181, 107, 132, 0.42);
+    box-shadow: 0 6px 18px -8px rgba(157, 84, 109, 0.42);
 }
 
 .btn-pink:hover:not(:disabled) {
-    background: var(--rz-pink-hover);
+    background: #87435b;
 }
 
 .btn-blue {
@@ -935,7 +935,8 @@ body.site-body {
     border: 1px solid var(--rz-glass-border);
     box-shadow: var(--rz-glass-shadow);
     border-radius: var(--rz-radius-lg);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .step-item {
@@ -1237,11 +1238,13 @@ body.split-home-body {
     color: var(--rz-ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 body.split-home-body.has-modal-open {
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .split-home-body *,
@@ -1256,8 +1259,8 @@ body.split-home-body.has-modal-open {
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
     max-width: 1020px;
     margin: 0 auto;
-    min-height: 100vh;
-    height: 100dvh;
+    min-height: 100dvh;
+    height: auto;
     width: 100%;
     padding: 40px clamp(24px, 4vw, 48px);
     gap: clamp(28px, 5vw, 72px);
@@ -1648,7 +1651,8 @@ body.split-home-body.has-modal-open {
     border: 1px solid rgba(255, 255, 255, 0.82);
     box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.55);
     color: var(--rz-ink);
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .rz-modal.is-wide {

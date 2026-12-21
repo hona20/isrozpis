@@ -10,7 +10,7 @@
         // Po schválení v Chrome Web Store stačí vložit URL (např. https://chromewebstore.google.com/detail/...)
         CWS_URL: '',
         EXTENSION_ZIP_URL: '/downloads/isrozpis-rozsireni.zip',
-        EXTENSION_VERSION: '2.0.0',
+        EXTENSION_VERSION: '2.0.2',
 
         // Samostatný účet jen na tampony (dedikovaný pro isrozpis.cz).
         TAMPON_ACCOUNT_FALLBACK: '2803688362/2010',

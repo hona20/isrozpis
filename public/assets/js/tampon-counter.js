@@ -106,12 +106,30 @@
                 <p>${escapeHtml(caption)}</p>
             </div>
         `;
+        const close = () => {
+            overlay.remove();
+            document.removeEventListener('keydown', onKey);
+        };
+        const onKey = (e) => {
+            if (e.key === 'Escape') close();
+        };
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay || e.target.classList.contains('rz-lightbox-close')) {
-                overlay.remove();
+                close();
             }
         });
+        document.addEventListener('keydown', onKey);
         document.body.appendChild(overlay);
+    }
+
+    function formatIsoDateCs(rawDate) {
+        const s = String(rawDate || '').trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) {
+            return `${Number(m[3])}. ${Number(m[2])}. ${m[1]}`;
+        }
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('cs-CZ');
     }
 
     function renderGallery(el, purchases) {
@@ -140,7 +158,7 @@
             .map((p) => {
                 const title = escapeHtml(p.title || 'Nákup tamponů');
                 const note = escapeHtml(p.note || '');
-                const dateStr = p.date ? new Date(p.date).toLocaleDateString('cs-CZ') : '';
+                const dateStr = formatIsoDateCs(p.date);
                 const packs = p.packs ? `${escapeHtml(p.packs)} bal.` : '';
                 const photoHtml = p.photo
                     ? `<img src="${escapeHtml(p.photo)}" alt="${title}" loading="lazy" class="purchase-photo">`

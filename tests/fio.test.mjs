@@ -121,6 +121,7 @@ test('verify-donation accepts only 64-hex SHA-256 keyHash and matches Fio VS has
         env,
         request: new Request('https://isrozpis.cz/api/verify-donation', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ keyHash: '77001122' })
         })
     });
@@ -132,6 +133,7 @@ test('verify-donation accepts only 64-hex SHA-256 keyHash and matches Fio VS has
         env,
         request: new Request('https://isrozpis.cz/api/verify-donation', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ keyHash: goodHash })
         })
     });
@@ -201,6 +203,7 @@ test('FIO_EXCLUDE_TX_IDS excludes test payment while BONUS_UNLOCK_KEY_HASHES kee
         env,
         request: new Request('https://isrozpis.cz/api/verify-donation', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ keyHash: bonusHash })
         })
     });
@@ -211,9 +214,104 @@ test('FIO_EXCLUDE_TX_IDS excludes test payment while BONUS_UNLOCK_KEY_HASHES kee
         env,
         request: new Request('https://isrozpis.cz/api/verify-donation', {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ keyHash: otherHash })
         })
     });
     assert.equal(noRes.status, 200);
     assert.equal((await noRes.json()).unlocked, false);
+
+    // Odmítne ne-JSON (415) i cizí Origin (403)
+    const ctRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: '{}'
+        })
+    });
+    assert.equal(ctRes.status, 415);
+
+    const orgRes = await verifyDonationPost({
+        env,
+        request: new Request('https://isrozpis.cz/api/verify-donation', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
+            body: JSON.stringify({ keyHash: otherHash })
+        })
+    });
+    assert.equal(orgRes.status, 403);
+});
+
+test('getTamponSnapshot resolves cached/bonus checkKeyHash without calling Fio API', async () => {
+    const kv = createMemoryKv();
+    let calls = 0;
+    const mockFetch = async () => {
+        calls += 1;
+        return new Response(JSON.stringify(SAMPLE_FIO), { status: 200 });
+    };
+    const bonusHash = await hashVs('77009988');
+    const env = { FIO_API_TOKEN: 'dummy-token', TAMPON_KV: kv, BONUS_UNLOCK_KEY_HASHES: bonusHash };
+
+    // Bonus hash nevolá Fio vůbec
+    const sBonus = await getTamponSnapshot(env, { allowOnDemandRefresh: true, checkKeyHash: bonusHash, fetchImpl: mockFetch });
+    assert.equal(calls, 0);
+    assert.ok(sBonus.unlockedVsHashes.includes(bonusHash));
+
+    // První fetch naplní cache, pak známý dárce z cache nevolá Fio ani po 45 s
+    const t0 = Date.UTC(2026, 11, 21, 10, 0, 0);
+    await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: t0, fetchImpl: mockFetch });
+    assert.equal(calls, 1);
+
+    const knownHash = await hashVs('77001122');
+    const sCached = await getTamponSnapshot(env, {
+        allowOnDemandRefresh: true,
+        checkKeyHash: knownHash,
+        now: t0 + FIO_MIN_GAP_MS + 5000,
+        fetchImpl: mockFetch
+    });
+    assert.equal(calls, 1);
+    assert.equal(sCached.mode, 'cached');
+    assert.ok(sCached.unlockedVsHashes.includes(knownHash));
+});
+
+test('verify-donation enforces per-IP hourly rate limit (429) when POPULARITY_DB is provided', async () => {
+    const rlMap = new Map();
+    const db = {
+        prepare(sql) {
+            return {
+                bind(...params) {
+                    return {
+                        async first() {
+                            if (sql.includes('SELECT window_start')) return rlMap.get(params[0]) || null;
+                            return null;
+                        },
+                        async run() {
+                            if (sql.includes('INSERT INTO verify_rate_limit')) {
+                                rlMap.set(params[0], { window_start: params[1], attempts: params[2] });
+                            }
+                            return { success: true };
+                        }
+                    };
+                }
+            };
+        }
+    };
+    const kv = createMemoryKv();
+    const mockFetch = async () => new Response(JSON.stringify(SAMPLE_FIO), { status: 200 });
+    const env = { FIO_API_TOKEN: 'dummy-token', TAMPON_KV: kv, POPULARITY_DB: db };
+    await getTamponSnapshot(env, { allowOnDemandRefresh: true, now: Date.now(), fetchImpl: mockFetch });
+
+    const req = () => new Request('https://isrozpis.cz/api/verify-donation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.99' },
+        body: JSON.stringify({ keyHash: '0'.repeat(64) })
+    });
+
+    for (let i = 0; i < 15; i++) {
+        const res = await verifyDonationPost({ env, request: req() });
+        assert.equal(res.status, 200);
+    }
+    const blocked = await verifyDonationPost({ env, request: req() });
+    assert.equal(blocked.status, 429);
 });

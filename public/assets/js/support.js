@@ -6,18 +6,10 @@
 
     const UNLOCK_KEY = 'isrozpis_unlocked_pink';
     const KEY_HASH_STORAGE_KEY = 'isrozpis_key_hash';
-    const DEMO_TAMPON_ACCOUNT = '2000000000/2010';
+    let statsListenerHandler = null;
 
     function cfg() {
         return global.ISROZPIS_CONFIG || {};
-    }
-
-    function isDemoMode() {
-        try {
-            return new URLSearchParams(window.location.search).get('demo') === '1';
-        } catch {
-            return false;
-        }
     }
 
     function isPinkUnlocked() {
@@ -61,14 +53,30 @@
     }
 
     async function copyText(text, btn) {
+        let copied = false;
         try {
-            await navigator.clipboard.writeText(text);
-            if (btn) {
-                const prev = btn.textContent;
-                btn.textContent = 'Hotovo';
-                setTimeout(() => { btn.textContent = prev; }, 1400);
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(text);
+                copied = true;
             }
         } catch {}
+        if (!copied) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch {}
+        }
+        if (copied && btn) {
+            const prev = btn.textContent;
+            btn.textContent = 'Hotovo';
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+        }
     }
 
     const SHIELD_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
@@ -89,7 +97,6 @@
         let tamponAccount = c.TAMPON_ACCOUNT_FALLBACK || '';
         const cached = global.RozpisTamponCounter?.getCachedStats?.();
         if (cached?.accountNumber) tamponAccount = cached.accountNumber;
-        if (!tamponAccount && isDemoMode()) tamponAccount = DEMO_TAMPON_ACCOUNT;
 
         const state = {
             tamponAmount: 100,
@@ -97,6 +104,8 @@
             tamponAccount,
             ucoVs: ''
         };
+        let tamponQrSeq = 0;
+        let charitaQrSeq = 0;
 
         const pinkUnlocked = isPinkUnlocked();
         const inPlanner = Boolean(options.inPlanner);
@@ -147,7 +156,7 @@
                         <div class="verify-status" data-verify-status="tampon"></div>
                         <div class="support-privacy-row">
                             ${SHIELD_SVG}
-                            <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě. Přímo v prohlížeči se jednosměrně převede na nevratný otisk (hash) — standardní a transparentní postup, jakým se běžně chrání hesla. Zpětně z něj UČO zjistit nejde; slouží jen k porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
+                            <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě — přímo v prohlížeči se převede na jednosměrný SHA-256 otisk a slouží jen pro porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
                         </div>
                     </div>
                 </article>
@@ -197,8 +206,10 @@
         const ucoInput = containerEl.querySelector('[data-uco-vs-input]');
 
         async function updateTamponQr() {
+            const seq = ++tamponQrSeq;
             const acc = state.tamponAccount;
             const vsDigits = normalizeDigits(state.ucoVs);
+            const amount = state.tamponAmount;
 
             if (!acc) {
                 tamponQrBox.innerHTML = `
@@ -216,43 +227,46 @@
             try {
                 const { dataUrl } = await global.RozpisSpayd.renderSpaydQrToDataUrl({
                     accountNumber: acc,
-                    amount: state.tamponAmount,
+                    amount,
                     variableSymbol: vsDigits || undefined,
                     message: 'RozpIS tampony na fakultu'
                 });
-                const demoBanner = isDemoMode() && !c.TAMPON_ACCOUNT_FALLBACK && !cached?.accountNumber
-                    ? '<div class="demo-qr-tag">Ukázkový QR (demo)</div>'
-                    : '';
-                tamponQrBox.innerHTML = `<img src="${dataUrl}" alt="QR platba na tampony na fakultu" class="qr-img">${demoBanner}`;
+                if (seq !== tamponQrSeq) return;
+                tamponQrBox.innerHTML = `<img src="${dataUrl}" alt="QR platba na tampony na fakultu" class="qr-img">`;
             } catch {
+                if (seq !== tamponQrSeq) return;
                 tamponQrBox.innerHTML = `<div class="qr-placeholder">QR kód se nepodařilo vygenerovat.</div>`;
             }
 
             tamponMeta.innerHTML = `
                 <div class="meta-row"><span>Číslo účtu</span><span class="meta-val"><strong>${escapeHtml(acc)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(acc)}">Kopírovat</button></span></div>
                 ${vsDigits ? `<div class="meta-row"><span>Variabilní symbol</span><span class="meta-val"><strong>${escapeHtml(vsDigits)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(vsDigits)}">Kopírovat</button></span></div>` : `<div class="meta-row"><span>Variabilní symbol</span><span style="color:var(--rz-subtle);">žádný (anonymní dar)</span></div>`}
-                <div class="meta-row"><span>Částka</span><strong>${state.tamponAmount ? escapeHtml(state.tamponAmount + ' Kč') : 'libovolná'}</strong></div>
+                <div class="meta-row"><span>Částka</span><strong>${amount ? escapeHtml(amount + ' Kč') : 'libovolná'}</strong></div>
             `;
             bindCopyButtons(tamponMeta);
         }
 
         async function updateCharitaQr() {
+            const seq = ++charitaQrSeq;
+            const amount = state.charitaAmount;
             try {
                 const { dataUrl } = await global.RozpisSpayd.renderSpaydQrToDataUrl({
                     accountNumber: charita.accountNumber,
-                    amount: state.charitaAmount,
+                    amount,
                     variableSymbol: charita.variableSymbol || undefined,
                     message: charita.defaultMessage
                 });
+                if (seq !== charitaQrSeq) return;
                 charitaQrBox.innerHTML = `<img src="${dataUrl}" alt="QR platba Charita Ostrava" class="qr-img">`;
             } catch {
+                if (seq !== charitaQrSeq) return;
                 charitaQrBox.innerHTML = `<div class="qr-placeholder">QR kód se nepodařilo vygenerovat.</div>`;
             }
 
             charitaMeta.innerHTML = `
                 <div class="meta-row"><span>Číslo účtu</span><span class="meta-val"><strong>${escapeHtml(charita.accountNumber)}</strong><button type="button" class="copy-mini" data-copy="${escapeHtml(charita.accountNumber)}">Kopírovat</button></span></div>
                 <div class="meta-row"><span>Příjemce</span><strong>${escapeHtml(charita.name)}</strong></div>
-                <div class="meta-row"><span>Částka</span><strong>${state.charitaAmount ? escapeHtml(state.charitaAmount + ' Kč') : 'libovolná'}</strong></div>
+                <div class="meta-row"><span>Částka</span><strong>${amount ? escapeHtml(amount + ' Kč') : 'libovolná'}</strong></div>
             `;
             bindCopyButtons(charitaMeta);
         }
@@ -344,13 +358,17 @@
             });
         }
 
-        global.addEventListener('isrozpis:stats-loaded', (e) => {
+        if (statsListenerHandler) {
+            global.removeEventListener('isrozpis:stats-loaded', statsListenerHandler);
+        }
+        statsListenerHandler = (e) => {
             const acc = e.detail?.stats?.accountNumber;
             if (acc && acc !== state.tamponAccount) {
                 state.tamponAccount = acc;
                 updateTamponQr();
             }
-        });
+        };
+        global.addEventListener('isrozpis:stats-loaded', statsListenerHandler);
 
         updateTamponQr();
         updateCharitaQr();

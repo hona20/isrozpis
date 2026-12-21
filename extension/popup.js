@@ -3,9 +3,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const PLANNER_URL = 'https://isrozpis.cz/planovac/';
     const MATCH_PATTERNS = [
-        'isrozpis.cz/planovac',
-        'localhost:8788/planovac',
-        '127.0.0.1:8788/planovac'
+        'isrozpis.cz/planovac'
     ];
 
     const scanBtn = document.getElementById('scanBtn');
@@ -114,7 +112,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            if (activeTab.url && !activeTab.url.includes('is.muni.cz')) {
+            let isMuniHost = false;
+            try {
+                if (activeTab.url) {
+                    const host = new URL(activeTab.url).hostname.toLowerCase();
+                    isMuniHost = host === 'is.muni.cz' || host.endsWith('.is.muni.cz');
+                }
+            } catch {}
+            if (activeTab.url && !isMuniHost) {
                 setStatus('warning', 'Otevři stránku předmětu v IS MUNI');
                 showHint('Jdi na is.muni.cz do sekce „Katalog předmětu“ a znovu klikni na ikonu RozpIS.');
                 return;

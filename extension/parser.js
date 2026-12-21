@@ -122,9 +122,9 @@
         if (!day) return null;
 
         let week = 'both';
-        const lineLower = line.toLowerCase();
-        const hasLich = lineLower.includes('lich');
-        const hasSud = lineLower.includes('sud');
+        const beforeLower = beforeTime.toLowerCase();
+        const hasLich = beforeLower.includes('lich');
+        const hasSud = beforeLower.includes('sud');
         if (hasLich && !hasSud) week = 'odd';
         if (hasSud && !hasLich) week = 'even';
 
@@ -153,10 +153,10 @@
     function extractInstructor(line) {
         if (!line || typeof line !== 'string') return '';
 
-        // 1. Očistit [i] a vše za případným slitým kódem skupiny nebo další sekcí
+        // 1. Očistit [i] a vše za případným slitým kódem skupiny (musí začínat písmenem) nebo další sekcí
         let cleaned = line
             .replace(/\[i\]/gi, ' ')
-            .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, (match, offset) => {
+            .replace(/(?:[A-Z][A-Z0-9]{1,11}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, (match, offset) => {
                 // Neodřezávat kód skupiny ani "Rozvrh" na začátku vlastního řádku
                 return offset === 0 ? match : '';
             })
@@ -166,7 +166,7 @@
         const timeMatch = cleaned.match(/\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?/);
         let tail = timeMatch ? cleaned.substring(timeMatch.index + timeMatch[0].length) : cleaned;
         tail = tail
-            .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, '')
+            .replace(/(?:[A-Z][A-Z0-9]{1,11}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, '')
             .replace(/\s+/g, ' ')
             .trim();
 
@@ -234,9 +234,9 @@
 
         subjectName = cleanSubjectName(subjectName);
 
-        // Normalizace slitých řádků z innerText (např. "E. ŠmakalováMP803Z/02:" nebo "L. KřičkováMP810Zk/02:")
+        // Normalizace slitých řádků z innerText (kód musí začínat písmenem, aby nedělil poměry typu 12/03)
         const normalizedText = fullText
-            .replace(/([^\n])\s*([A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?)/g, '$1\n$2')
+            .replace(/([^\n])\s*([A-Z][A-Z0-9]{1,11}[a-z]{0,2}\/\d{1,3}:?)/g, '$1\n$2')
             .replace(/([^\n])\s*(Rozvrh seminárních\/paralelních skupin:?)/gi, '$1\n$2')
             .replace(
                 /([^\n])\s*(Předpoklady|Omezení|Osnova|Anotace|Výstupy|Klíčová témata|Studijní zdroje|Další)/gi,
@@ -275,7 +275,7 @@
         if (seminarSection) {
             for (const line of seminarSection[1].split('\n')) {
                 if (!line.trim()) continue;
-                const groupMatch = line.match(/(?:^|\s)([A-Z0-9a-z]{2,10}\/\d{1,3}):?/);
+                const groupMatch = line.match(/(?:^|\s)([A-Z][A-Z0-9a-z]{1,11}\/\d{1,3}):?/);
                 const group = groupMatch ? groupMatch[1] : '';
                 const parsed = parseLine(line);
                 if (parsed) {

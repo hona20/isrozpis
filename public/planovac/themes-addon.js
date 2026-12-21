@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lockActions = document.getElementById('pink-lock-actions');
     const lockStatus = document.getElementById('pink-lock-status');
     let supportRendered = false;
+    let lastSupportUnlockedState = null;
 
     function syncSwatches() {
         if (!window.RozpisThemes) return;
@@ -28,8 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ensureSupportRendered() {
-        if (supportRendered) return;
+        const nowUnlocked = Boolean(window.RozpisThemes?.isThemeUnlocked?.('pink'));
+        if (supportRendered && lastSupportUnlockedState === nowUnlocked) return;
         supportRendered = true;
+        lastSupportUnlockedState = nowUnlocked;
         if (window.RozpisTamponCounter) {
             window.RozpisTamponCounter.mount({
                 counterEl: document.getElementById('planner-tampon-counter'),
@@ -41,11 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
             window.RozpisSupport.mount(document.getElementById('planner-support-cards'), {
                 inPlanner: true,
                 onThemeUnlocked(theme) {
-                    if (window.RozpisThemes) {
-                        window.RozpisThemes.unlockTheme(theme === 'tampon' ? 'pink' : theme);
+                    const target = theme === 'tampon' ? 'pink' : theme;
+                    if (window.RozpisThemes && !window.RozpisThemes.isThemeUnlocked(target)) {
+                        window.RozpisThemes.unlockTheme(target);
                     }
+                    lastSupportUnlockedState = true;
                     syncSwatches();
-                    if (supportModal) supportModal.classList.add('hidden');
                     if (lockModal) lockModal.classList.add('hidden');
                 }
             });
@@ -192,7 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
     syncSwatches();
 
     // Tichá jednorázová kontrola při startu, pokud už má uživatel předmět i klíč
+    // (při #import= ji spustí checkUrlImport v app.js, aby nešla dvakrát)
     if (
+        !window.location.hash.startsWith('#import=') &&
         window.RozpisThemes &&
         !window.RozpisThemes.isThemeUnlocked('pink') &&
         window.RozpisThemes.hasImportedSubject() &&

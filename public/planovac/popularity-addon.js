@@ -12,6 +12,7 @@
     const CLIENT_KEY = 'isrozpis_pop_client';
     const SUBJECT_RX = /^[A-Z0-9_-]{2,20}$/i;
     const MAX_SUBJECTS = 25;
+    let requestSeq = 0;
 
     const TIER_META = {
         low: { cls: 'pop-low', label: 'Malý zájem' },
@@ -198,16 +199,15 @@
         }
 
         const { trackedSubjects, selections, keyHash, labelMap } = extractSnapshotPayload();
-        if (trackedSubjects.length === 0) {
+        if (trackedSubjects.length === 0 || selections.length === 0) {
             clearExportBox(box);
             return;
         }
 
-        if (selections.length > 0 && box) {
+        const seq = ++requestSeq;
+        if (box) {
             box.innerHTML = '<div class="export-pop-loading">Načítám orientační zájem o vybrané semináře…</div>';
             box.classList.remove('hidden');
-        } else {
-            clearExportBox(box);
         }
 
         try {
@@ -222,21 +222,24 @@
                     selections
                 })
             });
+            if (seq !== requestSeq) return;
             if (!res.ok) {
-                if (selections.length > 0 && box) {
+                if (box) {
                     box.innerHTML = '<div class="export-pop-note">Zájem se teď nepodařilo načíst. Seznam pro IS si můžeš normálně zkopírovat.</div>';
                     box.classList.remove('hidden');
                 }
                 return;
             }
             const data = await res.json();
-            if (isOptedIn() && selections.length > 0) {
+            if (seq !== requestSeq) return;
+            if (isOptedIn()) {
                 renderPopularityBox(box, data, labelMap);
             } else {
                 clearExportBox(box);
             }
         } catch {
-            if (selections.length > 0 && box) {
+            if (seq !== requestSeq) return;
+            if (box) {
                 box.innerHTML = '<div class="export-pop-note">Zájem se teď nepodařilo načíst. Seznam pro IS si můžeš normálně zkopírovat.</div>';
                 box.classList.remove('hidden');
             }

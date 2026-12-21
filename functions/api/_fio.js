@@ -113,17 +113,36 @@ export function parseFioTransactions(json, { minUnlockCzk = 100, excludeTxIds = 
     };
 }
 
-function formatDateYmd(ms) {
-    const d = new Date(ms);
-    const y = d.getUTCFullYear();
-    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
-    const day = String(d.getUTCDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+function formatDateYmdPrague(ms) {
+    try {
+        return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Europe/Prague',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date(ms));
+    } catch {
+        const d = new Date(ms);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+}
+
+export async function safeKvPut(kv, key, value) {
+    if (!kv || typeof kv.put !== 'function') return false;
+    try {
+        await kv.put(key, value);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 export async function getTamponSnapshot(
     env,
-    { allowOnDemandRefresh = false, now = Date.now(), fetchImpl = fetch } = {}
+    { allowOnDemandRefresh = false, checkKeyHash = '', now = Date.now(), fetchImpl = fetch } = {}
 ) {
     const token = env?.FIO_API_TOKEN || '';
     const accountNumber = env?.TAMPON_ACCOUNT || '';
@@ -132,11 +151,31 @@ export async function getTamponSnapshot(
     const excludeTxIds = parseExcludedTxIds(env?.FIO_EXCLUDE_TX_IDS);
     const bonusHashes = parseBonusKeyHashes(env?.BONUS_UNLOCK_KEY_HASHES);
     const kv = env?.TAMPON_KV || null;
+    const normCheck = typeof checkKeyHash === 'string' && HEX64_RX.test(checkKeyHash.trim())
+        ? checkKeyHash.trim().toLowerCase()
+        : '';
 
     if (!token) {
         return {
             configured: false,
             mode: 'unconfigured',
+            accountNumber,
+            totalRaisedCzk: 0,
+            donorsCount: 0,
+            unlockedVsHashes: mergeUnlockedHashes([], bonusHashes),
+            syncedAt: null,
+            nextRefreshAt: null,
+            lastAttemptAt: 0,
+            refreshIntervalMinutes: 30,
+            retryAfterSeconds: 0
+        };
+    }
+
+    // Bonusový hash (autor) odemkneme hned bez dotazu na KV či Fio API
+    if (normCheck && bonusHashes.includes(normCheck)) {
+        return {
+            configured: true,
+            mode: 'cached',
             accountNumber,
             totalRaisedCzk: 0,
             donorsCount: 0,
@@ -158,8 +197,27 @@ export async function getTamponSnapshot(
         }
     }
 
+    const cachedMergedHashes = mergeUnlockedHashes(cache?.unlockedVsHashes, bonusHashes);
     const lastSyncedMs = cache?.syncedAt ? new Date(cache.syncedAt).getTime() : 0;
     const lastAttemptMs = Number(cache?.lastAttemptAt) || 0;
+
+    // Pokud je kontrolovaný klíč už v cache, nevoláme Fio a nezapisujeme do KV
+    if (normCheck && cachedMergedHashes.includes(normCheck)) {
+        return {
+            configured: true,
+            mode: 'cached',
+            accountNumber,
+            totalRaisedCzk: Number(cache?.totalRaisedCzk) || 0,
+            donorsCount: Number(cache?.donorsCount) || 0,
+            unlockedVsHashes: cachedMergedHashes,
+            syncedAt: cache?.syncedAt || null,
+            nextRefreshAt: lastSyncedMs ? new Date(lastSyncedMs + REFRESH_INTERVAL_MS).toISOString() : null,
+            lastAttemptAt: lastAttemptMs,
+            refreshIntervalMinutes: 30,
+            retryAfterSeconds: 0
+        };
+    }
+
     const isStale30m = !lastSyncedMs || now - lastSyncedMs >= REFRESH_INTERVAL_MS;
     const canHitFio = now - lastAttemptMs >= FIO_MIN_GAP_MS;
 
@@ -177,7 +235,7 @@ export async function getTamponSnapshot(
             accountNumber,
             totalRaisedCzk: Number(cache?.totalRaisedCzk) || 0,
             donorsCount: Number(cache?.donorsCount) || 0,
-            unlockedVsHashes: mergeUnlockedHashes(cache?.unlockedVsHashes, bonusHashes),
+            unlockedVsHashes: cachedMergedHashes,
             syncedAt: cache?.syncedAt || null,
             nextRefreshAt: lastSyncedMs ? new Date(lastSyncedMs + REFRESH_INTERVAL_MS).toISOString() : null,
             lastAttemptAt: lastAttemptMs,
@@ -186,14 +244,18 @@ export async function getTamponSnapshot(
         };
     }
 
-    const endDate = formatDateYmd(now);
+    const endDate = formatDateYmdPrague(now);
     const url = `https://fioapi.fio.cz/v1/rest/periods/${encodeURIComponent(token)}/${startDate}/${endDate}/transactions.json`;
 
     try {
-        const res = await fetchImpl(url, {
+        const fetchOpts = {
             method: 'GET',
             headers: { Accept: 'application/json' }
-        });
+        };
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+            fetchOpts.signal = AbortSignal.timeout(10_000);
+        }
+        const res = await fetchImpl(url, fetchOpts);
 
         if (!res.ok) {
             const fallback = {
@@ -208,9 +270,7 @@ export async function getTamponSnapshot(
                 lastError: `HTTP ${res.status}`,
                 refreshIntervalMinutes: 30
             };
-            if (kv && typeof kv.put === 'function') {
-                await kv.put(CACHE_KEY, JSON.stringify(fallback));
-            }
+            await safeKvPut(kv, CACHE_KEY, JSON.stringify(fallback));
             return {
                 ...fallback,
                 unlockedVsHashes: mergeUnlockedHashes(fallback.unlockedVsHashes, bonusHashes),
@@ -239,9 +299,7 @@ export async function getTamponSnapshot(
             refreshIntervalMinutes: 30
         };
 
-        if (kv && typeof kv.put === 'function') {
-            await kv.put(CACHE_KEY, JSON.stringify(updated));
-        }
+        await safeKvPut(kv, CACHE_KEY, JSON.stringify(updated));
 
         return {
             ...updated,
@@ -262,9 +320,7 @@ export async function getTamponSnapshot(
             lastError: 'network_error',
             refreshIntervalMinutes: 30
         };
-        if (kv && typeof kv.put === 'function') {
-            await kv.put(CACHE_KEY, JSON.stringify(fallback));
-        }
+        await safeKvPut(kv, CACHE_KEY, JSON.stringify(fallback));
         return {
             ...fallback,
             unlockedVsHashes: mergeUnlockedHashes(fallback.unlockedVsHashes, bonusHashes),

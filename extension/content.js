@@ -4,7 +4,7 @@
 
 async function computeKeyHashFromPage() {
     let uco = '';
-    // 1. Preferuj přihlášeného uživatele v horní liště IS MUNI (aby se na veřejném katalogu nikdy nevzalo UČO vyučujícího)
+    // Pouze přihlášený uživatel v horní hlavičce IS MUNI (nikdy nečíst UČO vyučujícího z těla katalogu)
     const stickyUserLink = document.querySelector('#sticky_panel a[href*="/auth/osoba/"], .jmeno_small[href*="/auth/osoba/"]');
     if (stickyUserLink) {
         const href = stickyUserLink.getAttribute('href') || '';
@@ -14,25 +14,11 @@ async function computeKeyHashFromPage() {
 
     if (!uco) {
         const userEl = document.querySelector('#prihlasen, #is-hlavicka-user, .is-user, .prihlasen, #is-hlavicka, .user-badge');
-        const searchContext = (userEl ? userEl.innerText + ' ' : '') + (document.title || '');
+        const searchContext = userEl ? userEl.innerText || '' : '';
         const ucoMatch = searchContext.match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
         if (ucoMatch) {
             uco = ucoMatch[1];
         }
-    }
-
-    if (!uco) {
-        const osobaLinks = Array.from(document.querySelectorAll('a[href*="/auth/osoba/"]'));
-        const labeledLink = osobaLinks.find((el) => /(?:učo|uco)\s*:?\s*\d{4,7}/i.test(el.textContent || ''));
-        if (labeledLink) {
-            const m = (labeledLink.getAttribute('href') || '').match(/\/auth\/osoba\/(\d{4,7})/);
-            if (m) uco = m[1];
-        }
-    }
-
-    if (!uco) {
-        const bodyMatch = (document.body?.innerText || '').match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
-        if (bodyMatch) uco = bodyMatch[1];
     }
 
     const norm = String(uco || '').replace(/\D/g, '').replace(/^0+/, '');
