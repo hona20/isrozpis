@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=47">
-    <link rel="stylesheet" href="/assets/css/site.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="/assets/css/site.css?v=8">
 </head>
 
 <body>
@@ -28,25 +28,48 @@
 
         <div class="header-center">
             <div class="theme-switcher-pills" role="group" aria-label="Výběr tématu">
-                <button type="button" class="theme-swatch swatch-light" data-theme-pick="light" title="Světlé téma" aria-label="Světlé téma"></button>
-                <button type="button" class="theme-swatch swatch-dark" data-theme-pick="dark" title="Tmavé téma" aria-label="Tmavé téma"></button>
-                <button type="button" class="theme-swatch swatch-ostrava" data-theme-pick="ostrava" title="Téma Charita Ostrava (zdarma)" aria-label="Téma Charita Ostrava"></button>
-                <button type="button" class="theme-swatch swatch-pink" data-theme-pick="pink" title="Růžové téma (po prvním předmětu + 100+ Kč na tampony s UČO jako VS)" aria-label="Růžové téma">
+                <button type="button" class="theme-swatch swatch-light" data-theme-pick="light" title="Světlé téma"
+                    aria-label="Světlé téma"></button>
+                <button type="button" class="theme-swatch swatch-dark" data-theme-pick="dark" title="Tmavé téma"
+                    aria-label="Tmavé téma"></button>
+                <button type="button" class="theme-swatch swatch-ostrava" data-theme-pick="ostrava"
+                    title="Téma Charita Ostrava (zdarma)" aria-label="Téma Charita Ostrava"></button>
+                <button type="button" class="theme-swatch swatch-pink" data-theme-pick="pink"
+                    title="Růžové téma (po prvním předmětu + 100+ Kč na tampony s UČO jako VS)"
+                    aria-label="Růžové téma">
                     <span class="lock-dot" data-lock-for="pink" aria-hidden="true">
-                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
                     </span>
                 </button>
             </div>
-            <button type="button" id="open-support-btn" class="header-support-btn" title="Tampon Counter a dobrovolné QR kódy">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <button type="button" id="open-support-btn" class="header-support-btn"
+                title="Tampon Counter a dobrovolné QR kódy">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
                 Pomohl ti RozpIS? Přispěj na charitu / školní tampony
             </button>
             <button id="print-btn" class="btn btn-secondary btn-with-svg">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                </svg>
                 Tisk
             </button>
             <button id="export-is-btn" class="btn btn-primary btn-with-svg">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
                 Pro IS
             </button>
         </div>
@@ -75,7 +98,8 @@
                 <h2>Předměty</h2>
                 <div class="sidebar-section-body">
                     <div id="subject-list" class="subject-list">
-                        <p class="empty-state">Zatím žádné předměty. Použij <a href="/rozsireni/">Chrome rozšíření</a> pro načtení z IS MUNI.</p>
+                        <p class="empty-state">Zatím žádné předměty. Použij <a href="/rozsireni/">Chrome rozšíření</a>
+                            pro načtení z IS MUNI.</p>
                     </div>
                 </div>
             </section>
@@ -83,7 +107,8 @@
             <section class="sidebar-section group-lock-section" id="group-lock-section" style="display: none;">
                 <h2>
                     <svg class="group-lock-title-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        <path
+                            d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
                     </svg>
                     Režim prváka
                 </h2>
@@ -186,7 +211,8 @@
             · <a href="mailto:honza.zubik@gmail.com" class="app-footer-secondary-link">honza.zubik@gmail.com</a>
         </div>
         <div class="app-footer-disclaimer">
-            RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.
+            RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity
+            ani IS MUNI.
         </div>
     </footer>
 
@@ -261,9 +287,12 @@
                     <button id="copy-is-export-btn" class="btn btn-primary btn-large">Zkopírovat seznam</button>
                     <div class="export-support-tip">
                         Ušetřil ti RozpIS čas? Je zdarma — můžeš
-                        <button type="button" id="export-open-support-btn">přispět na tampony na fakultu nebo Charitu Ostrava</button>.
+                        <button type="button" id="export-open-support-btn">přispět na tampony na fakultu nebo Charitu
+                            Ostrava</button>.
                     </div>
-                    <p style="font-size: 11.5px; color: var(--text-muted, #888); margin: 4px 0 0; text-align: center;">RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem Masarykovy univerzity ani IS MUNI.</p>
+                    <p style="font-size: 11.5px; color: var(--text-muted, #888); margin: 4px 0 0; text-align: center;">
+                        RozpIS je nezávislý studentský projekt. Není oficiální službou, součástí ani partnerem
+                        Masarykovy univerzity ani IS MUNI.</p>
                 </div>
             </div>
         </div>
@@ -272,9 +301,11 @@
     <!-- Pink Theme Lock Modal -->
     <div id="pink-lock-modal" class="modal hidden">
         <div class="modal-content pink-lock-dialog">
-            <button class="modal-close pink-lock-close" data-modal="pink-lock-modal" aria-label="Zavřít">&times;</button>
+            <button class="modal-close pink-lock-close" data-modal="pink-lock-modal"
+                aria-label="Zavřít">&times;</button>
             <div class="pink-lock-icon-ring" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
                     <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
                     <circle cx="12" cy="16" r="1.2" fill="currentColor"></circle>
@@ -285,11 +316,12 @@
             <div id="pink-lock-actions" class="pink-lock-actions"></div>
             <div id="pink-lock-status" class="verify-status"></div>
             <div class="pink-lock-privacy-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
-                <span>Tvoje UČO nikde neukládám. Slouží jen jako klíč k Růžovému tématu — jediný seznam vedu pro ty, kteří pošlou dar se svým UČO jako variabilním symbolem.</span>
+                <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě. Přímo v prohlížeči se jednosměrně převede na nevratný otisk (hash) — standardní a transparentní postup, jakým se běžně chrání hesla. Zpětně z něj UČO zjistit nejde; slouží jen k porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
             </div>
         </div>
     </div>
@@ -311,12 +343,12 @@
 
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="app.js?v=47"></script>
+    <script src="app.js?v=48"></script>
     <script src="/assets/js/config.js?v=3"></script>
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
     <script src="/assets/js/tampon-counter.js?v=3"></script>
-    <script src="/assets/js/support.js?v=4"></script>
+    <script src="/assets/js/support.js?v=5"></script>
     <script src="themes-addon.js?v=5"></script>
     <script src="popularity-addon.js?v=2"></script>
 </body>

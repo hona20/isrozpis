@@ -2,9 +2,9 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T00:54:24+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T00:58:27+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** split-screen úvod se samostatnou kartou podpory (`Tampony na fakultu · Charita Ostrava`), opraveným širokým glass modalem podpory, texty v 1. osobě j. č. (Jan Zubík) a opt-in funkcí **Oblíbenost seminářů** na **Cloudflare D1** (`isrozpis-popularity`).
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** split-screen úvod se samostatnou kartou podpory, vyříznuté **roztomilé ikonky** a bezešvé pozadí pro Růžové téma i Charitu Ostrava (bez jiskřičky u `!!!`), texty v 1. osobě j. č. (Jan Zubík) a opt-in funkce **Oblíbenost seminářů** na **Cloudflare D1** (`isrozpis-popularity`).
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T00:54:24+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T00:58:27+01:00] Gemini Neon | Zapracování roztomilých ikonek do Růžového a Ostrava tématu + karet podpory
+**Changed:** `public/assets/icons/{pink-tampon,pink-heart,ostrava-ambulance,ostrava-excl}.png`, `public/planovac/patterns/{pink-icons-tile,ostrava-icons-tile}.png`, `public/planovac/{styles.css,app.js,index.html}`, `public/assets/js/support.js`, `public/assets/css/site.css`, `public/index.html`, `AGENT_LOG.md`.
+**Decisions:** Vyříznuty 4 čisté `128×128` RGBA ikonky a 2 bezešvé `520×520` dlaždice (BFS flood-fill z okrajů + vyhlazené hrany; v `ostrava-excl.png` i `ostrava-icons-tile.png` odstraněna tyrkysová jiskřička vedle `!!!`). V `[data-theme="pink"]` a `[data-theme="ostrava"]` nastaveno `.sidebar, .schedule-container { background: transparent; }`, protože jinak neprůhledné `--bg-page` úplně zakrývalo vzor na `body`. Ikonky přidány k nadpisům obou karet podpory (`38px`) a do lišty podpory na úvodní stránce (`22px`). Do boxu se štítem soukromí (`#pink-lock-modal` i `support.js`) doplněno srozumitelné vysvětlení jednosměrného nevratného otisku (hashování). V `app.js` se parametr `?preview=pink|ostrava` po jednorázové aplikaci okamžitě maže z URL (`history.replaceState`), aby se při refreshi nevracel náhled zamčeného tématu.
+**Verified:** `npm.cmd test` 18/18 pass (181 ms); vizuálně ověřeny `pink-tampon.png`, `ostrava-ambulance.png`, `ostrava-excl.png` (bez jiskřičky) a všechny 3 lokální `1280×800` screenshoty přes headless Edge (`preview-pink-icons`, `preview-ostrava-icons`, `preview-home-support`).
+**Next:** Po potvrzení uživatele pushnout `main` (`d3da323`, `a7ffd21`, `9570e42` + tento commit) na Cloudflare Pages.
+**Status:** Done
 
 ### [2026-12-21T00:54:24+01:00] Gemini Neon | Světlý glassmorphism úvod a samostatná karta podpory
 **Changed:** `public/index.html`, `public/assets/css/site.css` (`site.css?v=7`), `AGENT_LOG.md`.

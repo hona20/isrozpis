@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="cs">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RozpIS — Plánovač rozvrhu pro IS MUNI</title>
-    <meta name="description" content="Skládání rozvrhu pro IS MUNI na jednom místě. Zdarma, bez registrace, všechno zůstává v tvém prohlížeči.">
+    <meta name="description"
+        content="Skládání rozvrhu pro IS MUNI na jednom místě. Zdarma, bez registrace, všechno zůstává v tvém prohlížeči.">
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=7">
+    <link rel="stylesheet" href="/assets/css/site.css?v=8">
 </head>
+
 <body class="split-home-body">
     <main class="split-home">
         <section class="split-left" aria-label="RozpIS">
@@ -21,12 +24,14 @@
                 </div>
                 <p class="split-tagline">Skládání rozvrhu pro IS MUNI na jednom místě.</p>
                 <button type="button" class="split-video-btn" id="home-video-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"></circle>
                         <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>
                     </svg>
                     <span>Video s vysvětlením funkce</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="13 6 19 12 13 18"></polyline>
                     </svg>
@@ -49,9 +54,9 @@
                 <button type="button" class="split-support-card" id="home-support-open">
                     <div class="split-support-top">
                         <span class="split-support-label">
-                            <span class="split-dots" aria-hidden="true">
-                                <span class="sc-dot is-pink"></span>
-                                <span class="sc-dot is-blue"></span>
+                            <span class="split-support-icons" aria-hidden="true">
+                                <img src="/assets/icons/pink-tampon.png" alt="" width="22" height="22">
+                                <img src="/assets/icons/ostrava-ambulance.png" alt="" width="22" height="22">
                             </span>
                             <span class="split-support-title">Tampony na fakultu · Charita Ostrava</span>
                         </span>
@@ -85,10 +90,12 @@
             <div class="rz-modal-head">
                 <div>
                     <h2 id="support-modal-title">Podpora — tampony na fakultu / Charita Ostrava</h2>
-                    <p>RozpIS dělám sám jako nezávislý studentský projekt (Jan Zubík). Pokud ti ušetřil čas, můžeš dobrovolně pomoct.</p>
+                    <p>RozpIS dělám sám jako nezávislý studentský projekt (Jan Zubík). Pokud ti ušetřil čas, můžeš
+                        dobrovolně pomoct.</p>
                 </div>
                 <button type="button" class="rz-modal-close" data-modal-close="home-support-modal" aria-label="Zavřít">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
@@ -114,7 +121,8 @@
                     <h2 id="video-modal-title">Video s vysvětlením funkce</h2>
                 </div>
                 <button type="button" class="rz-modal-close" data-modal-close="home-video-modal" aria-label="Zavřít">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
@@ -134,7 +142,7 @@
     <script src="/assets/js/qrcode.min.js?v=1"></script>
     <script src="/assets/js/spayd.js?v=1"></script>
     <script src="/assets/js/tampon-counter.js?v=3"></script>
-    <script src="/assets/js/support.js?v=4"></script>
+    <script src="/assets/js/support.js?v=5"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const c = window.ISROZPIS_CONFIG || {};
@@ -239,4 +247,5 @@
         });
     </script>
 </body>
+
 </html>

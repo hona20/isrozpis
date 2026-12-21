@@ -349,9 +349,12 @@ function applyTheme(theme, options = {}) {
 function initTheme() {
     // Volitelný neperzistentní náhled ?preview=pink pro rychlou vizuální kontrolu
     try {
-        const previewParam = new URLSearchParams(window.location.search).get('preview');
+        const url = new URL(window.location.href);
+        const previewParam = url.searchParams.get('preview');
         if (previewParam === 'pink' || previewParam === 'ostrava') {
             applyTheme(previewParam, { persist: false, notify: false, forcePreview: true });
+            url.searchParams.delete('preview');
+            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
             return;
         }
     } catch {}

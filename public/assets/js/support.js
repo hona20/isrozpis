@@ -107,7 +107,10 @@
                         <span class="sc-label"><span class="sc-dot is-pink" aria-hidden="true"></span>Tampony na fakultu</span>
                         <span class="sc-perk ${pinkUnlocked ? 'is-unlocked' : ''}">${pinkUnlocked ? 'Růžové téma odemčeno' : `${minUnlock}+ Kč · Růžové téma`}</span>
                     </div>
-                    <h3>Doplním hygienické potřeby</h3>
+                    <div class="sc-title-row">
+                        <img src="/assets/icons/pink-tampon.png" alt="" class="sc-title-icon" width="38" height="38">
+                        <h3>Doplním hygienické potřeby</h3>
+                    </div>
                     <p class="sc-desc">
                         Peníze jdou na samostatný účet. Při každé tisícovce koupím tampony na fakultu a přidám sem fotku.
                     </p>
@@ -144,7 +147,7 @@
                         <div class="verify-status" data-verify-status="tampon"></div>
                         <div class="support-privacy-row">
                             ${SHIELD_SVG}
-                            <span>Tvoje UČO nikde neukládám. Slouží jen jako klíč k Růžovému tématu — jediný seznam vedu pro ty, kteří pošlou dar se svým UČO jako variabilním symbolem.</span>
+                            <span>Tvoje UČO nikam neukládám ani neposílám v čitelné podobě. Přímo v prohlížeči se jednosměrně převede na nevratný otisk (hash) — standardní a transparentní postup, jakým se běžně chrání hesla. Zpětně z něj UČO zjistit nejde; slouží jen k porovnání s variabilním symbolem daru pro odemčení Růžového tématu.</span>
                         </div>
                     </div>
                 </article>
@@ -154,7 +157,10 @@
                         <span class="sc-label"><span class="sc-dot is-blue" aria-hidden="true"></span>Charita Ostrava</span>
                         <span class="sc-perk">Přímý účet</span>
                     </div>
-                    <h3>Přímo na pomoc v Ostravě</h3>
+                    <div class="sc-title-row">
+                        <img src="/assets/icons/ostrava-ambulance.png" alt="" class="sc-title-icon" width="38" height="38">
+                        <h3>Přímo na pomoc v Ostravě</h3>
+                    </div>
                     <p class="sc-desc">
                         Dar jde přímo na oficiální účet Charity Ostrava bez prostředníka. Účet si můžeš ověřit na <a href="${escapeHtml(charita.url)}" target="_blank" rel="noopener noreferrer">ostrava.charita.cz</a>.
                     </p>
