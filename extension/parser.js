@@ -160,7 +160,7 @@
                 candidate = parts[parts.length - 2].trim();
             }
             candidate = candidate
-                .replace(/(?:[A-Z0-9]{2,10}\/\d{1,3}|Předpoklady|Omezení|Rozvrh).*/i, '')
+                .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh).*/, '')
                 .trim();
             if (candidate.length > 3 && candidate.length < 35 && !/\d/.test(candidate)) {
                 return candidate;
@@ -193,17 +193,17 @@
         let subjectCode = '';
         let subjectName = '';
 
-        const titleMatch = title.match(/([A-Z0-9]{2,10})\s+(.+?)\s+-\s+Informace/i);
+        const titleMatch = title.match(/([A-Za-z0-9]{2,12})\s+(.+?)\s+-\s+Informace/i);
         if (titleMatch) {
             subjectCode = titleMatch[1];
             subjectName = titleMatch[2];
         } else {
-            const h1Match = h1.match(/(?:^|:\s*)([A-Z0-9]{2,10})\s+(.+)$/);
+            const h1Match = h1.match(/(?:^|:\s*)([A-Za-z0-9]{2,12})\s+(.+)$/);
             if (h1Match) {
                 subjectCode = h1Match[1];
                 subjectName = h1Match[2];
             } else {
-                const bodyCodeMatch = fullText.match(/Kód předmětu\s*:\s*([A-Z0-9]+)/i);
+                const bodyCodeMatch = fullText.match(/Kód předmětu\s*:\s*([A-Za-z0-9]+)/i);
                 if (bodyCodeMatch) {
                     subjectCode = bodyCodeMatch[1];
                     subjectName = 'Neznámý (z kódu)';
@@ -213,18 +213,18 @@
 
         subjectName = cleanSubjectName(subjectName);
 
-        // Normalizace slitých řádků z innerText (např. "E. ŠmakalováMP803Z/02:")
+        // Normalizace slitých řádků z innerText (např. "E. ŠmakalováMP803Z/02:" nebo "L. KřičkováMP810Zk/02:")
         const normalizedText = fullText
-            .replace(/([^\n])\s*([A-Z0-9]{2,10}\/\d{1,3}:?)/g, '$1\n$2')
+            .replace(/([^\n])\s*([A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?)/g, '$1\n$2')
             .replace(/([^\n])\s*(Rozvrh seminárních\/paralelních skupin:?)/gi, '$1\n$2')
             .replace(
                 /([^\n])\s*(Předpoklady|Omezení|Osnova|Anotace|Výstupy|Klíčová témata|Studijní zdroje|Další)/gi,
                 '$1\n$2'
             );
 
-        // Přednášky
+        // Přednášky (přeskočí případný výskyt "Rozvrh" v levém menu Moje aplikace)
         const lectureSection = normalizedText.match(
-            /Rozvrh\s*\n([\s\S]+?)(?=\n\s*(?:Rozvrh seminárních|Další|Předpoklady|Omezení)|$)/i
+            /Rozvrh\s*\n((?:(?!\nRozvrh\s*\n)[\s\S])+?)(?=\n\s*(?:Rozvrh seminárních|Další|Předpoklady|Omezení)|$)/i
         );
         const lectures = [];
 

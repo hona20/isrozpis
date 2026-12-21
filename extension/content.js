@@ -4,21 +4,35 @@
 
 async function computeKeyHashFromPage() {
     let uco = '';
-    const userEl = document.querySelector('#prihlasen, #is-hlavicka-user, .is-user, .prihlasen, #is-hlavicka, .user-badge');
-    const searchContext = (userEl ? userEl.innerText + ' ' : '') + (document.title || '');
-    const ucoMatch = searchContext.match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
-    if (ucoMatch) {
-        uco = ucoMatch[1];
-    } else {
-        const linkEl = document.querySelector('a[href*="/auth/osoba/"]');
-        const href = linkEl ? linkEl.getAttribute('href') || '' : '';
-        const linkMatch = href.match(/\/auth\/osoba\/(\d{4,7})/);
-        if (linkMatch) {
-            uco = linkMatch[1];
-        } else {
-            const bodyMatch = (document.body?.innerText || '').match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
-            if (bodyMatch) uco = bodyMatch[1];
+    // 1. Preferuj přihlášeného uživatele v horní liště IS MUNI (aby se na veřejném katalogu nikdy nevzalo UČO vyučujícího)
+    const stickyUserLink = document.querySelector('#sticky_panel a[href*="/auth/osoba/"], .jmeno_small[href*="/auth/osoba/"]');
+    if (stickyUserLink) {
+        const href = stickyUserLink.getAttribute('href') || '';
+        const m = href.match(/\/auth\/osoba\/(\d{4,7})/);
+        if (m) uco = m[1];
+    }
+
+    if (!uco) {
+        const userEl = document.querySelector('#prihlasen, #is-hlavicka-user, .is-user, .prihlasen, #is-hlavicka, .user-badge');
+        const searchContext = (userEl ? userEl.innerText + ' ' : '') + (document.title || '');
+        const ucoMatch = searchContext.match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
+        if (ucoMatch) {
+            uco = ucoMatch[1];
         }
+    }
+
+    if (!uco) {
+        const osobaLinks = Array.from(document.querySelectorAll('a[href*="/auth/osoba/"]'));
+        const labeledLink = osobaLinks.find((el) => /(?:učo|uco)\s*:?\s*\d{4,7}/i.test(el.textContent || ''));
+        if (labeledLink) {
+            const m = (labeledLink.getAttribute('href') || '').match(/\/auth\/osoba\/(\d{4,7})/);
+            if (m) uco = m[1];
+        }
+    }
+
+    if (!uco) {
+        const bodyMatch = (document.body?.innerText || '').match(/(?:učo|uco)\s*:?\s*(\d{4,7})/i);
+        if (bodyMatch) uco = bodyMatch[1];
     }
 
     const norm = String(uco || '').replace(/\D/g, '').replace(/^0+/, '');

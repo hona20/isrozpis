@@ -56,3 +56,39 @@ test('parseScheduleSnapshot fails cleanly on non-course pages', () => {
     assert.equal(res.success, false);
     assert.ok(res.error);
 });
+
+test('parseScheduleSnapshot handles glued lowercase-k codes (MP810Zk) and skips sidebar Rozvrh menu', () => {
+    const res = parseScheduleSnapshot({
+        title: 'PrF:MP810Zk Lidská práva a soudnictví - Informace o předmětu',
+        h1: 'PrF:MP810Zk Lidská práva a soudnictví - Informace o předmětu',
+        text: `Moje aplikace
+Pošta
+Kalendář
+Rozvrh
+Stream 140
+Katalog
+MP810Zk Lidská práva a soudnictví
+Rozvrh
+Po 23. 2. až Pá 22. 5. Čt 14:00–15:40 140
+Rozvrh seminárních/paralelních skupin:
+MP810Zk/01: Po 2. 3. až Pá 22. 5. každé liché pondělí 8:00–9:40 160, L. KřičkováMP810Zk/02: Po 2. 3. až Pá 22. 5. každé sudé pondělí 8:00–9:40 160, V. ŠimíčekMP810Zk/03: Po 2. 3. až Pá 22. 5. každou sudou středu 14:00–15:40 042, A. KrálováMP810Zk/22: Rozvrh nebyl do ISu vložen. V. Šimíček
+Omezení zápisu do předmětu`
+    });
+
+    assert.equal(res.success, true);
+    assert.equal(res.subject.id, 'MP810Zk');
+    assert.equal(res.subject.name, 'Lidská práva a soudnictví');
+    assert.equal(res.subject.lectures.length, 1);
+    assert.equal(res.subject.lectures[0].day, 'Ct');
+    assert.equal(res.subject.lectures[0].block, 4);
+    assert.equal(res.subject.lectures[0].room, '140');
+    assert.equal(res.subject.seminars.length, 3);
+    assert.deepEqual(
+        res.subject.seminars.map((s) => [s.group, s.day, s.block, s.week, s.room, s.instructor]),
+        [
+            ['MP810Zk/01', 'Po', 1, 'odd', '160', 'L. Křičková'],
+            ['MP810Zk/02', 'Po', 1, 'even', '160', 'V. Šimíček'],
+            ['MP810Zk/03', 'St', 4, 'even', '042', 'A. Králová']
+        ]
+    );
+});
