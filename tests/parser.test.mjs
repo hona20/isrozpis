@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../extension/parser.js';
 
-const { parseScheduleSnapshot, parseLine } = globalThis.RozpisParser;
+const { parseScheduleSnapshot, parseLine, extractInstructor } = globalThis.RozpisParser;
 
 test('parseLine handles regular, odd and even weeks', () => {
     const a = parseLine('každé pondělí 10:00–11:40 P21, doc. Novák');
@@ -90,5 +90,24 @@ Omezení zápisu do předmětu`
             ['MP810Zk/02', 'Po', 1, 'even', '160', 'V. Šimíček'],
             ['MP810Zk/03', 'St', 4, 'even', '042', 'A. Králová']
         ]
+    );
+});
+
+test('extractInstructor handles hyphenated names, double initials, [i], glued codes and multiple instructors', () => {
+    assert.equal(
+        extractInstructor('MP810Zk/01: Po 2. 3. až Pá 22. 5. každé liché pondělí 8:00–9:40 160, L. Křičková'),
+        'L. Křičková'
+    );
+    assert.equal(
+        extractInstructor('MP810Zk/02: každou středu 10:00–11:40 025, A. Nováková-Svobodová [i]'),
+        'A. Nováková-Svobodová'
+    );
+    assert.equal(
+        extractInstructor('MP810Zk/03: každé úterý 12:00–13:40 214, M. J. NovákMP810Zk/04: Po'),
+        'M. J. Novák'
+    );
+    assert.equal(
+        extractInstructor('MP810Zk/05: každý čtvrtek 14:00–15:40 160, L. Křičková, T. Boková'),
+        'L. Křičková, T. Boková'
     );
 });

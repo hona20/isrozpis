@@ -153,23 +153,44 @@
     function extractInstructor(line) {
         if (!line || typeof line !== 'string') return '';
 
-        const parts = line.split(',');
-        if (parts.length > 1) {
-            let candidate = parts[parts.length - 1].trim();
-            if (/\d{1,2}\.\s?\d{1,2}\.?/.test(candidate) && parts.length > 2) {
-                candidate = parts[parts.length - 2].trim();
+        // 1. Očistit [i] a vše za případným slitým kódem skupiny nebo další sekcí
+        let cleaned = line
+            .replace(/\[i\]/gi, ' ')
+            .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, (match, offset) => {
+                // Neodřezávat kód skupiny ani "Rozvrh" na začátku vlastního řádku
+                return offset === 0 ? match : '';
+            })
+            .trim();
+
+        // Zkontrolovat text za časovým rozsahem (pokud existuje), aby se nepletla data před časem
+        const timeMatch = cleaned.match(/\d{1,2}(?::\d{2})?\s*[–-]\s*\d{1,2}(?::\d{2})?/);
+        let tail = timeMatch ? cleaned.substring(timeMatch.index + timeMatch[0].length) : cleaned;
+        tail = tail
+            .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}:?|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh|[Aa]notace|[Oo]snova|[Vv]ýstupy|[Kk]líčová|[Ss]tudijní|[Dd]alší)[\s\S]*$/, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        if (tail.includes(',')) {
+            const valid = [];
+            for (const rawPart of tail.split(',')) {
+                const candidate = rawPart.replace(/\s+/g, ' ').trim();
+                if (!candidate || /\d/.test(candidate)) continue;
+                if (candidate.length < 3 || candidate.length > 45) continue;
+                if (!/^[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž.\-\s]+$/.test(candidate)) continue;
+                if (!/[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž]/.test(candidate)) continue;
+                if (/^(?:každ|lich|sud|ponděl|úter|střed|čtvrt|pát|sobot|neděl)/i.test(candidate)) continue;
+                valid.push(candidate);
             }
-            candidate = candidate
-                .replace(/(?:[A-Z0-9]{2,10}[a-z]{0,2}\/\d{1,3}|[Pp]ředpoklady|[Oo]mezení|[Rr]ozvrh).*/, '')
-                .trim();
-            if (candidate.length > 3 && candidate.length < 35 && !/\d/.test(candidate)) {
-                return candidate;
+            if (valid.length > 0) {
+                return valid.join(', ');
             }
         }
 
-        const nameMatch = line.match(/([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)/);
+        const nameMatch = tail.match(
+            /([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.(?:\s*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.)*\s*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+(?:-[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)?)/
+        );
         if (nameMatch) {
-            return nameMatch[1];
+            return nameMatch[1].replace(/\s+/g, ' ').trim();
         }
 
         return '';

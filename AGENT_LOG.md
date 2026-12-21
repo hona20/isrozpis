@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:47:59+01:00 (Gemini Execution)_
+_Aktualizováno: 2026-12-21T01:53:00+01:00 (Gemini Execution)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:47:59+01:00 (Gemini Execution)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:53:00+01:00] Gemini Execution | Oprava karty předmětu, čitelnosti modalů a zpevnění parseru vyučujících
+**Changed:** `public/planovac/{app.js,styles.css,index.html}` (`styles.css?v=52`, `app.js?v=50`), `extension/parser.js`, `tests/parser.test.mjs`, `public/downloads/isrozpis-rozsireni.zip`, `AGENT_LOG.md`.
+**Decisions:** Karta předmětu v postranním panelu rozdělena na 2-řádkovou hlavičku (`.subject-header-top` s plným názvem a viditelným tlačítkem `×` + `.subject-header-meta` se zkratkou a odznakem) a zalamovací čipy vyučujících bez ořezu; odstraněno emoji z jednoho vyučujícího a doplněno HTML escapování. U standardních modalů opravena chybějící proměnná `--white` (bílé `h2` v hlavičce), nastaveno neprůhledné pozadí s blur backdropem (bez prosvítání `LPAS` čipů v tématech `pink`/`ostrava`). `extractInstructor()` zpevněno o strip `[i]`, čtení za časem, příjmení s pomlčkou, více iniciál a více vyučujících oddělených čárkou.
+**Verified:** `npm.cmd run build:ext` + `npm.cmd test` 22/22 pass; vizuálně ověřeny oba `1280×800` Edge screenshoty (`preview-ostrava-sidebar-fixed.png`, `preview-ostrava-modal-fixed.png`). Zjištěno mimo rozsah: `DOSTUPNÉ SEMINÁŘE` v omezené výšce sidebaru zplošťují `.seminar-item` (`flex-shrink` uvnitř `overflow: hidden`).
+**Next:** Po deployi tohoto commitu potvrdit, že Pages deployment nese `FIO_EXCLUDE_TX_IDS` a `BONUS_UNLOCK_KEY_HASHES`, promazat `fio_cache_v2` a ověřit `/api/tampon-stats` (`0 Kč / 0`).
+**Status:** Done
 
 ### [2026-12-21T01:47:59+01:00] Gemini Execution | Vyřazení testovací 100 Kč platby z Tampon Counteru a zachování bonus SHA-256 klíče
 **Changed:** `functions/api/_fio.js`, `tests/fio.test.mjs`, `AGENT_LOG.md`; mimo git: Cloudflare Pages env `FIO_EXCLUDE_TX_IDS`, `BONUS_UNLOCK_KEY_HASHES` (production i preview) a promazání `fio_cache_v2`.

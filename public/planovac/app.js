@@ -757,25 +757,31 @@ function renderSubjectList() {
             item.type === 'seminar' && String(item.subjectId) === String(subject.id)
         );
 
+        const escHtml = (val) => String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        const escAttr = (val) => escHtml(val).replace(/"/g, '&quot;');
+
         // Get unique instructors for this subject's seminars
-        const instructors = [...new Set(subject.seminars?.map(s => s.instructor).filter(i => i) || [])];
+        const instructors = [...new Set((subject.seminars || []).map(s => String(s.instructor || '').trim()).filter(Boolean))];
         const selectedInstructors = AppState.subjectInstructors[subject.id] || [];
 
         // Build instructor checkboxes if more than 1 instructor
         let instructorCheckboxes = '';
         if (instructors.length > 1) {
             instructorCheckboxes = `
-                <div class="subject-instructor-checkboxes" data-subject-id="${subject.id}">
+                <div class="subject-instructor-checkboxes" data-subject-id="${escAttr(subject.id)}">
                     ${instructors.map(i => `
-                        <label class="instructor-checkbox">
-                            <input type="checkbox" value="${i}" ${selectedInstructors.includes(i) ? 'checked' : ''}>
-                            <span>${i}</span>
+                        <label class="instructor-checkbox" title="${escAttr(i)}">
+                            <input type="checkbox" value="${escAttr(i)}" ${selectedInstructors.includes(i) ? 'checked' : ''}>
+                            <span>${escHtml(i)}</span>
                         </label>
                     `).join('')}
                 </div>
             `;
         } else if (instructors.length === 1) {
-            instructorCheckboxes = `<span class="subject-instructor-single">👨‍🏫 ${instructors[0]}</span>`;
+            instructorCheckboxes = `<span class="subject-instructor-single" title="${escAttr(instructors[0])}">Vyučující: ${escHtml(instructors[0])}</span>`;
         }
 
         const isFirstYearSubject = isGroupLockActive() && matchFirstYearSubject(subject.name);
@@ -788,14 +794,18 @@ function renderSubjectList() {
         ` : '';
 
         return `
-        <div class="subject-item ${hasSeminar ? 'has-seminar' : ''}" data-subject-id="${subject.id}">
+        <div class="subject-item ${hasSeminar ? 'has-seminar' : ''}" data-subject-id="${escAttr(subject.id)}">
             <div class="subject-header">
-                <input type="color" class="subject-color-input" value="${subject.color}" title="Změnit barvu">
-                <span class="subject-name">${subject.name}</span>
-                <input type="text" class="subject-abbr-input" value="${getSubjectAbbreviation(subject.name, subject.id)}" maxlength="4" title="Zkratka">
-                ${lockIconHtml}
-                ${hasSeminar ? '<span class="subject-badge has-seminar-badge" title="Seminář vybrán"><img src="check_muni.png" alt="✓" style="width:13px;height:13px;display:block;"></span>' : `<span class="subject-badge">${(subject.seminars?.length || 0)} sem.</span>`}
-                <button class="subject-delete" title="Smazat předmět">×</button>
+                <div class="subject-header-top">
+                    <input type="color" class="subject-color-input" value="${escAttr(subject.color)}" title="Změnit barvu">
+                    <span class="subject-name" title="${escAttr(subject.name)}">${escHtml(subject.name)}</span>
+                    <button type="button" class="subject-delete" title="Smazat předmět" aria-label="Smazat předmět">&times;</button>
+                </div>
+                <div class="subject-header-meta">
+                    <input type="text" class="subject-abbr-input" value="${escAttr(getSubjectAbbreviation(subject.name, subject.id))}" maxlength="4" title="Zkratka">
+                    ${lockIconHtml}
+                    ${hasSeminar ? '<span class="subject-badge has-seminar-badge" title="Seminář vybrán"><img src="check_muni.png" alt="✓" style="width:13px;height:13px;display:block;"></span>' : `<span class="subject-badge">${(subject.seminars?.length || 0)} sem.</span>`}
+                </div>
             </div>
             ${instructorCheckboxes ? `<div class="subject-instructor-row">${instructorCheckboxes}</div>` : ''}
         </div>
