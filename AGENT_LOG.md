@@ -2,9 +2,9 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:11:30+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:13:39+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)), e-mail **`jan.zubik@isrozpis.cz`** je nastavený na příjem (Cloudflare Email Routing + Worker `isrozpis-email-forward` → `zubik.jan@seznam.cz` + `honza.zubik@gmail.com`) a má všechny MX/SPF/DKIM/DMARC/Brevo DNS záznamy v Cloudflare. Lokálně jsou hotové: světlý glassmorphism úvod, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i **růžová a modrá varianta loga, nápisu `RozpIS` a podpisu `By Honza Zubík`**, látková taštička v kartě podpory a opt-in funkce **Oblíbenost seminářů** na D1.
+**Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se právě nasazuje s kompletním novým designem: světlý glassmorphism úvod se samostatnou kartou podpory, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i růžová a modrá loga/nápis/podpis (`By Honza Zubík`), taštička `pink-pouch.png`, vysvětlení hashování, opt-in Oblíbenost seminářů na D1 a kontaktní e-mail **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail).
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:11:30+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:13:39+01:00] Gemini Neon | Kontaktní e-mail jan.zubik@isrozpis.cz na celém webu a push na origin/main
+**Changed:** `public/{index.html,navod/index.html,planovac/index.html,rozsireni/index.html,soukromi/index.html,assets/js/config.js}`, `AGENT_LOG.md`.
+**Decisions:** Všechny výskyty kontaktního e-mailu `honza.zubik@gmail.com` na webu přepsány na `jan.zubik@isrozpis.cz` (příjem běží přes `isrozpis-email-forward` na Seznam + Gmail). Push `main` na `origin/main` spouští auto-deploy na Cloudflare Pages se všemi změnami `d3da323..HEAD`.
+**Verified:** `npm.cmd test` + `git push origin main` + live HTTP 200 kontrola `isrozpis.pages.dev` provedena ihned po commitu.
+**Next:** Dokončit `authenticate` domény `isrozpis.cz` v Brevu po vypršení DNS cache; po schválení CWS doplnit `CWS_URL` do `public/assets/js/config.js`.
+**Status:** Done
 
 ### [2026-12-21T01:11:30+01:00] Gemini Neon | E-mail jan.zubik@isrozpis.cz (CF Email Routing + Brevo) a růžové/modré loga témat
 **Changed:** `public/planovac/{logo-pink.png,logo-ostrava.png,podpis-pink.png,podpis-ostrava.png,app.js,styles.css,index.html}` (`styles.css?v=51`, `app.js?v=49`), `AGENT_LOG.md`; mimo git: Cloudflare Email Routing + Worker `isrozpis-email-forward` + Brevo doména `isrozpis.cz` a odesílatel `id: 6`.

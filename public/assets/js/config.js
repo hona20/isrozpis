@@ -29,6 +29,6 @@
         STATS_ENDPOINT: '/api/tampon-stats',
         VERIFY_ENDPOINT: '/api/verify-donation',
         PURCHASES_URL: '/data/purchases.json',
-        CONTACT_EMAIL: 'honza.zubik@gmail.com'
+        CONTACT_EMAIL: 'jan.zubik@isrozpis.cz'
     };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
