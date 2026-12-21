@@ -320,6 +320,26 @@ function updateHeaderLogo(theme) {
     if (isLogo) {
         isLogo.src = theme === 'dark' ? 'images_dark.png?v=43' : 'images.png?v=43';
     }
+    const brandLogo = document.querySelector('.header-logo-img');
+    if (brandLogo) {
+        if (theme === 'pink') {
+            brandLogo.src = 'logo-pink.png?v=1';
+        } else if (theme === 'ostrava') {
+            brandLogo.src = 'logo-ostrava.png?v=1';
+        } else {
+            brandLogo.src = 'logo.png?v=43';
+        }
+    }
+    const sigImg = document.querySelector('.header-signature');
+    if (sigImg) {
+        if (theme === 'pink') {
+            sigImg.src = 'podpis-pink.png?v=1';
+        } else if (theme === 'ostrava') {
+            sigImg.src = 'podpis-ostrava.png?v=1';
+        } else {
+            sigImg.src = 'podpis.png?v=43';
+        }
+    }
 }
 
 function applyTheme(theme, options = {}) {

@@ -2514,6 +2514,14 @@ body {
     border-bottom: 1px solid rgba(150, 82, 105, 0.14);
 }
 
+[data-theme="pink"] .header-app-name {
+    color: #5c3042;
+}
+
+[data-theme="pink"] .header-app-name span {
+    color: #b56b84 !important;
+}
+
 [data-theme="pink"] .sidebar-section {
     background: rgba(255, 255, 255, 0.76);
     backdrop-filter: blur(16px) saturate(140%);
@@ -2747,6 +2755,14 @@ body {
 [data-theme="ostrava"] .header {
     background: rgba(250, 253, 254, 0.78);
     border-bottom: 1px solid rgba(0, 56, 94, 0.11);
+}
+
+[data-theme="ostrava"] .header-app-name {
+    color: #00385e;
+}
+
+[data-theme="ostrava"] .header-app-name span {
+    color: #009ec2 !important;
 }
 
 [data-theme="ostrava"] .sidebar-section {

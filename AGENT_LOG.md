@@ -2,9 +2,9 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:06:55+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:11:30+01:00 (Gemini Neon)_
 
-**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)); lokálně je připravený nový **světlý glassmorphism** úvod se samostatnou kartou podpory, obnovená kompletní **6-řádková mřížka rozvrhu** (viditelné `Reset` na `1280px`), střídmé kurátorované ikonky v záhlavích týdnů/karet + 4 jemné okrajové akcenty pod sklem (Růžové téma i Charita Ostrava bez jiskřičky u `!!!`), látková taštička `pink-pouch.png` v kartě podpory, texty v 1. osobě j. č. (Jan Zubík) a opt-in funkce **Oblíbenost seminářů** na **Cloudflare D1**.
+**Kde to stojí:** **`isrozpis.cz`** je živě na Cloudflare Pages ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)), e-mail **`jan.zubik@isrozpis.cz`** je nastavený na příjem (Cloudflare Email Routing + Worker `isrozpis-email-forward` → `zubik.jan@seznam.cz` + `honza.zubik@gmail.com`) a má všechny MX/SPF/DKIM/DMARC/Brevo DNS záznamy v Cloudflare. Lokálně jsou hotové: světlý glassmorphism úvod, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i **růžová a modrá varianta loga, nápisu `RozpIS` a podpisu `By Honza Zubík`**, látková taštička v kartě podpory a opt-in funkce **Oblíbenost seminářů** na D1.
 **Platná rozhodnutí:**
 - D-001: Samostatné čisté repo `C:\Users\zubik\Desktop\isrozpis` → GitHub `hona20/isrozpis` (`main`).
 - D-002: Úvodní stránka na `/` + interaktivní plánovač na `/planovac/` (rozšíření otevírá `/planovac/#import=...`).
@@ -14,7 +14,7 @@ _Aktualizováno: 2026-12-21T01:06:55+01:00 (Gemini Neon)_
 - D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
 - D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
-- Vyčkat na propagaci DNS zóny `isrozpis.cz` u CZ.NIC (a ověřit odebrání starého `KEYSET ID: WEDOS`).
+- E-mail `jan.zubik@isrozpis.cz`: příjem aktivní (`isrozpis-email-forward`), DNS záznamy v Cloudflare hotové (MX 3, sloučený SPF, DMARC, DKIM `brevo1`/`brevo2`, `brevo-code`); po doznění DNS cache zopakovat `authenticate` domény `isrozpis.cz` v Brevu (`id: 6b286e771b45a6c6890adda9`) a aktivovat odesílatele `id: 6`.
 - Chrome Web Store: v2.0.0 (`hljliphpknimjimdmikoepccppehohee`) **odesláno ke kontrole** (automatické publikování po schválení). Po schválení doplnit `CWS_URL = "https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee"` do `public/assets/js/config.js` a pushnout `main` (včetně lokálního commitu `d3da323`).
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:06:55+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:11:30+01:00] Gemini Neon | E-mail jan.zubik@isrozpis.cz (CF Email Routing + Brevo) a růžové/modré loga témat
+**Changed:** `public/planovac/{logo-pink.png,logo-ostrava.png,podpis-pink.png,podpis-ostrava.png,app.js,styles.css,index.html}` (`styles.css?v=51`, `app.js?v=49`), `AGENT_LOG.md`; mimo git: Cloudflare Email Routing + Worker `isrozpis-email-forward` + Brevo doména `isrozpis.cz` a odesílatel `id: 6`.
+**Decisions:** Příjem `jan.zubik@isrozpis.cz` směrován přes Email Worker `isrozpis-email-forward` na obě ověřené adresy (`zubik.jan@seznam.cz`, `honza.zubik@gmail.com`). Do Cloudflare zóny přidány `brevo1._domainkey`, `brevo2._domainkey` (CNAME, DNS only), `brevo-code:...` TXT, `_dmarc` TXT a sloučen jediný apex SPF (`include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`). Vygenerovány růžové a modré varianty loga a podpisu (`By Honza Zubík`) + přepínání v `updateHeaderLogo(theme)` a barvy nápisu `RozpIS`.
+**Verified:** Cloudflare `routingStatus: "ready"`, `mail` DNS 8/8 záznamů ověřeno (`1.1.1.1` i `8.8.8.8` vrací nové MX/SPF/CNAME/TXT, `8.8.8.8` má ale ještě v cache staré NS `ns.wedos.*`, takže Brevo `authenticate` zatím vrátilo `400` a `sender.active: false` — stačí ověřit po doznění cache). `npm.cmd test` 18/18 pass (248 ms); vizuálně ověřeny oba `1280×800` náhledy i všechny 4 PNG varianty log/podpisů.
+**Next:** Po doznění DNS cache dokončit `authenticate` domény v Brevu; na pokyn uživatele přepsat kontaktní e-mail na webu na `jan.zubik@isrozpis.cz` a pushnout `main` (`d3da323..HEAD`).
+**Status:** Done
 
 ### [2026-12-21T01:06:55+01:00] Gemini Neon | Kurátorované ikonky v záhlavích týdnů/karet a 4 jemné okrajové akcenty
 **Changed:** `public/assets/icons/{pink-bow,pink-tea,pink-moon,ostrava-tower,ostrava-hands,ostrava-tram,ostrava-heart}.png`, `public/planovac/{styles.css,index.html}` (`styles.css?v=50`), `AGENT_LOG.md`.
