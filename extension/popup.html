@@ -55,18 +55,6 @@
             color: var(--subtle);
             font-weight: 500;
         }
-        .local-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 10.5px;
-            font-weight: 500;
-            color: var(--muted);
-            background: var(--glass);
-            border: 1px solid rgba(17, 24, 28, 0.08);
-            border-radius: 999px;
-            padding: 3px 9px;
-        }
         .status-pill {
             display: flex;
             align-items: center;
@@ -158,10 +146,6 @@
             box-shadow: 0 6px 16px -8px rgba(10, 124, 36, 0.55);
         }
         .btn-primary:hover:not(:disabled) { background: var(--green-dark); }
-        .row-btns {
-            display: flex;
-            gap: 8px;
-        }
         .btn-secondary {
             background: var(--glass);
             color: var(--ink);
@@ -197,10 +181,6 @@
                 <div class="brand-sub">isrozpis.cz</div>
             </div>
         </a>
-        <span class="local-pill" title="Vše probíhá lokálně přímo v tvém prohlížeči">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Lokální
-        </span>
     </header>
 
     <div id="status" class="status-pill warning">
@@ -212,10 +192,7 @@
 
     <div class="actions">
         <button id="openPlannerBtn" class="btn btn-primary" disabled>Otevřít v plánovači</button>
-        <div class="row-btns">
-            <button id="scanBtn" class="btn btn-secondary">Načíst znovu</button>
-            <button id="copyJsonBtn" class="btn btn-secondary" disabled>Kopírovat JSON</button>
-        </div>
+        <button id="scanBtn" class="btn btn-secondary">Načíst znovu</button>
     </div>
 
     <footer class="footer">

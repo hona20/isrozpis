@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "RozpIS – Plánovač rozvrhu IS MUNI",
   "short_name": "RozpIS",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Načte přednášky a semináře ze stránky předmětu v IS MUNI jedním kliknutím do bezplatného plánovače isrozpis.cz. Vše běží lokálně.",
   "homepage_url": "https://isrozpis.cz",
   "permissions": [

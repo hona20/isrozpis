@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:17:03+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:19:28+01:00 (Gemini Neon)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se právě nasazuje s kompletním novým designem: světlý glassmorphism úvod se samostatnou kartou podpory, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i růžová a modrá loga/nápis/podpis (`By Honza Zubík`), taštička `pink-pouch.png`, vysvětlení hashování, opt-in Oblíbenost seminářů na D1 a kontaktní e-mail **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail).
 **Platná rozhodnutí:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:17:03+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:19:28+01:00] Gemini Neon | Vyčištění popupu rozšíření v2.0.1 (bez Kopírovat JSON a štítku Lokální, Katalog předmětu)
+**Changed:** `extension/{popup.html,popup.js,parser.js,manifest.json}`, `public/downloads/isrozpis-rozsireni.zip`, `chrome-web-store/isrozpis-chrome-web-store.zip`, `public/{navod,rozsireni}/index.html`, `chrome-web-store/LISTING.md`, `AGENT_LOG.md`.
+**Decisions:** Odstraněn štítek `Lokální` i tlačítko `Kopírovat JSON` z popupu (zůstala jen 2 čistá tlačítka na plnou šířku: `Otevřít v plánovači` a `Načíst znovu`). Uživatelské texty sjednoceny z „Informace o předmětu“ na „Katalog předmětu“ (regex na `<title>` v `parser.js` ponechán kvůli kompatibilitě s IS MUNI). Verze rozšíření zvednuta na `2.0.1` pro snadnou aktualizaci po schválení `2.0.0` v Chrome Web Store.
+**Verified:** `npm.cmd run build:ext` + `npm.cmd test` 18/18 pass; pushnuto na `origin/main`.
+**Next:** Po schválení `2.0.0` v Chrome Web Store doplnit `CWS_URL` do `public/assets/js/config.js` a volitelně nahrát připravený `2.0.1` ZIP jako update.
+**Status:** Done
 
 ### [2026-12-21T01:17:03+01:00] Gemini Neon | Symetrické zarovnání QR karet podpory a přesun Tampon Counteru pod ně
 **Changed:** `public/index.html`, `public/planovac/index.html`, `public/assets/js/support.js` (`support.js?v=7`), `public/assets/css/site.css` (`site.css?v=10`), `AGENT_LOG.md`.

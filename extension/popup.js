@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const scanBtn = document.getElementById('scanBtn');
     const openPlannerBtn = document.getElementById('openPlannerBtn');
-    const copyJsonBtn = document.getElementById('copyJsonBtn');
     const statusEl = document.getElementById('status');
     const subjectsEl = document.getElementById('subjects');
 
@@ -45,19 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    copyJsonBtn.addEventListener('click', () => {
-        if (!scannedSubject) return;
-        const json = JSON.stringify({ subjects: [scannedSubject] }, null, 2);
-        navigator.clipboard.writeText(json).then(() => {
-            setStatus('success', 'JSON zkopírován do schránky.');
-        }).catch(() => {
-            setStatus('error', 'Nepodařilo se zkopírovat do schránky.');
-        });
-    });
-
     function setButtonsEnabled(enabled) {
         openPlannerBtn.disabled = !enabled;
-        copyJsonBtn.disabled = !enabled;
     }
 
     function setStatus(type, message) {
@@ -128,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (activeTab.url && !activeTab.url.includes('is.muni.cz')) {
                 setStatus('warning', 'Otevři stránku předmětu v IS MUNI');
-                showHint('Jdi na is.muni.cz do sekce „Informace o předmětu“ a znovu klikni na ikonu RozpIS.');
+                showHint('Jdi na is.muni.cz do sekce „Katalog předmětu“ a znovu klikni na ikonu RozpIS.');
                 return;
             }
 
@@ -150,10 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     scannedKeyHash = response.keyHash || null;
                     displayResult(parsed.subject);
                     setButtonsEnabled(true);
-                    setStatus('success', 'Předmět načten lokálně — připraveno!');
+                    setStatus('success', 'Předmět načten — připraveno!');
                 } else {
                     setStatus('warning', 'Na této stránce nejsou data rozvrhu');
-                    showHint(parsed?.error || 'Otevři v IS MUNI stránku „Informace o předmětu“.');
+                    showHint(parsed?.error || 'Otevři v IS MUNI stránku „Katalog předmětu“.');
                 }
             });
         });

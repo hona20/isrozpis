@@ -17,7 +17,7 @@
 RozpIS je můj bezplatný nezávislý studentský nástroj (Jan Zubík), který ti pomůže poskládat si rozvrh na Masarykově univerzitě bez přepisování do Excelu.
 
 **Jak to funguje:**
-1. Otevři v IS MUNI stránku konkrétního předmětu (*Informace o předmětu*).
+1. Otevři v IS MUNI stránku konkrétního předmětu (*Katalog předmětu*).
 2. Klikni na ikonu rozšíření RozpIS.
 3. Rozšíření lokálně přečte rozpis přednášek a seminárních skupin a jedním kliknutím je otevře v plánovači na **isrozpis.cz/planovac/**.
 

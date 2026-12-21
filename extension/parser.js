@@ -274,7 +274,7 @@
         if (!subjectCode && lectures.length === 0 && seminars.length === 0) {
             return {
                 success: false,
-                error: 'Nenašla se data rozvrhu. Otevři v IS MUNI stránku „Informace o předmětu“.'
+                error: 'Nenašla se data rozvrhu. Otevři v IS MUNI stránku „Katalog předmětu“.'
             };
         }
 
