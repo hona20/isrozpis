@@ -1,8 +1,9 @@
 // Volitelná funkce „Oblíbenost seminářů“ (ve výchozím nastavení vypnutá).
-// - Čtení (GET /api/popularity) probíhá jen když je přepínač zapnutý.
-// - Ukládání (POST /api/popularity) probíhá výhradně při kliknutí na „Pro IS“ (#export-is-btn)
-//   a pouze pokud má uživatel přepínač zapnutý.
-// - Na UI se zobrazuje jen čistý spodní barevný proužek (bez čísel, procent nebo legendy prahů).
+// - Zájem se NEZOBRAZUJE v mřížce ani v seznamu seminářů.
+// - Odeslání i zobrazení (POST /api/popularity) probíhá výhradně při kliknutí na „Pro IS“ (#export-is-btn)
+//   a pouze pro skutečně vybrané seminární skupiny.
+// - API vrací jen hrubou úroveň (low | medium | high | full) bez čísel a procent
+//   a hlídá denní limit kontrol různých skupin proti proklikávání.
 
 (function () {
     'use strict';
@@ -11,12 +12,13 @@
     const CLIENT_KEY = 'isrozpis_pop_client';
     const SUBJECT_RX = /^[A-Z0-9_-]{2,20}$/i;
     const MAX_SUBJECTS = 25;
-    const DEFAULT_SEMINAR_CAPACITY = 24;
 
-    let lastFetchedSubjectsKey = '';
-    let lastData = null;
-    let lastCodeMap = new Map();
-    let lastCapacityMap = new Map();
+    const TIER_META = {
+        low: { cls: 'pop-low', label: 'Malý zájem' },
+        medium: { cls: 'pop-medium', label: 'Střední zájem' },
+        high: { cls: 'pop-high', label: 'Velký zájem' },
+        full: { cls: 'pop-full', label: 'Extrémní zájem' }
+    };
 
     function isOptedIn() {
         try {
@@ -34,6 +36,14 @@
                 localStorage.removeItem(OPTIN_KEY);
             }
         } catch {}
+    }
+
+    function escapeHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
     }
 
     function getOrCreateClientId() {
@@ -66,8 +76,10 @@
         return SUBJECT_RX.test(s) ? s : null;
     }
 
-    function removeAllBars() {
-        document.querySelectorAll('#seminar-list .popularity-bar, .cell-option .popularity-bar').forEach((el) => el.remove());
+    function clearExportBox(box) {
+        if (!box) return;
+        box.innerHTML = '';
+        box.classList.add('hidden');
     }
 
     function extractSnapshotPayload() {
@@ -76,7 +88,7 @@
         const placed = Array.isArray(snapshot?.placed) ? snapshot.placed : [];
 
         const codeMap = new Map();
-        const capacityMap = new Map();
+        const labelMap = new Map();
         const trackedSet = new Set();
 
         for (const subject of subjects) {
@@ -87,15 +99,8 @@
             if (subject.code != null) codeMap.set(String(subject.code), code);
             if (trackedSet.size < MAX_SUBJECTS) trackedSet.add(code);
 
-            const seminars = Array.isArray(subject.seminars) ? subject.seminars : [];
-            for (const sem of seminars) {
-                const grp = String(sem?.group || '').trim();
-                if (!grp) continue;
-                const cap = Number(sem?.capacity);
-                if (Number.isFinite(cap) && cap > 0) {
-                    capacityMap.set(`${code}|${grp}`, cap);
-                }
-            }
+            const label = String(subject.abbr || subject.name || code).trim();
+            labelMap.set(code, label);
         }
 
         const selectionMap = new Map();
@@ -115,7 +120,12 @@
             if (!trackedSet.has(subjectCode) && trackedSet.size < MAX_SUBJECTS) {
                 trackedSet.add(subjectCode);
             }
-            selectionMap.set(subjectCode, seminarGroup);
+            if (!labelMap.has(subjectCode)) {
+                labelMap.set(subjectCode, String(item.subjectName || subjectCode).trim());
+            }
+            if (!selectionMap.has(subjectCode)) {
+                selectionMap.set(subjectCode, seminarGroup);
+            }
             if (selectionMap.size >= MAX_SUBJECTS) break;
         }
 
@@ -124,82 +134,81 @@
             .sort((a, b) => a[0].localeCompare(b[0]))
             .map(([subjectCode, seminarGroup]) => ({ subjectCode, seminarGroup }));
 
-        lastCodeMap = codeMap;
-        lastCapacityMap = capacityMap;
-
         const keyHash = window.RozpisThemes?.getKeyHash?.() || null;
-        return { trackedSubjects, selections, keyHash };
+        return { trackedSubjects, selections, keyHash, labelMap };
     }
 
-    function classifyHeat(count, capacity) {
-        const cap = capacity > 0 ? capacity : DEFAULT_SEMINAR_CAPACITY;
-        const ratio = count / cap;
-        if (ratio >= 1.0) return { cls: 'pop-full', label: 'Extrémní zájem' };
-        if (ratio >= 0.75) return { cls: 'pop-high', label: 'Velký zájem' };
-        if (ratio >= 0.5) return { cls: 'pop-medium', label: 'Střední zájem' };
-        return { cls: 'pop-low', label: 'Malý zájem' };
-    }
-
-    function attachBarsToElements(elements, data) {
-        elements.forEach((el) => {
-            const rawSubjectId = el.dataset.subjectId;
-            const subjectCode = (rawSubjectId && lastCodeMap.get(String(rawSubjectId)))
-                || normalizeSubjectCode(rawSubjectId);
-            const seminarGroup = String(el.dataset.seminarGroup || '').trim();
-            if (!subjectCode || !seminarGroup) return;
-
-            const entry = data.subjects[subjectCode];
-            if (!entry || !entry.groups) return;
-
-            const count = Number(entry.groups[seminarGroup]) || 0;
-            const capacity = lastCapacityMap.get(`${subjectCode}|${seminarGroup}`) || DEFAULT_SEMINAR_CAPACITY;
-            const heat = classifyHeat(count, capacity);
-
-            const bar = document.createElement('div');
-            bar.className = `popularity-bar ${heat.cls}`;
-            bar.title = heat.label;
-            bar.setAttribute('aria-label', heat.label);
-            el.appendChild(bar);
-        });
-    }
-
-    function applyBars(data) {
-        removeAllBars();
-        if (!isOptedIn() || !data || !data.subjects) return;
-        attachBarsToElements(document.querySelectorAll('#seminar-list .seminar-item'), data);
-        attachBarsToElements(document.querySelectorAll('.cell-option'), data);
-    }
-
-    async function fetchReadOnly(force = false) {
-        if (!isOptedIn()) {
-            removeAllBars();
+    function renderPopularityBox(box, data, labelMap) {
+        if (!box) return;
+        const items = Array.isArray(data?.items) ? data.items : [];
+        if (items.length === 0) {
+            clearExportBox(box);
             return;
         }
-        const { trackedSubjects } = extractSnapshotPayload();
-        if (trackedSubjects.length === 0) {
-            removeAllBars();
-            return;
-        }
-        const key = trackedSubjects.join(',');
-        if (!force && key === lastFetchedSubjectsKey && lastData) {
-            applyBars(lastData);
-            return;
-        }
-        lastFetchedSubjectsKey = key;
 
-        try {
-            const res = await fetch(`/api/popularity?subjects=${encodeURIComponent(key)}`, { cache: 'no-store' });
-            if (!res.ok) return;
-            const data = await res.json();
-            lastData = data;
-            if (isOptedIn()) applyBars(data);
-        } catch {}
+        const rowsHtml = items.map((item) => {
+            const code = String(item?.subjectCode || '');
+            const group = String(item?.seminarGroup || '');
+            const subjLabel = labelMap.get(code) || code;
+
+            if (item?.status === 'rate_limited') {
+                return `
+                    <div class="export-pop-row is-limited">
+                        <div class="export-pop-meta">
+                            <span class="export-pop-group">${escapeHtml(group)}</span>
+                            <span class="export-pop-subject">${escapeHtml(subjLabel)}</span>
+                        </div>
+                        <span class="export-pop-limited">Limit kontrol vyčerpán</span>
+                    </div>
+                `;
+            }
+
+            const meta = TIER_META[item?.tier] || TIER_META.low;
+            return `
+                <div class="export-pop-row ${meta.cls}">
+                    <div class="export-pop-meta">
+                        <span class="export-pop-group">${escapeHtml(group)}</span>
+                        <span class="export-pop-subject">${escapeHtml(subjLabel)}</span>
+                    </div>
+                    <span class="export-pop-badge ${meta.cls}">
+                        <span class="export-pop-dot" aria-hidden="true"></span>
+                        ${escapeHtml(meta.label)}
+                    </span>
+                </div>
+            `;
+        }).join('');
+
+        const noteHtml = Number(data?.limitedCount) > 0
+            ? `<p class="export-pop-note">U označeného předmětu jsi za posledních 24 hodin vyčerpal(a) limit kontrol různých skupin (ochrana proti proklikávání). Seznam pro IS si můžeš dál normálně zkopírovat.</p>`
+            : '';
+
+        box.innerHTML = `
+            <div class="export-pop-title">Orientační zájem o vybrané semináře</div>
+            <div class="export-pop-list">${rowsHtml}</div>
+            ${noteHtml}
+        `;
+        box.classList.remove('hidden');
     }
 
     async function submitOnExport() {
-        if (!isOptedIn()) return;
-        const { trackedSubjects, selections, keyHash } = extractSnapshotPayload();
-        if (trackedSubjects.length === 0) return;
+        const box = document.getElementById('is-export-popularity');
+        if (!isOptedIn()) {
+            clearExportBox(box);
+            return;
+        }
+
+        const { trackedSubjects, selections, keyHash, labelMap } = extractSnapshotPayload();
+        if (trackedSubjects.length === 0) {
+            clearExportBox(box);
+            return;
+        }
+
+        if (selections.length > 0 && box) {
+            box.innerHTML = '<div class="export-pop-loading">Načítám orientační zájem o vybrané semináře…</div>';
+            box.classList.remove('hidden');
+        } else {
+            clearExportBox(box);
+        }
 
         try {
             const clientId = getOrCreateClientId();
@@ -213,12 +222,25 @@
                     selections
                 })
             });
-            if (!res.ok) return;
+            if (!res.ok) {
+                if (selections.length > 0 && box) {
+                    box.innerHTML = '<div class="export-pop-note">Zájem se teď nepodařilo načíst. Seznam pro IS si můžeš normálně zkopírovat.</div>';
+                    box.classList.remove('hidden');
+                }
+                return;
+            }
             const data = await res.json();
-            lastData = data;
-            lastFetchedSubjectsKey = trackedSubjects.join(',');
-            if (isOptedIn()) applyBars(data);
-        } catch {}
+            if (isOptedIn() && selections.length > 0) {
+                renderPopularityBox(box, data, labelMap);
+            } else {
+                clearExportBox(box);
+            }
+        } catch {
+            if (selections.length > 0 && box) {
+                box.innerHTML = '<div class="export-pop-note">Zájem se teď nepodařilo načíst. Seznam pro IS si můžeš normálně zkopírovat.</div>';
+                box.classList.remove('hidden');
+            }
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -226,6 +248,7 @@
         const infoBtn = document.getElementById('popularity-info-btn');
         const infoBox = document.getElementById('popularity-info-box');
         const exportBtn = document.getElementById('export-is-btn');
+        const exportPopBox = document.getElementById('is-export-popularity');
 
         // Výchozí stav je vždy vypnuto, dokud uživatel sám nezaškrtne
         if (toggle) {
@@ -233,12 +256,8 @@
             toggle.addEventListener('change', () => {
                 const enabled = Boolean(toggle.checked);
                 setOptedIn(enabled);
-                if (enabled) {
-                    fetchReadOnly(true);
-                } else {
-                    lastFetchedSubjectsKey = '';
-                    lastData = null;
-                    removeAllBars();
+                if (!enabled) {
+                    clearExportBox(exportPopBox);
                 }
             });
         }
@@ -262,24 +281,6 @@
             exportBtn.addEventListener('click', () => {
                 submitOnExport();
             });
-        }
-
-        window.addEventListener('isrozpis:schedule-rendered', () => {
-            if (!isOptedIn()) {
-                removeAllBars();
-                return;
-            }
-            const { trackedSubjects } = extractSnapshotPayload();
-            const key = trackedSubjects.join(',');
-            if (key && key !== lastFetchedSubjectsKey) {
-                fetchReadOnly(true);
-            } else if (lastData) {
-                applyBars(lastData);
-            }
-        });
-
-        if (isOptedIn()) {
-            fetchReadOnly(true);
         }
     });
 })();

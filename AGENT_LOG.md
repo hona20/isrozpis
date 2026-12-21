@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:57:55+01:00 (Gemini Execution)_
+_Aktualizováno: 2026-12-21T02:01:33+01:00 (Gemini Execution)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -11,7 +11,7 @@ _Aktualizováno: 2026-12-21T01:57:55+01:00 (Gemini Execution)_
 - D-003: Chrome rozšíření v2.0.0 je 100 % lokální a neobfuskované. Z UČO lokálně v `content.js` počítá jen jednosměrný SHA-256 klíč (`isrozpis-pink-key:`); surové UČO nikdy neopouští `content.js`.
 - D-004: Tampon Counter na samostatném Fio účtu `2803688362/2010` se obnovuje striktně 1× za 30 min; `POST /api/verify-donation` přijímá výhradně 64-hex `keyHash` a má min. 45s odstup od Fio API (`fio_cache_v2`). Volitelné Pages env `FIO_EXCLUDE_TX_IDS` (ID pohybu `column22.value`) vyřadí testovací transakce z počítadla a `BONUS_UNLOCK_KEY_HASHES` udrží vybrané 64-hex SHA-256 otisky odemčené bez ukládání čitelného UČO do gitu.
 - D-005: Charita Ostrava používá hlavní darovací účet `19-6352520277/0100` (KB Ostrava) s VS `11163` (Hospic sv. Lukáše) v QR kódu jako čistý přímý dar bez odemykání tématu ani evidence.
-- D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), max 1 hlas na předmět a rok, IP cap 5 unikátních hlasů na předmět.
+- D-007: Anonymní oblíbenost seminářů běží na Cloudflare D1 (`isrozpis-popularity`, `eu`, `POPULARITY_DB`, `ACADEMIC_YEAR=2026/2027`) — v defaultu vypnutá (opt-in), zobrazuje se jen po kliknutí na „Pro IS“ uvnitř exportního modalu a jen pro vybrané skupiny jako hrubá úroveň (`low`/`medium`/`high`/`full`, pevná kapacita 24, bez přesných počtů). `GET /api/popularity` vrací `405`. Anti-probing přes tabulku `seminar_probe_log`: max 1 skupina/předmět/POST, max 3 různé skupiny/hlasující/24 h (opakovaný dotaz na stejnou skupinu zdarma), max 8 různých skupin/IP/24 h, odebrání semináře nemaže probe log; max 5 unikátních hlasujících/IP/předmět.
 - D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 **Otevřené / další kroky:**
 - Chrome Web Store: v2.0.1 (`hljliphpknimjimdmikoepccppehohee`) **odesláno ke kontrole** (předchozí `v2.0.0` zrušena, popis upraven na *Katalog předmětu*). Po schválení doplnit `CWS_URL = "https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee"` do `public/assets/js/config.js` a volitelně nahrát `v2.0.2` ZIP (zpevněný parser + přesnější čtení UČO z horní lišty).
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:57:55+01:00 (Gemini Execution)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T02:01:33+01:00] Gemini Execution | Oblíbenost seminářů jen při kliknutí na Pro IS + anti-probing ochrana v D1
+**Changed:** `functions/api/{_popularity.js,popularity.js}`, `public/planovac/{index.html,popularity-addon.js,styles.css}` (`styles.css?v=54`, `popularity-addon.js?v=3`), `tests/popularity.test.mjs`, `AGENT_LOG.md`; mimo git: D1 tabulka `seminar_probe_log` + indexy `idx_probe_voter_window`, `idx_probe_ip_window`.
+**Decisions:** D-007 rozšířeno — odstraněny proužky oblíbenosti z mřížky a seznamu seminářů, `GET /api/popularity` vypnuto (`405`). Zájem se načítá a zobrazuje výhradně uvnitř `#is-export-modal` po kliknutí na „Pro IS“ a jen pro aktuálně vybranou skupinu jako hrubá úroveň (`low`/`medium`/`high`/`full`, serverová kapacita 24, bez čísel a bez cizích skupin). Proti proklikávání skupin nasazen 24h limit v `seminar_probe_log`: max 1 skupina na předmět v jednom POSTu, max 3 různé skupiny na hlasujícího (opakovaná kontrola stejné skupiny zdarma) a max 8 různých skupin na IP za 24 h; odebrání semináře nemaže `seminar_probe_log`. `Zkopírovat seznam` funguje vždy.
+**Verified:** D1 migrace ověřena přes `sqlite_master`; `npm.cmd test` 26/26 pass; vizuálně ověřen screenshot `#is-export-modal` (`preview-export-popularity.png`).
+**Next:** Ověřit živě `GET https://isrozpis.cz/api/popularity?subjects=MP810Zk` → HTTP 405.
+**Status:** Done
 
 ### [2026-12-21T01:57:55+01:00] Gemini Execution | Uzavření obou bypassů pro odemčení Růžového tématu
 **Changed:** `public/planovac/{app.js,themes-addon.js,index.html}` (`app.js?v=51`, `themes-addon.js?v=6`, `support.js?v=9`), `public/assets/js/support.js`, `public/index.html`, `AGENT_LOG.md`.

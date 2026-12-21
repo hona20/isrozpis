@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=53">
+    <link rel="stylesheet" href="styles.css?v=54">
     <link rel="stylesheet" href="/assets/css/site.css?v=10">
 </head>
 
@@ -142,7 +142,7 @@
                 </h2>
                 <div class="sidebar-section-body">
                     <div id="popularity-info-box" class="popularity-info-box hidden">
-                        Ve výchozím nastavení je vypnuto. Když to zapneš, při kliknutí na Pro IS se anonymně uloží tvoje vybrané semináře a u skupin uvidíš barvou, jak velký o ně letos je zájem. Cílem není zkoumat, kdo si co registruje — díky hashování to sám ani nevidím, vidím jen počty. Jde jen o to udělat si představu, kolik lidí skupinu zvažuje, ať líp víš, jak velká klikačka tě čeká.
+                        Ve výchozím nastavení je vypnuto. Když to zapneš, po kliknutí na Pro IS se anonymně uloží tvoje vybrané semináře a v okně pro IS se ti ukáže barvou, jak velký je zrovna o ně letos zájem. Cílem není zkoumat, kdo si co registruje — díky hashování to sám ani nevidím, vidím jen počty. Jde jen o to udělat si představu, jak velká klikačka tě čeká.
                     </div>
                     <label class="popularity-toggle">
                         <input type="checkbox" id="popularity-toggle">
@@ -374,6 +374,7 @@
                 <div class="share-link-container" style="flex-direction: column; align-items: stretch; gap: 10px;">
                     <textarea id="is-export-text" readonly
                         style="min-height: 150px; width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px; font-family: monospace; resize: vertical;"></textarea>
+                    <div id="is-export-popularity" class="export-popularity-box hidden" aria-live="polite"></div>
                     <button id="copy-is-export-btn" class="btn btn-primary btn-large">Zkopírovat seznam</button>
                     <div class="export-support-tip">
                         Ušetřil ti RozpIS čas? Je zdarma — můžeš
@@ -440,7 +441,7 @@
     <script src="/assets/js/tampon-counter.js?v=3"></script>
     <script src="/assets/js/support.js?v=9"></script>
     <script src="themes-addon.js?v=6"></script>
-    <script src="popularity-addon.js?v=2"></script>
+    <script src="popularity-addon.js?v=3"></script>
 </body>
 
 </html>

@@ -3209,3 +3209,168 @@ body {
     background: #000000;
     box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.28);
 }
+
+/* --- Orientační zájem uvnitř modalu "Pro IS" --- */
+.export-popularity-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-stripe);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.export-popularity-box.hidden {
+    display: none;
+}
+
+[data-theme="dark"] .export-popularity-box {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-dark);
+}
+
+.export-pop-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.01em;
+}
+
+.export-pop-loading {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.export-pop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.export-pop-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+[data-theme="dark"] .export-pop-row {
+    background: #161b25;
+    border-color: var(--border-dark);
+}
+
+.export-pop-row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: transparent;
+}
+
+.export-pop-row.pop-low::after {
+    background: #16a34a;
+}
+
+.export-pop-row.pop-medium::after {
+    background: #ea580c;
+}
+
+.export-pop-row.pop-high::after {
+    background: #dc2626;
+}
+
+.export-pop-row.pop-full::after {
+    background: #11181c;
+}
+
+[data-theme="dark"] .export-pop-row.pop-full::after {
+    background: #e2e8f0;
+}
+
+.export-pop-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.export-pop-group {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    white-space: nowrap;
+}
+
+.export-pop-subject {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.export-pop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.export-pop-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.export-pop-badge.pop-low .export-pop-dot {
+    background: #16a34a;
+}
+
+.export-pop-badge.pop-medium .export-pop-dot {
+    background: #ea580c;
+}
+
+.export-pop-badge.pop-high .export-pop-dot {
+    background: #dc2626;
+}
+
+.export-pop-badge.pop-full .export-pop-dot {
+    background: #11181c;
+}
+
+[data-theme="dark"] .export-pop-badge.pop-full .export-pop-dot {
+    background: #e2e8f0;
+}
+
+.export-pop-row.is-limited {
+    opacity: 0.85;
+}
+
+.export-pop-limited {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.export-pop-note {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
