@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:13:39+01:00 (Gemini Neon)_
+_Aktualizováno: 2026-12-21T01:17:03+01:00 (Gemini Neon)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) se právě nasazuje s kompletním novým designem: světlý glassmorphism úvod se samostatnou kartou podpory, obnovená 6-řádková mřížka rozvrhu, kurátorované ikonky i růžová a modrá loga/nápis/podpis (`By Honza Zubík`), taštička `pink-pouch.png`, vysvětlení hashování, opt-in Oblíbenost seminářů na D1 a kontaktní e-mail **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail).
 **Platná rozhodnutí:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:13:39+01:00 (Gemini Neon)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:17:03+01:00] Gemini Neon | Symetrické zarovnání QR karet podpory a přesun Tampon Counteru pod ně
+**Changed:** `public/index.html`, `public/planovac/index.html`, `public/assets/js/support.js` (`support.js?v=7`), `public/assets/css/site.css` (`site.css?v=10`), `AGENT_LOG.md`.
+**Decisions:** V obou modalech podpory (`#home-support-modal` i `#support-modal`) přesunut Tampon Counter pod QR karty. V kartě `tampon` přesunut volitelný vstup UČO (VS) pod `.bank-meta` do `.unlock-box` a zkrácen placeholder, aby se neořezával. Přidán `min-height: 62px` pro `.sc-desc` na desktopu — všechny prvky od nadpisů přes pilulky částek, QR kódy až po 3 řádky údajů lícují na pixel.
+**Verified:** `npm.cmd test` 18/18 pass (232 ms); vizuálně ověřen lokální `1280×1040` screenshot (`preview-support-aligned.png`).
+**Next:** Po schválení rozšíření `hljliphpknimjimdmikoepccppehohee` v Chrome Web Store doplnit `CWS_URL` do `public/assets/js/config.js`.
+**Status:** Done
 
 ### [2026-12-21T01:13:39+01:00] Gemini Neon | Kontaktní e-mail jan.zubik@isrozpis.cz na celém webu a push na origin/main
 **Changed:** `public/{index.html,navod/index.html,planovac/index.html,rozsireni/index.html,soukromi/index.html,assets/js/config.js}`, `AGENT_LOG.md`.

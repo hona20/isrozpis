@@ -337,7 +337,13 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
-    margin-top: 18px;
+    margin-top: 0;
+}
+
+@media (min-width: 741px) {
+    .support-card .sc-desc {
+        min-height: 62px;
+    }
 }
 
 @media (max-width: 820px) {
@@ -1428,12 +1434,10 @@ body.split-home-body.has-modal-open {
     margin: 0;
     border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.92);
-    background: linear-gradient(
-        135deg,
-        rgba(248, 236, 241, 0.78) 0%,
-        rgba(255, 255, 255, 0.82) 50%,
-        rgba(235, 246, 251, 0.78) 100%
-    );
+    background: linear-gradient(135deg,
+            rgba(248, 236, 241, 0.78) 0%,
+            rgba(255, 255, 255, 0.82) 50%,
+            rgba(235, 246, 251, 0.78) 100%);
     backdrop-filter: blur(20px) saturate(155%);
     -webkit-backdrop-filter: blur(20px) saturate(155%);
     box-shadow:
@@ -1757,6 +1761,7 @@ body.split-home-body.has-modal-open {
     .split-left {
         justify-content: center;
     }
+
     .split-left-inner {
         text-align: center;
     }
@@ -1773,6 +1778,7 @@ body.split-home-body.has-modal-open {
     .split-right-inner {
         margin: 0 auto;
     }
+
     .split-card {
         padding: 28px 22px 24px;
     }
@@ -1785,6 +1791,7 @@ body.split-home-body.has-modal-open {
     .split-support-title {
         white-space: normal;
     }
+
     .rz-modal-head {
         padding: 18px 20px 14px;
     }

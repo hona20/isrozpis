@@ -126,11 +126,6 @@
                         <span>Kč</span>
                     </div>
 
-                    <div class="uco-vs-field">
-                        <label for="support-uco-vs-${inPlanner ? 'modal' : 'home'}">Variabilní symbol — tvoje UČO (volitelné)</label>
-                        <input id="support-uco-vs-${inPlanner ? 'modal' : 'home'}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Např. 512345 — jen pro odemčení Růžového tématu" data-uco-vs-input>
-                    </div>
-
                     <div class="qr-box" data-qr-box="tampon">
                         <div class="qr-placeholder">Připravuji QR kód…</div>
                     </div>
@@ -138,6 +133,10 @@
                     <div class="bank-meta" data-meta="tampon"></div>
 
                     <div class="unlock-box">
+                        <div class="uco-vs-field">
+                            <label for="support-uco-vs-${inPlanner ? 'modal' : 'home'}">Variabilní symbol — tvoje UČO (volitelné)</label>
+                            <input id="support-uco-vs-${inPlanner ? 'modal' : 'home'}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="Např. 512345 (jen pro Růžové téma)" data-uco-vs-input>
+                        </div>
                         <div class="unlock-actions">
                             ${inPlanner
                                 ? `<button type="button" class="btn-rz btn-pink" data-verify-pink>${pinkUnlocked ? 'Zapnout Růžové téma' : 'Ověřit a odemknout Růžové'}</button>`
