@@ -2433,15 +2433,75 @@ body {
 [data-theme="pink"] body::after {
     content: '';
     position: fixed;
-    right: 26px;
-    bottom: 20px;
-    width: 92px;
-    height: 92px;
-    background: url('/assets/icons/pink-daisy.png') center / contain no-repeat;
-    opacity: 0.24;
-    transform: rotate(-8deg);
+    inset: 0;
+    background-image:
+        url('/assets/icons/pink-daisy.png'),
+        url('/assets/icons/pink-heart.png'),
+        url('/assets/icons/pink-tea.png'),
+        url('/assets/icons/pink-bow.png');
+    background-position:
+        right 28px bottom 20px,
+        right 28px top 78px,
+        left 22px bottom 22px,
+        left 18px top 48%;
+    background-size:
+        88px 88px,
+        64px 64px,
+        72px 72px,
+        66px 66px;
+    background-repeat: no-repeat;
+    opacity: 0.28;
     pointer-events: none;
     z-index: 0;
+}
+
+/* Střídmé kreativní ikonky v záhlavích týdnů a postranního panelu — Růžové téma */
+[data-theme="pink"] .schedule-week:has(#schedule-grid-odd) .week-title::after,
+[data-theme="pink"] .schedule-week:has(#schedule-grid-even) .week-title::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+[data-theme="pink"] .schedule-week:has(#schedule-grid-odd) .week-title::after {
+    background-image: url('/assets/icons/pink-daisy.png');
+}
+
+[data-theme="pink"] .schedule-week:has(#schedule-grid-even) .week-title::after {
+    background-image: url('/assets/icons/pink-moon.png');
+}
+
+[data-theme="pink"] .sidebar-section:first-of-type h2,
+[data-theme="pink"] .sidebar-section:last-of-type h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+[data-theme="pink"] .sidebar-section:first-of-type h2::after,
+[data-theme="pink"] .sidebar-section:last-of-type h2::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.88;
+    flex-shrink: 0;
+}
+
+[data-theme="pink"] .sidebar-section:first-of-type h2::after {
+    background-image: url('/assets/icons/pink-bow.png');
+}
+
+[data-theme="pink"] .sidebar-section:last-of-type h2::after {
+    background-image: url('/assets/icons/pink-tea.png');
 }
 
 [data-theme="pink"] .sidebar,
@@ -2605,15 +2665,78 @@ body {
 [data-theme="ostrava"] body::after {
     content: '';
     position: fixed;
-    right: 26px;
-    bottom: 20px;
-    width: 96px;
-    height: 96px;
-    background: url('/assets/icons/ostrava-excl.png') center / contain no-repeat;
-    opacity: 0.16;
-    transform: rotate(-4deg);
+    inset: 0;
+    background-image:
+        url('/assets/icons/ostrava-excl.png'),
+        url('/assets/icons/ostrava-ambulance.png'),
+        url('/assets/icons/ostrava-tower.png'),
+        url('/assets/icons/ostrava-heart.png');
+    background-position:
+        right 28px bottom 20px,
+        right 28px top 78px,
+        left 22px bottom 22px,
+        left 18px top 48%;
+    background-size:
+        92px 92px,
+        74px 74px,
+        74px 74px,
+        66px 66px;
+    background-repeat: no-repeat;
+    opacity: 0.24;
     pointer-events: none;
     z-index: 0;
+}
+
+/* Střídmé kreativní ikonky v záhlavích týdnů a postranního panelu — Charita Ostrava */
+[data-theme="ostrava"] .schedule-week:has(#schedule-grid-odd) .week-title::after,
+[data-theme="ostrava"] .schedule-week:has(#schedule-grid-even) .week-title::after {
+    content: '';
+    margin-left: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    flex-shrink: 0;
+}
+
+[data-theme="ostrava"] .schedule-week:has(#schedule-grid-odd) .week-title::after {
+    width: 26px;
+    height: 26px;
+    background-image: url('/assets/icons/ostrava-tram.png');
+    opacity: 0.9;
+}
+
+[data-theme="ostrava"] .schedule-week:has(#schedule-grid-even) .week-title::after {
+    width: 22px;
+    height: 22px;
+    background-image: url('/assets/icons/ostrava-excl.png');
+    opacity: 0.88;
+}
+
+[data-theme="ostrava"] .sidebar-section:first-of-type h2,
+[data-theme="ostrava"] .sidebar-section:last-of-type h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+[data-theme="ostrava"] .sidebar-section:first-of-type h2::after,
+[data-theme="ostrava"] .sidebar-section:last-of-type h2::after {
+    content: '';
+    width: 22px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.88;
+    flex-shrink: 0;
+}
+
+[data-theme="ostrava"] .sidebar-section:first-of-type h2::after {
+    background-image: url('/assets/icons/ostrava-tower.png');
+}
+
+[data-theme="ostrava"] .sidebar-section:last-of-type h2::after {
+    background-image: url('/assets/icons/ostrava-hands.png');
 }
 
 [data-theme="ostrava"] .sidebar,
