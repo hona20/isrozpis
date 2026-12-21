@@ -428,8 +428,13 @@ a:hover {
     padding: var(--s-sm);
 }
 
+.sidebar-section:not(.seminars-section) {
+    flex-shrink: 0;
+}
+
 .seminars-section {
     flex: 1;
+    min-height: 200px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -707,6 +712,7 @@ a:hover {
 .seminar-item {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     gap: 2px;
     padding: var(--s-xs) var(--s-sm);
     background: var(--bg-white);

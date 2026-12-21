@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-21T01:53:00+01:00 (Gemini Execution)_
+_Aktualizováno: 2026-12-21T01:54:40+01:00 (Gemini Execution)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -22,6 +22,13 @@ _Aktualizováno: 2026-12-21T01:53:00+01:00 (Gemini Execution)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-21T01:54:40+01:00] Gemini Execution | Trvalé uložení FIO_EXCLUDE_TX_IDS a oprava zplošťování seznamu seminářů
+**Changed:** `wrangler.jsonc`, `public/planovac/styles.css`, `public/planovac/index.html` (`styles.css?v=53`), `AGENT_LOG.md`; mimo git: `BONUS_UNLOCK_KEY_HASHES` uloženo jako Cloudflare Pages `secret_text` (`production` i `preview`).
+**Decisions:** `wrangler.jsonc` přepisuje při každém deployi všechny `plain_text` proměnné projektu, zatímco `secret_text` zachovává — proto `FIO_EXCLUDE_TX_IDS` (`28015231316`) přidáno do `wrangler.jsonc` a `BONUS_UNLOCK_KEY_HASHES` převedeno na Pages `secret_text`. U `.seminar-item` a `.sidebar-section:not(.seminars-section)` přidáno `flex-shrink: 0` (+ `min-height: 200px` pro `.seminars-section`), aby se 20 seminářů v postranním panelu nezplošťovalo.
+**Verified:** `npm.cmd test` 22/22 pass; Pages `PATCH` potvrdil `BONUS_UNLOCK_KEY_HASHES`, `FIO_API_TOKEN` i `POPULARITY_SALT` jako `secret_text`.
+**Next:** Ověřit živé `/api/tampon-stats` (`0 Kč / 0`) a `/api/verify-donation` po deployi tohoto commitu a promazání `fio_cache_v2`.
+**Status:** Done
 
 ### [2026-12-21T01:53:00+01:00] Gemini Execution | Oprava karty předmětu, čitelnosti modalů a zpevnění parseru vyučujících
 **Changed:** `public/planovac/{app.js,styles.css,index.html}` (`styles.css?v=52`, `app.js?v=50`), `extension/parser.js`, `tests/parser.test.mjs`, `public/downloads/isrozpis-rozsireni.zip`, `AGENT_LOG.md`.

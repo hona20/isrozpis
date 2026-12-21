@@ -8,7 +8,8 @@
     "TAMPON_ACCOUNT": "2803688362/2010",
     "GOAL_STEP_CZK": "1000",
     "THEME_UNLOCK_MIN_CZK": "100",
-    "ACADEMIC_YEAR": "2026/2027"
+    "ACADEMIC_YEAR": "2026/2027",
+    "FIO_EXCLUDE_TX_IDS": "28015231316"
   },
   // Po vytvoření KV namespace v Cloudflare Dashboardu (např. isrozpis-tampon-kv)
   // doplň reálné ID a v Pages Settings → Environment variables přidej secret FIO_API_TOKEN.
