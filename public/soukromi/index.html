@@ -71,11 +71,18 @@
                 <li>Dary na Charitu Ostrava jdou přímo na <code>19-6352520277/0100</code> u Komerční banky úplně mimo můj účet a nijak je neeviduji ani neověřuji.</li>
             </ul>
 
+            <h2>5. Měření návštěvnosti webu</h2>
+            <ul>
+                <li>Na webu isrozpis.cz používám <strong>Cloudflare Web Analytics</strong>: vidím souhrnné počty návštěv a zobrazení stránek, odkud lidé přišli, zemi a typ prohlížeče a zařízení, a jak rychle se stránky načítají.</li>
+                <li>Nepoužívá cookies ani <code>localStorage</code>. Část adresy za <code>?</code> a <code>#</code> se neodesílá, takže se do statistik nedostane tvůj rozvrh ani žádný klíč.</li>
+                <li>Rozšíření RozpIS tím nic neměří.</li>
+            </ul>
+
             <hr class="doc-divider">
 
             <h2>Privacy Policy Summary (EN)</h2>
             <p>
-                <strong>RozpIS – IS MUNI Schedule Planner</strong> is an independent student project by Jan Zubík. It does not store, sell, or transmit raw student IDs (UČO), names, or browsing data. When triggered on an <code>is.muni.cz</code> course page, the extension parses timetable details locally and computes a one-way SHA-256 hash of the student ID in the browser solely to check eligibility for an optional Pink theme. The raw UČO never leaves the content script. An optional seminar popularity feature is disabled by default; when enabled, it stores only anonymous interest counts for the current academic year without UČO or personal data, with basic protection against duplicate votes. Only donors who voluntarily enter their UČO as a payment variable symbol have its SHA-256 hash stored in the cache to unlock the theme.
+                <strong>RozpIS – IS MUNI Schedule Planner</strong> is an independent student project by Jan Zubík. It does not store, sell, or transmit raw student IDs (UČO), names, or browsing data. When triggered on an <code>is.muni.cz</code> course page, the extension parses timetable details locally and computes a one-way SHA-256 hash of the student ID in the browser solely to check eligibility for an optional Pink theme. The raw UČO never leaves the content script. An optional seminar popularity feature is disabled by default; when enabled, it stores only anonymous interest counts for the current academic year without UČO or personal data, with basic protection against duplicate votes. Only donors who voluntarily enter their UČO as a payment variable symbol have its SHA-256 hash stored in the cache to unlock the theme. The website (not the extension) uses cookieless Cloudflare Web Analytics for aggregate traffic statistics; URL query strings and fragments are not sent.
             </p>
 
             <h2>Kontakt</h2>

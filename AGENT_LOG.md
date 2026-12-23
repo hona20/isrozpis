@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-23T16:31:19+01:00 (claude-sonnet-5-6)_
+_Aktualizováno: 2026-12-23T16:33:07+01:00 (claude-sonnet-5-6)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -24,6 +24,13 @@ _Aktualizováno: 2026-12-23T16:31:19+01:00 (claude-sonnet-5-6)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-23T16:33:07+01:00] claude-sonnet-5-6 | Web Analytics v zásadách soukromí
+**Changed:** public/soukromi/index.html (oddíl 5 + věta v EN shrnutí).
+**Decisions:** Cloudflare Web Analytics pro isrozpis.cz už bylo zapnuté (RUM site `e980aa448d734b0a82bb11285b219ed6`, auto_install), v účtu se nic neměnilo. Počítání použití (události) uživatel nevybral.
+**Verified:** GraphQL rumPageloadEvents: data 20.–23. 12.; beacon.min.js maže z URL hash i query; `npm.cmd test`.
+**Next:** push do `main` (zatím nenasazeno).
+**Status:** Done (nenasazeno)
 
 ### [2026-12-23T16:31:19+01:00] claude-sonnet-5-6 | Nasazení odkazu na video
 **Changed:** push `03cc202` do `main` se souhlasem uživatele
