@@ -6,7 +6,7 @@
         SITE_URL: 'https://isrozpis.cz',
         PLANNER_PATH: '/planovac/',
         // Po natočení stačí vložit odkaz na video (YouTube, Vimeo apod.).
-        VIDEO_URL: '',
+        VIDEO_URL: 'https://youtu.be/lMrw_Nvt8q0',
         // Jediný způsob instalace rozšíření (odkaz je i v /rozsireni/ a /_redirects).
         CWS_URL: 'https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee',
 
