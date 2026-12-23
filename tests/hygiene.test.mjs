@@ -61,7 +61,7 @@ test('extension manifest is clean MV3 without background, offscreen or external 
 });
 
 test('built ZIP exists and contains only clean forward-slash entries', () => {
-    const zipPath = path.join(ROOT, 'public', 'downloads', 'isrozpis-rozsireni.zip');
+    const zipPath = path.join(ROOT, 'chrome-web-store', 'isrozpis-chrome-web-store.zip');
     assert.ok(fs.existsSync(zipPath), 'ZIP file missing — run npm run build:ext');
     const buf = fs.readFileSync(zipPath);
 
@@ -89,4 +89,13 @@ test('built ZIP exists and contains only clean forward-slash entries', () => {
     assert.ok(names.includes('icons/icon128.png'));
     assert.ok(!names.some((n) => n.includes('background.js') || n.includes('offscreen')));
     assert.ok(!names.some((n) => n.includes('\\')), 'ZIP must use forward slashes');
+});
+
+test('extension installs only from Chrome Web Store: no public ZIP, old URL redirects', () => {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'downloads', 'isrozpis-rozsireni.zip')));
+    const redirects = fs.readFileSync(path.join(ROOT, 'public', '_redirects'), 'utf8');
+    assert.match(redirects, /^\/downloads\/isrozpis-rozsireni\.zip https:\/\/chromewebstore\.google\.com\//m);
+    const page = fs.readFileSync(path.join(ROOT, 'public', 'rozsireni', 'index.html'), 'utf8');
+    assert.ok(page.includes('https://chromewebstore.google.com/detail/'));
+    assert.ok(!page.includes('.zip'));
 });

@@ -7,10 +7,8 @@
         PLANNER_PATH: '/planovac/',
         // Po natočení stačí vložit odkaz na video (YouTube, Vimeo apod.).
         VIDEO_URL: '',
-        // Po schválení v Chrome Web Store stačí vložit URL (např. https://chromewebstore.google.com/detail/...)
-        CWS_URL: '',
-        EXTENSION_ZIP_URL: '/downloads/isrozpis-rozsireni.zip',
-        EXTENSION_VERSION: '2.0.2',
+        // Jediný způsob instalace rozšíření (odkaz je i v /rozsireni/ a /_redirects).
+        CWS_URL: 'https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee',
 
         // Samostatný účet jen na tampony (dedikovaný pro isrozpis.cz).
         TAMPON_ACCOUNT_FALLBACK: '2803688362/2010',

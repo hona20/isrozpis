@@ -1,4 +1,4 @@
-// Sestaví čisté, neobfuskované ZIP balíčky rozšíření s POSIX cestami ("/"),
+// Sestaví čistý, neobfuskovaný ZIP rozšíření pro nahrání do Chrome Web Store s POSIX cestami ("/"),
 // aby 100 % fungovaly v Chrome i Chrome Web Store na všech OS.
 // Bez externích závislostí (používá vestavěný node:zlib).
 
@@ -11,7 +11,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const EXT_DIR = path.join(ROOT, 'extension');
 const OUTPUTS = [
-    path.join(ROOT, 'public', 'downloads', 'isrozpis-rozsireni.zip'),
     path.join(ROOT, 'chrome-web-store', 'isrozpis-chrome-web-store.zip')
 ];
 

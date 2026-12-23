@@ -7,7 +7,7 @@
 node_modules/
 .wrangler/
 
-# Chrome Web Store pracovní ZIP (webový ZIP v public/downloads/ necháváme v gitu pro zero-build deploy)
+# Chrome Web Store pracovní ZIP
 chrome-web-store/*.zip
 
 # OS junk

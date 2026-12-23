@@ -5,11 +5,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-/downloads/isrozpis-rozsireni.zip
-  Content-Type: application/zip
-  Content-Disposition: attachment; filename="isrozpis-rozsireni.zip"
-  Cache-Control: public, max-age=300
-
 /assets/*
   Cache-Control: public, max-age=3600
 

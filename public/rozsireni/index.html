@@ -39,28 +39,27 @@
 
     <main class="site-container">
         <article class="doc-card">
-            <div class="doc-eyebrow">Rozšíření v2.0.2 pro Google Chrome</div>
+            <div class="doc-eyebrow">Instalace z Chrome Web Store</div>
             <h1>Rozšíření pro Google Chrome</h1>
             <p>
                 Přečte přednášky a semináře ze stránky předmětu v IS MUNI přímo u tebe v prohlížeči a otevře je v plánovači na <strong>isrozpis.cz/planovac/</strong>.
             </p>
 
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 12px;" id="ext-download-actions">
-                <a href="/downloads/isrozpis-rozsireni.zip" download="isrozpis-rozsireni.zip" class="btn-rz btn-green">Stáhnout ZIP (v2.0.2)</a>
+                <a href="https://chromewebstore.google.com/detail/hljliphpknimjimdmikoepccppehohee" target="_blank" rel="noopener noreferrer" class="btn-rz btn-green">Přidat z Chrome Web Store</a>
                 <a href="/planovac/" class="btn-rz btn-soft">Otevřít plánovač</a>
             </div>
-            <p id="cws-note" style="font-size:13px; color:var(--rz-subtle);">
-                Balíček chystám i do Chrome Web Store. Mezitím můžeš použít čistý ZIP výše — funguje v Chrome, Edge, Brave i Opera.
+            <p style="font-size:13px; color:var(--rz-subtle);">
+                Funguje na počítači v Chrome, Edge, Brave i Opera. Edge nebo Opera se můžou nejdřív zeptat na povolení rozšíření z jiných obchodů.
             </p>
 
             <hr class="doc-divider">
 
-            <h2>Instalace ze ZIPu</h2>
+            <h2>Jak na to</h2>
             <ol>
-                <li>Stáhni <code>isrozpis-rozsireni.zip</code> a rozbal ho do stálé složky.</li>
-                <li>Otevři <code>chrome://extensions</code> (v Edge <code>edge://extensions</code>).</li>
-                <li>Vpravo nahoře zapni <strong>Režim pro vývojáře</strong>.</li>
-                <li>Klikni na <strong>Načíst rozbalené</strong> a vyber rozbalenou složku.</li>
+                <li>Klikni na <strong>Přidat z Chrome Web Store</strong>, v obchodě na <strong>Přidat do Chromu</strong> a instalaci potvrď.</li>
+                <li>Vpravo nahoře klikni na ikonu puzzle a RozpIS si <strong>připni</strong> na lištu.</li>
+                <li>V IS otevři <strong>Katalog předmětu</strong> a klikni na ikonu RozpIS. Předmět se otevře v plánovači.</li>
             </ol>
 
             <hr class="doc-divider">
@@ -103,27 +102,5 @@
         </div>
     </footer>
 
-    <script src="/assets/js/config.js?v=5"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const c = window.ISROZPIS_CONFIG;
-            if (c && c.CWS_URL) {
-                const actions = document.getElementById('ext-download-actions');
-                const cwsBtn = document.createElement('a');
-                cwsBtn.href = c.CWS_URL;
-                cwsBtn.target = '_blank';
-                cwsBtn.rel = 'noopener noreferrer';
-                cwsBtn.className = 'btn-rz btn-green';
-                cwsBtn.textContent = 'Přidat z Chrome Web Store';
-                const zipBtn = actions.querySelector('a[download]');
-                if (zipBtn) {
-                    zipBtn.className = 'btn-rz btn-soft';
-                    zipBtn.textContent = 'Stáhnout ZIP zálohu';
-                }
-                actions.prepend(cwsBtn);
-                document.getElementById('cws-note').textContent = 'Doporučuji instalaci z Chrome Web Store. ZIP záloha zůstává k dispozici výše.';
-            }
-        });
-    </script>
 </body>
 </html>

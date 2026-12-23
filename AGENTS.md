@@ -6,7 +6,7 @@
 Projekt vznikl čistým oddělením od starého výzkumného repozitáře `Web pro pruzkum`. Nesmí obsahovat žádný legacy kód pro automatizaci, vzdálený reload, obcházení licencí ani paywall výzkumu.
 
 ## Struktura
-- `public/` — kompletní statický web pro Cloudflare Pages (`/`, `/planovac/`, `/rozsireni/`, `/navod/`, `/soukromi/`, `/assets/`, `/data/`, `/nakupy/`, `/downloads/`)
+- `public/` — kompletní statický web pro Cloudflare Pages (`/`, `/planovac/`, `/rozsireni/`, `/navod/`, `/soukromi/`, `/assets/`, `/data/`, `/nakupy/`)
 - `extension/` — čisté, neobfuskované Chrome rozšíření MV3 (`manifest.json`, `content.js`, `parser.js`, `popup.html`, `popup.js`, `icons/`)
 - `functions/api/` — Cloudflare Pages Functions (`_fio.js`, `tampon-stats.js`, `verify-donation.js`)
 - `chrome-web-store/` — připravený listing (`LISTING.md`), promo banner a pracovní ZIP pro odeslání
@@ -14,7 +14,7 @@ Projekt vznikl čistým oddělením od starého výzkumného repozitáře `Web p
 - `tests/` — `node --test tests/*.test.mjs` (parser, SPAYD QR, Fio caching/rate-limit, hygiene scan)
 
 ## Jak spustit a ověřit
-- Sestavit ZIP balíčky rozšíření: `npm run build:ext`
+- Sestavit ZIP rozšíření pro Chrome Web Store: `npm run build:ext` (testy ho potřebují)
 - Spustit všechny testy: `npm test`
 - Lokální náhled webu: `npm run dev` (otevře `http://127.0.0.1:8788/`, pro ukázkový QR kód přidej `?demo=1`)
 
@@ -31,7 +31,7 @@ Projekt vznikl čistým oddělením od starého výzkumného repozitáře `Web p
 - **D1 Database (Oblíbenost seminářů, opt-in):** `isrozpis-popularity` (`eu`, binding `POPULARITY_DB`, ID `e94cf32c-57a1-457f-9f7b-ae5c3123dda5`, `ACADEMIC_YEAR=2026/2027`, secret `POPULARITY_SALT`)
 - **Fio účet (tampony):** `2803688362/2010` (`FIO_START_DATE=2026-12-01`)
 - **Tajný token `FIO_API_TOKEN` a `POPULARITY_SALT`:** uložené výhradně jako tajemství mimo git — nikdy nevypisovat ani necommitovat!
-- Po schválení v Chrome Web Store stačí vložit URL do `public/assets/js/config.js` → `CWS_URL`.
+- Rozšíření se instaluje jen z Chrome Web Store (web žádný ZIP nenabízí). Novou verzi nahraj do obchodu z `chrome-web-store/isrozpis-chrome-web-store.zip`.
 
 ## Co nedělat
 - Nikdy nevracet do rozšíření background service worker, skryté dokumenty pro WebSocket, auto-reload ani čtení UČO.
