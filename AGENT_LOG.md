@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-23T14:21:11+01:00 (claude-sonnet-5-6)_
+_Aktualizováno: 2026-12-23T14:28:44+01:00 (claude-sonnet-5-6)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -15,7 +15,7 @@ _Aktualizováno: 2026-12-23T14:21:11+01:00 (claude-sonnet-5-6)_
 - D-008: Úvodní stránka je vycentrovaný světlý minimalistický glassmorphism split-screen (100vh jemná světlá mřížka + frosted skleněná karta `Začít` + samostatná karta podpory s růžovo-modrým tónováním a 3px progress proužkem); celé UI v 1. osobě j. č. (Jan Zubík) bez zbytečných technikálií mimo `/soukromi/`.
 - D-009: Rozšíření se instaluje jen z Chrome Web Store (`hljliphpknimjimdmikoepccppehohee`). Web žádný ZIP nenabízí, stará adresa ZIPu se přesměrovává v `public/_redirects`.
 **Otevřené / další kroky:**
-- Web zatím nenasazen (čeká na push). Nahrát do Chrome Web Store v2.0.2 z `chrome-web-store/isrozpis-chrome-web-store.zip`; veřejně je v2.0.1.
+- Nahrát do Chrome Web Store v2.0.2 z `chrome-web-store/isrozpis-chrome-web-store.zip`; veřejně je v2.0.1.
 - Po natočení videa nastavit `VIDEO_URL` v `public/assets/js/config.js`; po první vybrané tisícovce přidat fotku nákupu do `public/nakupy/` a záznam do `public/data/purchases.json`.
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
@@ -24,6 +24,12 @@ _Aktualizováno: 2026-12-23T14:21:11+01:00 (claude-sonnet-5-6)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-23T14:28:44+01:00] claude-sonnet-5-6 | Nasazení instalace jen z obchodu
+**Changed:** push `48ee799` do `main` se souhlasem uživatele
+**Verified:** isrozpis.cz i pages.dev: /, /planovac/, /rozsireni/ 200, na stránce je odkaz do obchodu a žádný ZIP, stará adresa ZIPu vrací 302 do obchodu.
+**Next:** nahrát v2.0.2 do Chrome Web Store (veřejně 2.0.1).
+**Status:** Done
 
 ### [2026-12-23T14:21:11+01:00] claude-sonnet-5-6 | Rozšíření jen z Chrome Web Store
 **Changed:** public/{rozsireni/index.html,_redirects,_headers,assets/js/config.js}, smazán public/downloads/isrozpis-rozsireni.zip, scripts/build-extension.mjs, tests/hygiene.test.mjs, AGENTS.md, .gitignore
