@@ -2,7 +2,7 @@
 _Created: 2026-12-20_
 
 ## Stav
-_Aktualizováno: 2026-12-23T16:25:31+01:00 (claude-sonnet-5-6)_
+_Aktualizováno: 2026-12-23T16:26:48+01:00 (claude-sonnet-5-6)_
 
 **Kde to stojí:** **`isrozpis.cz`** ([`https://isrozpis.pages.dev/`](https://isrozpis.pages.dev/)) běží v produkci s novým světlým glassmorphism úvodem, obnovenou 6-řádkovou mřížkou rozvrhu, kurátorovanými ikonkami a tematickými logy, opt-in Oblíbeností seminářů na D1 a kontaktním e-mailem **`jan.zubik@isrozpis.cz`** (`isrozpis-email-forward` → Seznam + Gmail, Brevo doména/odesílatel aktivní). Testovací 100 Kč platba na Fio účtu je vyřazena přes `FIO_EXCLUDE_TX_IDS` se zachováním SHA-256 odemknutí v `BONUS_UNLOCK_KEY_HASHES`.
 **Platná rozhodnutí:**
@@ -16,7 +16,7 @@ _Aktualizováno: 2026-12-23T16:25:31+01:00 (claude-sonnet-5-6)_
 - D-009: Rozšíření se instaluje jen z Chrome Web Store (`hljliphpknimjimdmikoepccppehohee`). Web žádný ZIP nenabízí, stará adresa ZIPu se přesměrovává v `public/_redirects`.
 **Otevřené / další kroky:**
 - Nahrát do Chrome Web Store v2.0.2 z `chrome-web-store/isrozpis-chrome-web-store.zip`; veřejně je v2.0.1.
-- Video `https://youtu.be/lMrw_Nvt8q0` je ve `VIDEO_URL`, ale 23. 12. bylo na YouTube neveřejně nepřístupné (oEmbed 403): před pushem nastavit na veřejné/neveřejné. Po první vybrané tisícovce přidat fotku nákupu do `public/nakupy/` a záznam do `public/data/purchases.json`.
+- Video `https://youtu.be/j5AYbZlCVRc` je ve `VIDEO_URL`, ale 23. 12. bylo na YouTube neveřejně nepřístupné (oEmbed 403): před pushem nastavit na veřejné/neveřejné. Po první vybrané tisícovce přidat fotku nákupu do `public/nakupy/` a záznam do `public/data/purchases.json`.
 **Pasti:**
 - ZIP pro Chrome Web Store musí mít dopředná lomítka `/` — vždy používat `npm.cmd run build:ext`.
 - `FIO_API_TOKEN` je pouze ve Windows User env, ignorovaném `.dev.vars` a Cloudflare Pages `secret_text` — nikdy nevypisovat ani necommitovat.
@@ -24,6 +24,11 @@ _Aktualizováno: 2026-12-23T16:25:31+01:00 (claude-sonnet-5-6)_
 - Na Windows PowerShell 5.1 používat `npm.cmd`.
 
 ## Historie
+
+### [2026-12-23T16:26:48+01:00] claude-sonnet-5-6 | Výměna odkazu na video
+**Changed:** public/assets/js/config.js (`VIDEO_URL` = j5AYbZlCVRc místo lMrw_Nvt8q0, dosud nenasazeno)
+**Verified:** `npm.cmd test` po změně; YouTube oEmbed vrací 403 (video zvenku nepřístupné).
+**Status:** Done (nenasazeno)
 
 ### [2026-12-23T16:25:31+01:00] claude-sonnet-5-6 | Odkaz na video s vysvětlením
 **Changed:** public/assets/js/config.js (`VIDEO_URL`), public/index.html a public/planovac/index.html (`config.js?v=6`)
