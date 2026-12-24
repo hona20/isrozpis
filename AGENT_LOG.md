@@ -25,6 +25,11 @@ _Aktualizováno: 2026-12-23T16:33:07+01:00 (claude-sonnet-5-6)_
 
 ## Historie
 
+### [2026-12-24T12:47:43+01:00] claude-sonnet-5-6 | Nasazení poznámky pod videem a úpravy soukromí
+**Changed:** push `222216e` a `ee6d52c` do `main` se souhlasem uživatele
+**Verified:** isrozpis.cz: poznámka na úvodní stránce i její styl, „Web Analytics“ na /soukromi/, /planovac/ 200.
+**Status:** Done
+
 ### [2026-12-24T12:45:02+01:00] claude-sonnet-5-6 | Červená poznámka pod tlačítkem videa
 **Changed:** public/index.html (`site.css?v=12`), public/assets/css/site.css (`.split-video-note`)
 **Decisions:** Text na přání uživatele: video je dostupné jen přes odkaz z webu. Ověřeno na YouTube, že je „unlisted“; kdyby se zveřejnilo, poznámku upravit.
