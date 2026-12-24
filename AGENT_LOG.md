@@ -25,6 +25,13 @@ _Aktualizováno: 2026-12-23T16:33:07+01:00 (claude-sonnet-5-6)_
 
 ## Historie
 
+### [2026-12-24T12:45:02+01:00] claude-sonnet-5-6 | Červená poznámka pod tlačítkem videa
+**Changed:** public/index.html (`site.css?v=12`), public/assets/css/site.css (`.split-video-note`)
+**Decisions:** Text na přání uživatele: video je dostupné jen přes odkaz z webu. Ověřeno na YouTube, že je „unlisted“; kdyby se zveřejnilo, poznámku upravit.
+**Verified:** `npm.cmd test` 33/33; screenshoty 1280 a 600 px z lokálního náhledu.
+**Next:** push do `main` po souhlasu (s ním půjde i nenasazená úprava soukromí).
+**Status:** Done (nenasazeno)
+
 ### [2026-12-23T16:33:07+01:00] claude-sonnet-5-6 | Web Analytics v zásadách soukromí
 **Changed:** public/soukromi/index.html (oddíl 5 + věta v EN shrnutí).
 **Decisions:** Cloudflare Web Analytics pro isrozpis.cz už bylo zapnuté (RUM site `e980aa448d734b0a82bb11285b219ed6`, auto_install), v účtu se nic neměnilo. Počítání použití (události) uživatel nevybral.
